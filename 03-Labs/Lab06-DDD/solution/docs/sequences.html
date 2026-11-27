@@ -4,31 +4,37 @@
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-  <title>Diagrammes de Séquences — Banking DDD Application Documentation</title>
+  <title data-en="Sequence Diagrams — Banking DDD Application Documentation">Diagrammes de Séquences — Banking DDD Application Documentation</title>
   <link rel="stylesheet" href="assets/carbon.css"/>
+  <link rel="stylesheet" href="assets/lang-toggle.css"/>
 </head>
 <body>
 <header class="cds--header">
-  <a class="cds--header__name" href="index.html">Banking DDD<span>Documentation Technique</span></a>
+  <a class="cds--header__name" href="index.html" data-en="Banking DDD<span>Technical Documentation</span>">Banking DDD<span>Documentation Technique</span></a>
+  <div class="lang-toggle" id="lang-toggle" role="group" aria-label="Language / Langue">
+    <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+    <span class="sep">|</span>
+    <button type="button" data-set-lang="fr" aria-pressed="true" class="active">FR</button>
+  </div>
 </header>
 <div class="cds--shell">
   <nav class="cds--side-nav">
     <p class="cds--side-nav__section-title">Documentation</p>
-    <a class="cds--side-nav__link" href="index.html">⊙ Vue d'ensemble</a>
-    <a class="cds--side-nav__link" href="functional.html">⊞ Architecture Fonctionnelle</a>
-    <a class="cds--side-nav__link" href="technical.html">⊟ Architecture Technique</a>
-    <a class="cds--side-nav__link active" href="sequences.html">⇄ Diagrammes de Séquences</a>
-    <a class="cds--side-nav__link" href="rules.html">≡ Règles de Gestion</a>
+    <a class="cds--side-nav__link" href="index.html" data-en="⊙ Overview">⊙ Vue d'ensemble</a>
+    <a class="cds--side-nav__link" href="functional.html" data-en="⊞ Functional Architecture">⊞ Architecture Fonctionnelle</a>
+    <a class="cds--side-nav__link" href="technical.html" data-en="⊟ Technical Architecture">⊟ Architecture Technique</a>
+    <a class="cds--side-nav__link active" href="sequences.html" data-en="↔ Sequence Diagrams">⇄ Diagrammes de Séquences</a>
+    <a class="cds--side-nav__link" href="rules.html" data-en="≡ Business Rules">≡ Règles de Gestion</a>
   </nav>
   <main class="cds--content">
-    <div class="breadcrumb"><a href="index.html">Banking DDD</a> / <span>Diagrammes de Séquences</span></div>
-    <h1>Diagrammes de Séquences</h1>
-    <p class="page-lead">5 diagrammes SVG inline représentant les flux principaux de l'application : lecture de la liste clients (Web), lecture de la liste comptes (REST v2), création de compte avec validation (Web), démarrage de l'application, et gestion des erreurs HTTP.</p>
+    <div class="breadcrumb" data-en="<a href=&quot;index.html&quot;>Banking DDD</a> / <span>Sequence Diagrams</span>"><a href="index.html">Banking DDD</a> / <span>Diagrammes de Séquences</span></div>
+    <h1 data-en="Sequence Diagrams">Diagrammes de Séquences</h1>
+    <p class="page-lead" data-en="5 inline SVG diagrams representing the main application flows: reading the list of clients (Web), reading the list of accounts (REST v2), creating an account with validation (Web), starting the application, and handling HTTP errors.">5 diagrammes SVG inline représentant les flux principaux de l'application : lecture de la liste clients (Web), lecture de la liste comptes (REST v2), création de compte avec validation (Web), démarrage de l'application, et gestion des erreurs HTTP.</p>
 
     <!-- ════════════════════════════════════════════════════════ -->
     <!-- SD1 — GET /clients (Web, lecture) -->
     <!-- ════════════════════════════════════════════════════════ -->
-    <h2>SD1 — Affichage de la liste des clients (GET /clients)</h2>
+    <h2 data-en="SD1 - Displaying the list of clients (GET /clients)">SD1 — Affichage de la liste des clients (GET /clients)</h2>
     <div class="sd-wrap">
       <svg width="100%" style="max-width:760px;" viewBox="0 0 760 340" xmlns="http://www.w3.org/2000/svg">
         <defs>
@@ -41,7 +47,7 @@
         </defs>
         <!-- Actors top -->
         <rect class="sd-actor-box" x="20" y="8" width="100" height="28" rx="2"/>
-        <text class="sd-actor-text" x="70" y="22">Navigateur</text>
+        <text class="sd-actor-text" x="70" y="22" data-en="Browser">Navigateur</text>
         <rect class="sd-actor-box" x="190" y="8" width="130" height="28" rx="2"/>
         <text class="sd-actor-text" x="255" y="22">ClientController</text>
         <rect class="sd-actor-box" x="390" y="8" width="110" height="28" rx="2"/>
@@ -95,7 +101,7 @@
         <text class="sd-label-ret" x="110" y="260">200 OK — client-list.jsp</text>
         <!-- Actors bottom -->
         <rect class="sd-actor-box" x="20" y="312" width="100" height="28" rx="2"/>
-        <text class="sd-actor-text" x="70" y="326">Navigateur</text>
+        <text class="sd-actor-text" x="70" y="326" data-en="Browser">Navigateur</text>
         <rect class="sd-actor-box" x="190" y="312" width="130" height="28" rx="2"/>
         <text class="sd-actor-text" x="255" y="326">ClientController</text>
         <rect class="sd-actor-box" x="390" y="312" width="110" height="28" rx="2"/>
@@ -106,14 +112,14 @@
     </div>
     <div class="cds--data-table-container">
       <table class="cds--data-table">
-        <thead><tr><th>Étape</th><th>Acteur source</th><th>Acteur cible</th><th>Message</th></tr></thead>
+        <thead><tr><th data-en="Step">Étape</th><th data-en="Source Actor">Acteur source</th><th data-en="Target Actor">Acteur cible</th><th>Message</th></tr></thead>
         <tbody>
-          <tr><td>1</td><td>Navigateur</td><td>ClientController</td><td>GET /clients</td></tr>
+          <tr><td>1</td><td data-en="Browser">Navigateur</td><td>ClientController</td><td>GET /clients</td></tr>
           <tr><td>2</td><td>ClientController</td><td>ClientService</td><td><code>clientService.findAll()</code> — @Transactional(SUPPORTS)</td></tr>
           <tr><td>3</td><td>ClientService</td><td>EntityManager</td><td>NamedQuery <code>Client.findAll</code></td></tr>
           <tr><td>4</td><td>EntityManager</td><td>PostgreSQL</td><td>SELECT FROM clients ORDER BY name</td></tr>
           <tr><td>5</td><td>ClientController</td><td>—</td><td>req.setAttribute("clients"), req.setAttribute("appName")</td></tr>
-          <tr><td>6</td><td>ClientController</td><td>Navigateur</td><td>forward → client-list.jsp → 200 OK HTML</td></tr>
+          <tr><td>6</td><td>ClientController</td><td data-en="Browser">Navigateur</td><td>forward → client-list.jsp → 200 OK HTML</td></tr>
         </tbody>
       </table>
     </div>
@@ -121,7 +127,7 @@
     <!-- ════════════════════════════════════════════════════════ -->
     <!-- SD2 — GET /api/v2/accounts (REST v2) -->
     <!-- ════════════════════════════════════════════════════════ -->
-    <h2>SD2 — Lecture de la liste des comptes REST v2 (GET /api/v2/accounts)</h2>
+    <h2 data-en="SD2 — Reading the list of accounts REST v2 (GET /api/v2/accounts)">SD2 — Lecture de la liste des comptes REST v2 (GET /api/v2/accounts)</h2>
     <div class="sd-wrap">
       <svg width="100%" style="max-width:780px;" viewBox="0 0 780 320" xmlns="http://www.w3.org/2000/svg">
         <defs>
@@ -134,7 +140,7 @@
         </defs>
         <!-- Actors top -->
         <rect class="sd-actor-box" x="10" y="8" width="80" height="28" rx="2"/>
-        <text class="sd-actor-text" x="50" y="22">API Client</text>
+        <text class="sd-actor-text" x="50" y="22" data-en="Client API">API Client</text>
         <rect class="sd-actor-box" x="150" y="8" width="140" height="28" rx="2"/>
         <text class="sd-actor-text" x="220" y="22">AccountResourceV2</text>
         <rect class="sd-actor-box" x="360" y="8" width="120" height="28" rx="2"/>
@@ -185,7 +191,7 @@
         <text class="sd-label-ret" x="80" y="257">200 OK — JSON [AccountDTO] X-API-Version:2.0</text>
         <!-- Actors bottom -->
         <rect class="sd-actor-box" x="10" y="298" width="80" height="28" rx="2"/>
-        <text class="sd-actor-text" x="50" y="312">API Client</text>
+        <text class="sd-actor-text" x="50" y="312" data-en="Client API">API Client</text>
         <rect class="sd-actor-box" x="150" y="298" width="140" height="28" rx="2"/>
         <text class="sd-actor-text" x="220" y="312">AccountResourceV2</text>
         <rect class="sd-actor-box" x="360" y="298" width="120" height="28" rx="2"/>
@@ -196,14 +202,14 @@
     </div>
     <div class="cds--data-table-container">
       <table class="cds--data-table">
-        <thead><tr><th>Étape</th><th>Acteur source</th><th>Acteur cible</th><th>Message</th></tr></thead>
+        <thead><tr><th data-en="Step">Étape</th><th data-en="Source Actor">Acteur source</th><th data-en="Target Actor">Acteur cible</th><th>Message</th></tr></thead>
         <tbody>
-          <tr><td>1</td><td>API Client</td><td>AccountResourceV2</td><td>GET /api/v2/accounts — Accept: application/json</td></tr>
+          <tr><td>1</td><td data-en="Client API">API Client</td><td>AccountResourceV2</td><td>GET /api/v2/accounts — Accept: application/json</td></tr>
           <tr><td>2</td><td>AccountResourceV2</td><td>AccountService</td><td><code>accountService.findAll()</code> — @Logged @Transactional(SUPPORTS)</td></tr>
           <tr><td>3</td><td>AccountService</td><td>EntityManager</td><td>NamedQuery <code>Account.findAll</code> ORDER BY account_number</td></tr>
           <tr><td>4</td><td>EntityManager</td><td>PostgreSQL</td><td>SELECT FROM accounts JOIN clients</td></tr>
-          <tr><td>5</td><td>AccountResourceV2</td><td>—</td><td>Stream().map(AccountDTO::fromEntity) — mapping entité→Record Java 17</td></tr>
-          <tr><td>6</td><td>AccountResourceV2</td><td>API Client</td><td>200 OK — JSON [AccountDTO] avec header X-API-Version:2.0</td></tr>
+          <tr><td>5</td><td>AccountResourceV2</td><td>—</td><td data-en="Stream().map(AccountDTO::fromEntity) — mapping entity→Record Java 17">Stream().map(AccountDTO::fromEntity) — mapping entité→Record Java 17</td></tr>
+          <tr><td>6</td><td>AccountResourceV2</td><td data-en="Client API">API Client</td><td data-en="200 OK — JSON [AccountDTO] with header X-API-Version:2.0">200 OK — JSON [AccountDTO] avec header X-API-Version:2.0</td></tr>
         </tbody>
       </table>
     </div>
@@ -211,7 +217,7 @@
     <!-- ════════════════════════════════════════════════════════ -->
     <!-- SD3 — POST /account?action=create (avec validation) -->
     <!-- ════════════════════════════════════════════════════════ -->
-    <h2>SD3 — Création d'un compte (POST /account — Web avec validation)</h2>
+    <h2 data-en="SD3 — Creating an Account (POST /account — Web with Validation)">SD3 — Création d'un compte (POST /account — Web avec validation)</h2>
     <div class="sd-wrap">
       <svg width="100%" style="max-width:800px;" viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg">
         <defs>
@@ -224,7 +230,7 @@
         </defs>
         <!-- Actors top -->
         <rect class="sd-actor-box" x="10" y="8" width="90" height="28" rx="2"/>
-        <text class="sd-actor-text" x="55" y="22">Navigateur</text>
+        <text class="sd-actor-text" x="55" y="22" data-en="Browser">Navigateur</text>
         <rect class="sd-actor-box" x="160" y="8" width="130" height="28" rx="2"/>
         <text class="sd-actor-text" x="225" y="22">AccountController</text>
         <rect class="sd-actor-box" x="360" y="8" width="110" height="28" rx="2"/>
@@ -248,7 +254,7 @@
         <rect class="sd-alt-box" x="140" y="75" width="440" height="80"/>
         <rect class="sd-alt-header" x="140" y="75" width="60" height="16" rx="2"/>
         <text class="sd-alt-header-text" x="148" y="86">alt</text>
-        <text class="sd-alt-label" x="210" y="86">Validation échouée (champ manquant)</text>
+        <text class="sd-alt-label" x="210" y="86" data-en="Validation failed (field missing)">Validation échouée (champ manquant)</text>
         <!-- parse + validate -->
         <rect class="sd-act" x="218" y="95" width="14" height="50"/>
         <circle class="sd-step-circle" cx="225" cy="100" r="7"/>
@@ -259,7 +265,7 @@
         <text class="sd-label-ret" x="80" y="140">302 Redirect → /account?action=new&amp;error=type_required</text>
         <!-- divider -->
         <line stroke="#c6c6c6" stroke-width="1" stroke-dasharray="3 2" x1="140" y1="155" x2="580" y2="155"/>
-        <text class="sd-alt-label" x="148" y="165">Validation OK — création</text>
+        <text class="sd-alt-label" x="148" y="165" data-en="Validation OK — creation">Validation OK — création</text>
         <!-- Activation bars for valid path -->
         <rect class="sd-act" x="218" y="180" width="14" height="230"/>
         <rect class="sd-act" x="408" y="220" width="14" height="150"/>
@@ -294,10 +300,10 @@
         <line class="sd-arrow-solid" x1="422" y1="335" x2="593" y2="335" marker-end="url(#ah3)"/>
         <text class="sd-label" x="468" y="330">accountCreatedEvent.fire(AccountCreatedEvent)</text>
         <line class="sd-arrow-dashed" x1="593" y1="355" x2="422" y2="355" marker-end="url(#ahd3)"/>
-        <text class="sd-label-ret" x="462" y="350">observer notifié (async log + notification)</text>
+        <text class="sd-label-ret" x="462" y="350" data-en="observe notified (async log + notification)">observer notifié (async log + notification)</text>
         <!-- Step 7: return + PRG -->
         <line class="sd-arrow-dashed" x1="408" y1="375" x2="232" y2="375" marker-end="url(#ahd3)"/>
-        <text class="sd-label-ret" x="268" y="370">Account créé</text>
+        <text class="sd-label-ret" x="268" y="370" data-en="Account Created">Account créé</text>
         <circle class="sd-step-circle" cx="225" cy="395" r="7"/>
         <text class="sd-label-step" x="225" y="395">7</text>
         <line class="sd-arrow-dashed" x1="218" y1="395" x2="62" y2="395" marker-end="url(#ahd3)"/>
@@ -311,7 +317,7 @@
         <text class="sd-label-ret" x="80" y="440">200 OK — client-details.jsp (banner: account_created)</text>
         <!-- Actors bottom -->
         <rect class="sd-actor-box" x="10" y="477" width="90" height="28" rx="2"/>
-        <text class="sd-actor-text" x="55" y="491">Navigateur</text>
+        <text class="sd-actor-text" x="55" y="491" data-en="Browser">Navigateur</text>
         <rect class="sd-actor-box" x="160" y="477" width="130" height="28" rx="2"/>
         <text class="sd-actor-text" x="225" y="491">AccountController</text>
         <rect class="sd-actor-box" x="360" y="477" width="110" height="28" rx="2"/>
@@ -324,17 +330,17 @@
     </div>
     <div class="cds--data-table-container">
       <table class="cds--data-table">
-        <thead><tr><th>Étape</th><th>Acteur source</th><th>Acteur cible</th><th>Message</th></tr></thead>
+        <thead><tr><th data-en="Step">Étape</th><th data-en="Source Actor">Acteur source</th><th data-en="Target Actor">Acteur cible</th><th>Message</th></tr></thead>
         <tbody>
-          <tr><td>1</td><td>Navigateur</td><td>AccountController</td><td>POST /account — action=create, clientId, type, balance, number</td></tr>
-          <tr><td>2a</td><td>AccountController</td><td>—</td><td>parseAccountCreationRequest() — si type/clientId manquant → 302 redirect avec error=type_required</td></tr>
-          <tr><td>2b</td><td>AccountController</td><td>AccountService</td><td>clientService.findById(clientId) — vérification client existe</td></tr>
-          <tr><td>3</td><td>AccountController</td><td>—</td><td>Account.create(client, AccountType.valueOf(type), Money.euros(balance)) — factory method, génère AccountNumber IBAN</td></tr>
+          <tr><td>1</td><td data-en="Browser">Navigateur</td><td>AccountController</td><td>POST /account — action=create, clientId, type, balance, number</td></tr>
+          <tr><td>2a</td><td>AccountController</td><td>—</td><td data-en="parseAccountCreationRequest() — if type/clientId missing → 302 redirect with error=type_required">parseAccountCreationRequest() — si type/clientId manquant → 302 redirect avec error=type_required</td></tr>
+          <tr><td>2b</td><td>AccountController</td><td>AccountService</td><td data-en="clientService.findById(clientId) — check client exists">clientService.findById(clientId) — vérification client existe</td></tr>
+          <tr><td>3</td><td>AccountController</td><td>—</td><td data-en="Account.create(client, AccountType.valueOf(type), Money.euros(balance)) — factory method, generates AccountNumber IBAN">Account.create(client, AccountType.valueOf(type), Money.euros(balance)) — factory method, génère AccountNumber IBAN</td></tr>
           <tr><td>4</td><td>AccountController</td><td>AccountService</td><td>accountService.create(account, clientId) — @Transactional</td></tr>
-          <tr><td>5</td><td>AccountService</td><td>PostgreSQL</td><td>em.persist(account) + em.flush() — INSERT INTO accounts avec balance_amount, balance_currency</td></tr>
-          <tr><td>6</td><td>AccountService</td><td>CDI Event Bus</td><td>accountCreatedEvent.fire(AccountCreatedEvent) — BankingEventObserver reçoit et envoie notification</td></tr>
-          <tr><td>7</td><td>AccountController</td><td>Navigateur</td><td>302 Redirect → /client?action=view&id=N&message=account_created (PRG Pattern)</td></tr>
-          <tr><td>8</td><td>Navigateur</td><td>AccountController</td><td>GET /client?action=view → 200 OK avec banner de confirmation</td></tr>
+          <tr><td>5</td><td>AccountService</td><td>PostgreSQL</td><td data-en="em.persist(account) + em.flush() — INSERT INTO accounts with balance_amount, balance_currency">em.persist(account) + em.flush() — INSERT INTO accounts avec balance_amount, balance_currency</td></tr>
+          <tr><td>6</td><td>AccountService</td><td>CDI Event Bus</td><td data-en="accountCreatedEvent.fire(AccountCreatedEvent) — BankingEventObserver receives and sends notification">accountCreatedEvent.fire(AccountCreatedEvent) — BankingEventObserver reçoit et envoie notification</td></tr>
+          <tr><td>7</td><td>AccountController</td><td data-en="Browser">Navigateur</td><td>302 Redirect → /client?action=view&id=N&message=account_created (PRG Pattern)</td></tr>
+          <tr><td>8</td><td data-en="Browser">Navigateur</td><td>AccountController</td><td data-en="GET /client?action=view → 200 OK with confirmation banner">GET /client?action=view → 200 OK avec banner de confirmation</td></tr>
         </tbody>
       </table>
     </div>
@@ -342,7 +348,7 @@
     <!-- ════════════════════════════════════════════════════════ -->
     <!-- SD4 — Application Startup -->
     <!-- ════════════════════════════════════════════════════════ -->
-    <h2>SD4 — Démarrage de l'application (Application Startup)</h2>
+    <h2 data-en="SD4 — Application Startup">SD4 — Démarrage de l'application (Application Startup)</h2>
     <div class="sd-wrap">
       <svg width="100%" style="max-width:740px;" viewBox="0 0 740 380" xmlns="http://www.w3.org/2000/svg">
         <defs>
@@ -399,7 +405,7 @@
         <circle class="sd-step-circle" cx="585" cy="185" r="7"/>
         <text class="sd-label-step" x="585" y="185">5</text>
         <path class="sd-self-arrow" d="M 592,185 Q 625,185 625,200 Q 625,215 592,215" marker-end="url(#ah4)"/>
-        <text class="sd-label" x="628" y="202">V1→V5 migrations SQL</text>
+        <text class="sd-label" x="628" y="202" data-en="V1→V5 SQL Migrations">V1→V5 migrations SQL</text>
         <line class="sd-arrow-dashed" x1="578" y1="225" x2="437" y2="225" marker-end="url(#ahd4)"/>
         <text class="sd-label-ret" x="455" y="220">migrationsExecuted (int)</text>
         <line class="sd-arrow-dashed" x1="423" y1="245" x2="257" y2="245" marker-end="url(#ahd4)"/>
@@ -410,14 +416,14 @@
         <path class="sd-self-arrow" d="M 257,265 Q 290,265 290,278 Q 290,291 257,291" marker-end="url(#ah4)"/>
         <text class="sd-label" x="293" y="281">LOGGER.info(migrations executed)</text>
         <line class="sd-arrow-dashed" x1="243" y1="300" x2="67" y2="300" marker-end="url(#ahd4)"/>
-        <text class="sd-label-ret" x="80" y="295">contextInitialized retourne</text>
+        <text class="sd-label-ret" x="80" y="295" data-en="contextInitialized returns">contextInitialized retourne</text>
         <!-- Step 7: CDI container init -->
         <circle class="sd-step-circle" cx="60" cy="320" r="7"/>
         <text class="sd-label-step" x="60" y="320">7</text>
         <line class="sd-arrow-solid" x1="67" y1="320" x2="704" y2="320" marker-end="url(#ah4)"/>
-        <text class="sd-label" x="200" y="315">CDI container initialise beans (@ApplicationScoped, producers, interceptors)</text>
+        <text class="sd-label" x="200" y="315" data-en="CDI container initializes beans (@ApplicationScoped, producers, interceptors)">CDI container initialise beans (@ApplicationScoped, producers, interceptors)</text>
         <line class="sd-arrow-dashed" x1="705" y1="340" x2="67" y2="340" marker-end="url(#ahd4)"/>
-        <text class="sd-label-ret" x="200" y="335">Beans créés, servlets démarrés (loadOnStartup 1, 2)</text>
+        <text class="sd-label-ret" x="200" y="335" data-en="Beans created, servlets started (loadOnStartup 1, 2)">Beans créés, servlets démarrés (loadOnStartup 1, 2)</text>
         <!-- Actors bottom -->
         <rect class="sd-actor-box" x="10" y="357" width="100" height="28" rx="2"/>
         <text class="sd-actor-text" x="60" y="371">Open Liberty</text>
@@ -433,15 +439,15 @@
     </div>
     <div class="cds--data-table-container">
       <table class="cds--data-table">
-        <thead><tr><th>Étape</th><th>Acteur source</th><th>Acteur cible</th><th>Message</th></tr></thead>
+        <thead><tr><th data-en="Step">Étape</th><th data-en="Source Actor">Acteur source</th><th data-en="Target Actor">Acteur cible</th><th>Message</th></tr></thead>
         <tbody>
-          <tr><td>1</td><td>Open Liberty</td><td>DatabaseMigrationStartup</td><td>contextInitialized() — @WebListener déclenché au démarrage WAR</td></tr>
-          <tr><td>2</td><td>DatabaseMigrationStartup</td><td>—</td><td>InitialContext.lookup("jdbc/bankingDS") — récupération DataSource JNDI</td></tr>
+          <tr><td>1</td><td>Open Liberty</td><td>DatabaseMigrationStartup</td><td data-en="contextInitialized() — @WebListener triggered on WAR start">contextInitialized() — @WebListener déclenché au démarrage WAR</td></tr>
+          <tr><td>2</td><td>DatabaseMigrationStartup</td><td>—</td><td data-en="InitialContext.lookup(&quot;jdbc/bankingDS&quot;) — retrieving JNDI DataSource">InitialContext.lookup("jdbc/bankingDS") — récupération DataSource JNDI</td></tr>
           <tr><td>3</td><td>DatabaseMigrationStartup</td><td>Flyway</td><td>Flyway.configure().dataSource().locations("classpath:db/migration").baselineOnMigrate(true).load()</td></tr>
-          <tr><td>4</td><td>Flyway</td><td>PostgreSQL</td><td>Vérification table flyway_schema_history</td></tr>
-          <tr><td>5</td><td>PostgreSQL</td><td>—</td><td>Exécution SQL V1 (clients), V2 (accounts), V3 (status), V4 (premium), V5 (DDD refactor)</td></tr>
-          <tr><td>6</td><td>DatabaseMigrationStartup</td><td>—</td><td>LOGGER.info("migrations executed: N") — sans throw si échec</td></tr>
-          <tr><td>7</td><td>Open Liberty</td><td>CDI Container</td><td>Initialisation beans @ApplicationScoped, producers EntityManager/Logger, intercepteurs @Logged, servlets loadOnStartup=1,2</td></tr>
+          <tr><td>4</td><td>Flyway</td><td>PostgreSQL</td><td data-en="Verification table flyway_schema_history">Vérification table flyway_schema_history</td></tr>
+          <tr><td>5</td><td>PostgreSQL</td><td>—</td><td data-en="Execution SQL V1 (clients), V2 (accounts), V3 (status), V4 (premium), V5 (DDD refactor)">Exécution SQL V1 (clients), V2 (accounts), V3 (status), V4 (premium), V5 (DDD refactor)</td></tr>
+          <tr><td>6</td><td>DatabaseMigrationStartup</td><td>—</td><td data-en="LOGGER.info(&quot;migrations executed: N&quot;) — no throw on failure">LOGGER.info("migrations executed: N") — sans throw si échec</td></tr>
+          <tr><td>7</td><td>Open Liberty</td><td>CDI Container</td><td data-en="Initialization beans @ApplicationScoped, producers EntityManager/Logger, interceptors @Logged, servlets loadOnStartup=1,2">Initialisation beans @ApplicationScoped, producers EntityManager/Logger, intercepteurs @Logged, servlets loadOnStartup=1,2</td></tr>
         </tbody>
       </table>
     </div>
@@ -449,7 +455,7 @@
     <!-- ════════════════════════════════════════════════════════ -->
     <!-- SD5 — HTTP Error Handling -->
     <!-- ════════════════════════════════════════════════════════ -->
-    <h2>SD5 — Gestion des erreurs HTTP (404 / 500)</h2>
+    <h2 data-en="SD5 - HTTP Error Management (404/500)">SD5 — Gestion des erreurs HTTP (404 / 500)</h2>
     <div class="sd-wrap">
       <svg width="100%" style="max-width:700px;" viewBox="0 0 700 360" xmlns="http://www.w3.org/2000/svg">
         <defs>
@@ -462,7 +468,7 @@
         </defs>
         <!-- Actors top -->
         <rect class="sd-actor-box" x="10" y="8" width="90" height="28" rx="2"/>
-        <text class="sd-actor-text" x="55" y="22">Client (Web ou API)</text>
+        <text class="sd-actor-text" x="55" y="22" data-en="Client (Web or API)">Client (Web ou API)</text>
         <rect class="sd-actor-box" x="160" y="8" width="120" height="28" rx="2"/>
         <text class="sd-actor-text" x="220" y="22">Open Liberty</text>
         <rect class="sd-actor-box" x="340" y="8" width="120" height="28" rx="2"/>
@@ -478,26 +484,26 @@
         <rect class="sd-alt-box" x="70" y="55" width="560" height="100"/>
         <rect class="sd-alt-header" x="70" y="55" width="60" height="16" rx="2"/>
         <text class="sd-alt-header-text" x="78" y="66">alt</text>
-        <text class="sd-alt-label" x="138" y="66">Ressource Web introuvable (404)</text>
+        <text class="sd-alt-label" x="138" y="66" data-en="Web Resource Not Found (404)">Ressource Web introuvable (404)</text>
         <circle class="sd-step-circle" cx="55" cy="80" r="7"/>
         <text class="sd-label-step" x="55" y="80">1</text>
         <line class="sd-arrow-solid" x1="62" y1="80" x2="213" y2="80" marker-end="url(#ah5)"/>
         <text class="sd-label" x="90" y="75">GET /unknown-path</text>
         <line class="sd-arrow-solid" x1="220" y1="100" x2="393" y2="100" marker-end="url(#ah5)"/>
-        <text class="sd-label" x="258" y="95">route inconnue</text>
+        <text class="sd-label" x="258" y="95" data-en="Unknown route">route inconnue</text>
         <line class="sd-arrow-solid" x1="393" y1="120" x2="213" y2="120" marker-end="url(#ah5)"/>
         <text class="sd-label" x="253" y="115">sendError(404)</text>
         <line class="sd-arrow-dashed" x1="213" y1="140" x2="62" y2="140" marker-end="url(#ahd5)"/>
         <text class="sd-label-ret" x="75" y="135">404 → /error-404.html (static HTML, web.xml)</text>
         <!-- divider -->
         <line stroke="#c6c6c6" stroke-width="1" stroke-dasharray="3 2" x1="70" y1="155" x2="630" y2="155"/>
-        <text class="sd-alt-label" x="78" y="165">Exception non gérée dans REST — 500</text>
+        <text class="sd-alt-label" x="78" y="165" data-en="Unhandled Exception in REST — 500">Exception non gérée dans REST — 500</text>
         <!-- ALT 2: 500 REST -->
         <rect class="sd-act" x="578" y="200" width="14" height="60"/>
         <circle class="sd-step-circle" cx="55" cy="180" r="7"/>
         <text class="sd-label-step" x="55" y="180">2</text>
         <line class="sd-arrow-solid" x1="62" y1="180" x2="393" y2="180" marker-end="url(#ah5)"/>
-        <text class="sd-label" x="140" y="175">POST /api/v2/accounts/{id}/deposit (erreur DB)</text>
+        <text class="sd-label" x="140" y="175" data-en="POST /api/v2/accounts/{id}/deposit (DB error)">POST /api/v2/accounts/{id}/deposit (erreur DB)</text>
         <line class="sd-arrow-solid" x1="400" y1="200" x2="578" y2="200" marker-end="url(#ah5)"/>
         <text class="sd-label" x="440" y="195">Exception thrown</text>
         <path class="sd-self-arrow" d="M 592,205 Q 625,205 625,220 Q 625,235 592,235" marker-end="url(#ah5)"/>
@@ -508,11 +514,11 @@
         <text class="sd-label-ret" x="80" y="265">500 Internal Server Error + {"status":500,"title":"Internal Server Error"}</text>
         <!-- divider NotFoundException -->
         <line stroke="#c6c6c6" stroke-width="1" stroke-dasharray="3 2" x1="70" y1="280" x2="630" y2="280"/>
-        <text class="sd-alt-label" x="78" y="290">NotFoundException dans REST — 404 JSON</text>
+        <text class="sd-alt-label" x="78" y="290" data-en="NotFoundException in REST — 404 JSON">NotFoundException dans REST — 404 JSON</text>
         <circle class="sd-step-circle" cx="55" cy="305" r="7"/>
         <text class="sd-label-step" x="55" y="305">3</text>
         <line class="sd-arrow-solid" x1="62" y1="305" x2="393" y2="305" marker-end="url(#ah5)"/>
-        <text class="sd-label" x="130" y="300">GET /api/v2/accounts/9999 (inexistant)</text>
+        <text class="sd-label" x="130" y="300" data-en="GET /api/v2/accounts/9999 (nonexistent)">GET /api/v2/accounts/9999 (inexistant)</text>
         <line class="sd-arrow-dashed" x1="393" y1="325" x2="62" y2="325" marker-end="url(#ahd5)"/>
         <text class="sd-label-ret" x="75" y="320">404 → NotFoundExceptionMapper → {"status":404,"message":"Account with ID 9999 not found"}</text>
         <!-- Actors bottom -->
@@ -528,20 +534,21 @@
     </div>
     <div class="cds--data-table-container">
       <table class="cds--data-table">
-        <thead><tr><th>Scénario</th><th>Acteur source</th><th>Acteur cible</th><th>Résultat</th></tr></thead>
+        <thead><tr><th data-en="Scenario">Scénario</th><th data-en="Source Actor">Acteur source</th><th data-en="Target Actor">Acteur cible</th><th data-en="Result">Résultat</th></tr></thead>
         <tbody>
-          <tr><td>Route Web 404</td><td>Navigateur</td><td>Open Liberty / Servlet</td><td>sendError(404) → web.xml → /error-404.html (HTML statique)</td></tr>
-          <tr><td>Erreur 500 REST</td><td>API Client</td><td>GenericExceptionMapper</td><td>500 + JSON {"status":500,"title":"Internal Server Error","detail":"An unexpected error occurred."}</td></tr>
-          <tr><td>NotFoundException REST</td><td>API Client</td><td>NotFoundExceptionMapper</td><td>404 + JSON {"status":404,"title":"Not Found","detail":"Account with ID N not found"}</td></tr>
-          <tr><td>Erreur 500 Web (Servlet)</td><td>Navigateur</td><td>Servlet doGet()/doPost()</td><td>try/catch → forward /WEB-INF/views/error.jsp avec message d'erreur</td></tr>
+          <tr><td data-en="Web 404 Route">Route Web 404</td><td data-en="Browser">Navigateur</td><td>Open Liberty / Servlet</td><td data-en="sendError(404) → web.xml → /error-404.html (Static HTML)">sendError(404) → web.xml → /error-404.html (HTML statique)</td></tr>
+          <tr><td data-en="Error 500 REST">Erreur 500 REST</td><td data-en="Client API">API Client</td><td>GenericExceptionMapper</td><td data-en="500 - JSON {&quot;status&quot;:500,&quot;title&quot;:&quot;Internal Server Error&quot;,&quot;detail&quot;:&quot;An unexpected error occurred.&quot;}">500 + JSON {"status":500,"title":"Internal Server Error","detail":"An unexpected error occurred."}</td></tr>
+          <tr><td>NotFoundException REST</td><td data-en="Client API">API Client</td><td>NotFoundExceptionMapper</td><td>404 + JSON {"status":404,"title":"Not Found","detail":"Account with ID N not found"}</td></tr>
+          <tr><td data-en="500 Web (Servlet) Error">Erreur 500 Web (Servlet)</td><td data-en="Browser">Navigateur</td><td data-en="Servlet doGet/doPost()">Servlet doGet()/doPost()</td><td data-en="try/catch → forward to /WEB-INF/views/error.jsp with error message">try/catch → forward /WEB-INF/views/error.jsp avec message d'erreur</td></tr>
         </tbody>
       </table>
     </div>
 
   </main>
 </div>
-<footer class="cds--footer">
+<footer class="cds--footer" data-en="Banking DDD App · Technical Documentation v1.0 · © 2026 Olivier Planson · Made with IBM Bob">
   Banking DDD App · Documentation Technique v1.0 · © 2026 Olivier Planson · Made with IBM Bob
 </footer>
+<script src="assets/lang-toggle.js"></script>
 </body>
 </html>

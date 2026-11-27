@@ -4,78 +4,84 @@
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Vue d'ensemble — Banking JPA App</title>
+  <title data-en="Overview — Banking JPA App">Vue d'ensemble — Banking JPA App</title>
   <link rel="stylesheet" href="assets/carbon.css"/>
+  <link rel="stylesheet" href="assets/lang-toggle.css"/>
 </head>
 <body>
 
 <header class="cds--header">
-  <a class="cds--header__name" href="index.html">
+  <a class="cds--header__name" href="index.html" data-en="☁ IBM Carbon <span>/ Banking JPA Application - Lab 03</span>">
     ☁ IBM Carbon <span>/ Banking JPA Application — Lab 03</span>
   </a>
-  <a href="../../../index.html" style="margin-left:auto;font-size:.75rem;color:#c6c6c6;text-decoration:none;border:1px solid #393939;padding:.2rem .75rem;border-radius:2px;white-space:nowrap;">← Tous les Labs</a>
+  <a href="../../../index.html" style="margin-left:auto;font-size:.75rem;color:#c6c6c6;text-decoration:none;border:1px solid #393939;padding:.2rem .75rem;border-radius:2px;white-space:nowrap;" data-en="← All Labs">← Tous les Labs</a>
+  <div class="lang-toggle" id="lang-toggle" role="group" aria-label="Language / Langue">
+    <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+    <span class="sep">|</span>
+    <button type="button" data-set-lang="fr" aria-pressed="true" class="active">FR</button>
+  </div>
 </header>
 
 <div class="cds--shell">
-  <nav class="cds--side-nav" aria-label="Navigation principale">
+  <nav data-aria-label-en="Main Navigation" class="cds--side-nav" aria-label="Navigation principale">
     <p class="cds--side-nav__section-title">Documentation</p>
-    <a class="cds--side-nav__link active" href="index.html"><i class="icon">⊞</i> Vue d'ensemble</a>
-    <a class="cds--side-nav__link" href="functional.html"><i class="icon">⬡</i> Architecture Fonctionnelle</a>
-    <a class="cds--side-nav__link" href="technical.html"><i class="icon">⚙</i> Architecture Technique</a>
-    <a class="cds--side-nav__link" href="sequences.html"><i class="icon">↔</i> Diagrammes de Séquence</a>
-    <a class="cds--side-nav__link" href="rules.html"><i class="icon">✔</i> Règles Métier</a>
+    <a class="cds--side-nav__link active" href="index.html" data-en="<i class=&quot;icon&quot;>⊞</i> Overview"><i class="icon">⊞</i> Vue d'ensemble</a>
+    <a class="cds--side-nav__link" href="functional.html" data-en="<i class=&quot;icon&quot;>⬡</i> Functional Architecture"><i class="icon">⬡</i> Architecture Fonctionnelle</a>
+    <a class="cds--side-nav__link" href="technical.html" data-en="<i class=&quot;icon&quot;>⚙</i> Technical Architecture"><i class="icon">⚙</i> Architecture Technique</a>
+    <a class="cds--side-nav__link" href="sequences.html" data-en="<i class=&quot;icon&quot;>↔</i> Sequence Diagrams"><i class="icon">↔</i> Diagrammes de Séquence</a>
+    <a class="cds--side-nav__link" href="rules.html" data-en="<i class=&quot;icon&quot;>✔</i> Business Rules"><i class="icon">✔</i> Règles Métier</a>
   </nav>
 
   <main class="cds--content">
     <nav class="cds--breadcrumb">
-      <a href="index.html">Accueil</a>
+      <a href="index.html" data-en="Home">Accueil</a>
       <span class="sep">/</span>
-      <span class="current">Vue d'ensemble</span>
+      <span class="current" data-en="Overview">Vue d'ensemble</span>
     </nav>
 
-    <h1>Banking JPA Application — Lab 03</h1>
-    <p class="page-lead">
+    <h1 data-en="Banking JPA Application - Lab 03">Banking JPA Application — Lab 03</h1>
+    <p class="page-lead" data-en="Introduction to JPA/EclipseLink with PostgreSQL, Flyway migrations and <code>RESOURCE_LOCAL</code> transactions on Open Liberty 23">
       Introduction à JPA/EclipseLink avec PostgreSQL, gestion des migrations Flyway
       et transactions <code>RESOURCE_LOCAL</code> sur Open Liberty 23.
     </p>
 
     <div class="cds--inline-notification" role="status">
       <span>ℹ</span>
-      <div>
+      <div data-en="<strong>Lab 03 -</strong> Introduce JPA/EclipseLink with PostgreSQL, Flyway migrations and RESOURCE_LOCAL transaction management.">
         <strong>Lab 03 —</strong> Introduce JPA/EclipseLink with PostgreSQL, Flyway migrations
         and RESOURCE_LOCAL transaction management.
       </div>
     </div>
 
     <!-- Identité du projet -->
-    <h2>Identité du projet</h2>
+    <h2 data-en="Project Identity">Identité du projet</h2>
     <div class="cds--data-table-container">
       <table class="cds--data-table">
         <thead>
           <tr>
-            <th>Propriété</th>
-            <th>Valeur</th>
+            <th data-en="Property">Propriété</th>
+            <th data-en="Value">Valeur</th>
           </tr>
         </thead>
         <tbody>
-          <tr><td>Nom</td><td>Banking JPA Application — Lab 03</td></tr>
+          <tr><td data-en="Name">Nom</td><td data-en="Banking JPA Application - Lab 03">Banking JPA Application — Lab 03</td></tr>
           <tr><td>ArtifactId</td><td><code>banking-jpa-app</code></td></tr>
           <tr><td>Java</td><td>17</td></tr>
           <tr><td>Jakarta EE</td><td>10</td></tr>
           <tr><td>MicroProfile</td><td>6.0</td></tr>
-          <tr><td>Serveur d'application</td><td>Open Liberty 23</td></tr>
-          <tr><td>Base de données</td><td>PostgreSQL 42.7.14</td></tr>
+          <tr><td data-en="Application Server">Serveur d'application</td><td>Open Liberty 23</td></tr>
+          <tr><td data-en="Database">Base de données</td><td>PostgreSQL 42.7.14</td></tr>
           <tr><td>ORM</td><td>EclipseLink</td></tr>
           <tr><td>Migrations</td><td>Flyway 10.4.1</td></tr>
           <tr><td>Packaging</td><td>WAR</td></tr>
-          <tr><td>Port HTTP</td><td>9080</td></tr>
-          <tr><td>Port HTTPS</td><td>9443</td></tr>
+          <tr><td data-en="HTTP Port">Port HTTP</td><td>9080</td></tr>
+          <tr><td data-en="HTTPS Port">Port HTTPS</td><td>9443</td></tr>
         </tbody>
       </table>
     </div>
 
     <!-- Stack technique -->
-    <h2>Stack technique</h2>
+    <h2 data-en="Technical Stack">Stack technique</h2>
     <div class="tag-stack">
       <span class="cds--tag cds--tag--blue">Jakarta EE 10</span>
       <span class="cds--tag cds--tag--blue">MicroProfile 6.0</span>
@@ -90,16 +96,16 @@
       <table class="cds--data-table">
         <thead>
           <tr>
-            <th>Dépendance</th>
+            <th data-en="Dependency">Dépendance</th>
             <th>Version</th>
-            <th>Rôle</th>
+            <th data-en="Role">Rôle</th>
           </tr>
         </thead>
         <tbody>
           <tr>
             <td><code>jakarta.jakartaee-api</code></td>
             <td>10</td>
-            <td>API Jakarta EE (Servlet, JPA, CDI, Validation…)</td>
+            <td data-en="API Jakarta EE (Servlet, JPA, CDI, Validation...)">API Jakarta EE (Servlet, JPA, CDI, Validation…)</td>
           </tr>
           <tr>
             <td><code>microprofile</code></td>
@@ -114,17 +120,17 @@
           <tr>
             <td><code>flyway-core</code></td>
             <td>10.4.1</td>
-            <td>Migrations de schéma automatiques</td>
+            <td data-en="Automatic Schema Migrations">Migrations de schéma automatiques</td>
           </tr>
           <tr>
             <td><code>jakarta.servlet.jsp.jstl-api</code></td>
             <td>3.0.1</td>
-            <td>JSTL — rendu des vues JSP</td>
+            <td data-en="JSTL — rendering JSP views">JSTL — rendu des vues JSP</td>
           </tr>
           <tr>
             <td><code>junit-jupiter</code></td>
             <td>5.10.1</td>
-            <td>Tests unitaires JUnit 5</td>
+            <td data-en="Unit Tests JUnit 5">Tests unitaires JUnit 5</td>
           </tr>
         </tbody>
       </table>
@@ -134,20 +140,20 @@
     <h2>Navigation</h2>
     <div class="tile-grid">
       <a class="cds--tile" href="functional.html" style="display:block;text-decoration:none;">
-        <h3>⬡ Architecture Fonctionnelle</h3>
-        <p>Domaines métier, composants Jakarta EE, entités JPA et flux applicatifs.</p>
+        <h3 data-en="⬡ Functional Architecture">⬡ Architecture Fonctionnelle</h3>
+        <p data-en="Business Domains, Jakarta EE Components, JPA Entities, and Application Flows.">Domaines métier, composants Jakarta EE, entités JPA et flux applicatifs.</p>
       </a>
       <a class="cds--tile" href="technical.html" style="display:block;text-decoration:none;">
-        <h3>⚙ Architecture Technique</h3>
-        <p>Couches techniques, persistence unit, server.xml, datasources et JNDI.</p>
+        <h3 data-en="⚙ Technical Architecture">⚙ Architecture Technique</h3>
+        <p data-en="Technical Layers, Persistence Unit, server.xml, DataSources, and JNDI.">Couches techniques, persistence unit, server.xml, datasources et JNDI.</p>
       </a>
       <a class="cds--tile" href="sequences.html" style="display:block;text-decoration:none;">
-        <h3>↔ Diagrammes de Séquence</h3>
-        <p>Flux détaillés : liste clients, création, validation de transaction.</p>
+        <h3 data-en="↔ Sequence Diagrams">↔ Diagrammes de Séquence</h3>
+        <p data-en="Detailed Flow: List Clients, Creation, Transaction Validation.">Flux détaillés : liste clients, création, validation de transaction.</p>
       </a>
       <a class="cds--tile" href="rules.html" style="display:block;text-decoration:none;">
-        <h3>✔ Règles Métier</h3>
-        <p>12 règles : validation, transactions, cascade, PRG, Flyway, content negotiation.</p>
+        <h3 data-en="✔ Business Rules">✔ Règles Métier</h3>
+        <p data-en="12 rules: validation, transactions, cascade, PRG, Flyway, content negotiation.">12 règles : validation, transactions, cascade, PRG, Flyway, content negotiation.</p>
       </a>
     </div>
 
@@ -158,5 +164,6 @@
 <footer class="cds--footer">
   Banking JPA Application — Lab 03 &nbsp;·&nbsp; Jakarta EE 10 / Open Liberty 23 &nbsp;·&nbsp; © 2025 Olivier Planson
 </footer>
+<script src="assets/lang-toggle.js"></script>
 </body>
 </html>

@@ -4,10 +4,11 @@
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Bank Security — Lab 09 | Architecture Technique</title>
+  <title data-en="Bank Security — Lab 09 | Technical Architecture">Bank Security — Lab 09 | Architecture Technique</title>
   <link rel="stylesheet" href="assets/carbon.css"/>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;600&family=IBM+Plex+Mono&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="assets/lang-toggle.css"/>
 </head>
 <body>
 
@@ -19,34 +20,39 @@
   </a>
   <span class="cds--header__divider">|</span>
   <span style="font-size:.75rem;color:#8d8d8d;">Jakarta EE 10 · MicroProfile 6.1 · Open Liberty 24.0.0.1</span>
+  <div class="lang-toggle" id="lang-toggle" role="group" aria-label="Language / Langue">
+    <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+    <span class="sep">|</span>
+    <button type="button" data-set-lang="fr" aria-pressed="true" class="active">FR</button>
+  </div>
 </header>
 
 <div class="cds--shell">
-  <nav class="cds--side-nav" aria-label="Navigation principale">
+  <nav data-aria-label-en="Main Navigation" class="cds--side-nav" aria-label="Navigation principale">
     <p class="cds--side-nav__section-title">Documentation</p>
-    <a class="cds--side-nav__link" href="index.html"><i class="icon">🏠</i> Vue d'ensemble</a>
-    <a class="cds--side-nav__link" href="functional.html"><i class="icon">⚙️</i> Architecture Fonctionnelle</a>
-    <a class="cds--side-nav__link active" href="technical.html"><i class="icon">🏗️</i> Architecture Technique</a>
-    <a class="cds--side-nav__link" href="sequences.html"><i class="icon">🔄</i> Diagrammes de Séquence</a>
-    <a class="cds--side-nav__link" href="rules.html"><i class="icon">📋</i> Règles de Sécurité</a>
+    <a class="cds--side-nav__link" href="index.html" data-en="<i class=&quot;icon&quot;>🏠</i> Overview"><i class="icon">🏠</i> Vue d'ensemble</a>
+    <a class="cds--side-nav__link" href="functional.html" data-en="<i class=&quot;icon&quot;>⚙️</i> Functional Architecture"><i class="icon">⚙️</i> Architecture Fonctionnelle</a>
+    <a class="cds--side-nav__link active" href="technical.html" data-en="<i class=&quot;icon&quot;>🏗️</i> Technical Architecture"><i class="icon">🏗️</i> Architecture Technique</a>
+    <a class="cds--side-nav__link" href="sequences.html" data-en="<i class=&quot;icon&quot;>🔄</i> Sequence Diagrams"><i class="icon">🔄</i> Diagrammes de Séquence</a>
+    <a class="cds--side-nav__link" href="rules.html" data-en="<i class=&quot;icon&quot;>📋</i> Security Rules"><i class="icon">📋</i> Règles de Sécurité</a>
   </nav>
 
   <main class="cds--content">
     <nav class="cds--breadcrumb">
-      <a href="index.html">Vue d'ensemble</a>
+      <a href="index.html" data-en="Overview">Vue d'ensemble</a>
       <span class="sep">/</span>
-      <span class="current">Architecture Technique</span>
+      <span class="current" data-en="Technical Architecture">Architecture Technique</span>
     </nav>
 
-    <h1>Architecture Technique</h1>
-    <p class="page-lead">
+    <h1 data-en="Technical Architecture">Architecture Technique</h1>
+    <p class="page-lead" data-en="Description of security layers, JWT lifecycle, PostgreSQL database schema, Open Liberty configuration, and the full REST endpoint catalog.">
       Description des couches techniques de sécurité, du cycle de vie JWT,
       du schéma de base de données PostgreSQL, de la configuration Open Liberty
       et du catalogue complet des endpoints REST.
     </p>
 
     <!-- ── Couches de sécurité SVG ── -->
-    <h2>Couches de sécurité</h2>
+    <h2 data-en="Security Layers">Couches de sécurité</h2>
     <div class="arch-box">
       <svg viewBox="0 0 700 340" xmlns="http://www.w3.org/2000/svg" font-family="IBM Plex Sans,Arial,sans-serif" font-size="12" width="100%">
         <!-- Layer backgrounds -->
@@ -57,17 +63,17 @@
         <rect x="10"  y="250" width="680" height="46"  rx="4" fill="#d9fbfb" stroke="#004144" stroke-width="1.5"/>
         <rect x="10"  y="294" width="680" height="40"  rx="4" fill="#f4f4f4"  stroke="#8d8d8d" stroke-width="1.5"/>
         <!-- Layer labels left -->
-        <text x="24" y="29" fill="#750e13" font-weight="700" font-size="10" text-transform="uppercase" letter-spacing=".06em">COUCHE 1</text>
+        <text x="24" y="29" fill="#750e13" font-weight="700" font-size="10" text-transform="uppercase" letter-spacing=".06em" data-en="Layer 1">COUCHE 1</text>
         <text x="24" y="49" fill="#750e13" font-size="12" font-weight="600">Internet → SecurityHeadersFilter + CorsFilter</text>
-        <text x="24" y="89" fill="#491d8b" font-weight="700" font-size="10">COUCHE 2</text>
+        <text x="24" y="89" fill="#491d8b" font-weight="700" font-size="10" data-en="Layer 2">COUCHE 2</text>
         <text x="24" y="109" fill="#491d8b" font-size="12" font-weight="600">JwtAuthenticationMechanism  →  DatabaseIdentityStore</text>
-        <text x="24" y="149" fill="#0043ce" font-weight="700" font-size="10">COUCHE 3</text>
-        <text x="24" y="169" fill="#0043ce" font-size="12" font-weight="600">JAX-RS Resource  →  @RolesAllowed (déclaratif)</text>
-        <text x="24" y="209" fill="#0e6027" font-weight="700" font-size="10">COUCHE 4</text>
-        <text x="24" y="229" fill="#0e6027" font-size="12" font-weight="600">Programmatic SecurityContext  →  isUserInRole()</text>
-        <text x="24" y="269" fill="#004144" font-weight="700" font-size="10">COUCHE 5</text>
-        <text x="24" y="289" fill="#004144" font-size="12" font-weight="600">Services métier  →  JPA / PostgreSQL</text>
-        <text x="24" y="316" fill="#525252" font-size="12" font-weight="600">SecurityAuditService  →  Persistance des événements de sécurité</text>
+        <text x="24" y="149" fill="#0043ce" font-weight="700" font-size="10" data-en="Layer 3">COUCHE 3</text>
+        <text x="24" y="169" fill="#0043ce" font-size="12" font-weight="600" data-en="JAX-RS Resource → @RolesAllowed (declarative)">JAX-RS Resource  →  @RolesAllowed (déclaratif)</text>
+        <text x="24" y="209" fill="#0e6027" font-weight="700" font-size="10" data-en="Layer 4">COUCHE 4</text>
+        <text x="24" y="229" fill="#0e6027" font-size="12" font-weight="600" data-en="Programmatic Security Context → isUserInRole()">Programmatic SecurityContext  →  isUserInRole()</text>
+        <text x="24" y="269" fill="#004144" font-weight="700" font-size="10" data-en="Layer 5">COUCHE 5</text>
+        <text x="24" y="289" fill="#004144" font-size="12" font-weight="600" data-en="Business Services → JPA / PostgreSQL">Services métier  →  JPA / PostgreSQL</text>
+        <text x="24" y="316" fill="#525252" font-size="12" font-weight="600" data-en="SecurityAuditService → Persistence of Security Events">SecurityAuditService  →  Persistance des événements de sécurité</text>
         <!-- Arrow down -->
         <line x1="650" y1="56" x2="650" y2="68" stroke="#525252" stroke-width="2" marker-end="url(#arrd)"/>
         <line x1="650" y1="116" x2="650" y2="128" stroke="#525252" stroke-width="2" marker-end="url(#arrd)"/>
@@ -83,7 +89,7 @@
     </div>
 
     <!-- ── Cycle de vie JWT ── -->
-    <h2>Cycle de vie du token JWT</h2>
+    <h2 data-en="JWT Token Lifecycle">Cycle de vie du token JWT</h2>
     <div class="arch-box">
       <svg viewBox="0 0 820 200" xmlns="http://www.w3.org/2000/svg" font-family="IBM Plex Mono,Courier New,monospace" font-size="10.5" width="100%">
         <!-- Phase 1 : Login -->
@@ -99,7 +105,7 @@
         <rect x="288" y="10" width="128" height="50" rx="3" fill="#e8daff" stroke="#491d8b" stroke-width="1.2"/>
         <text x="352" y="31" text-anchor="middle" fill="#491d8b" font-weight="700">JwtService</text>
         <text x="352" y="44" text-anchor="middle" fill="#491d8b">.generateToken()</text>
-        <text x="352" y="57" text-anchor="middle" fill="#491d8b">HS256 · 24h</text>
+        <text x="352" y="57" text-anchor="middle" fill="#491d8b" data-en="HS256 for 24h">HS256 · 24h</text>
         <!-- Phase 4 : AuthResponse -->
         <rect x="432" y="10" width="118" height="50" rx="3" fill="#defbe6" stroke="#0e6027" stroke-width="1.2"/>
         <text x="491" y="31" text-anchor="middle" fill="#0e6027" font-weight="700">AuthResponse</text>
@@ -110,10 +116,10 @@
         <line x1="416" y1="35" x2="430" y2="35" stroke="#525252" stroke-width="1.5" marker-end="url(#arrh)"/>
         <!-- Phase 2 : Client stores token → subsequent request -->
         <rect x="4"   y="130" width="118" height="50" rx="3" fill="#f5e0c3" stroke="#5d3b1e" stroke-width="1.2"/>
-        <text x="63"  y="151" text-anchor="middle" fill="#5d3b1e" font-weight="700">Client stocke</text>
-        <text x="63"  y="167" text-anchor="middle" fill="#5d3b1e">le token</text>
+        <text x="63"  y="151" text-anchor="middle" fill="#5d3b1e" font-weight="700" data-en="Client stores">Client stocke</text>
+        <text x="63"  y="167" text-anchor="middle" fill="#5d3b1e" data-en="the token">le token</text>
         <rect x="140" y="130" width="136" height="50" rx="3" fill="#d0e2ff" stroke="#0043ce" stroke-width="1.2"/>
-        <text x="208" y="148" text-anchor="middle" fill="#0043ce" font-weight="700">Requête suivante</text>
+        <text x="208" y="148" text-anchor="middle" fill="#0043ce" font-weight="700" data-en="Next Request">Requête suivante</text>
         <text x="208" y="161" text-anchor="middle" fill="#0043ce">Authorization:</text>
         <text x="208" y="174" text-anchor="middle" fill="#0043ce">Bearer &lt;token&gt;</text>
         <rect x="292" y="130" width="134" height="50" rx="3" fill="#e8daff" stroke="#491d8b" stroke-width="1.2"/>
@@ -123,10 +129,10 @@
         <rect x="442" y="130" width="134" height="50" rx="3" fill="#defbe6" stroke="#0e6027" stroke-width="1.2"/>
         <text x="509" y="148" text-anchor="middle" fill="#0e6027" font-weight="700">JwtService</text>
         <text x="509" y="161" text-anchor="middle" fill="#0e6027">.parseToken()</text>
-        <text x="509" y="174" text-anchor="middle" fill="#0e6027">→ principal+roles</text>
+        <text x="509" y="174" text-anchor="middle" fill="#0e6027" data-en="→ Principal+Roles">→ principal+roles</text>
         <rect x="592" y="130" width="130" height="50" rx="3" fill="#defbe6" stroke="#0e6027" stroke-width="1.2"/>
         <text x="657" y="148" text-anchor="middle" fill="#0e6027" font-weight="700">Security</text>
-        <text x="657" y="161" text-anchor="middle" fill="#0e6027">Context peuplé</text>
+        <text x="657" y="161" text-anchor="middle" fill="#0e6027" data-en="Populated Context">Context peuplé</text>
         <text x="657" y="174" text-anchor="middle" fill="#0e6027">→ @RolesAllowed</text>
         <!-- Arrows phase 2 -->
         <line x1="122" y1="155" x2="138" y2="155" stroke="#525252" stroke-width="1.5" marker-end="url(#arrh)"/>
@@ -149,7 +155,7 @@
     </div>
 
     <!-- ── Schéma BDD ── -->
-    <h2>Schéma de base de données PostgreSQL</h2>
+    <h2 data-en="PostgreSQL Database Schema">Schéma de base de données PostgreSQL</h2>
     <div class="tile-grid">
       <div class="cds--tile">
         <h3>Table <code>users</code></h3>
@@ -157,7 +163,7 @@
           <li><code>id</code> — BIGSERIAL PK</li>
           <li><code>username</code> — VARCHAR UNIQUE NOT NULL</li>
           <li><code>email</code> — VARCHAR UNIQUE NOT NULL</li>
-          <li><code>password</code> — TEXT (hash PBKDF2)</li>
+          <li data-en="<code>password</code> — TEXT (PBKDF2 hash)"><code>password</code> — TEXT (hash PBKDF2)</li>
           <li><code>enabled</code> — BOOLEAN DEFAULT true</li>
           <li><code>account_locked</code> — BOOLEAN DEFAULT false</li>
           <li><code>failed_login_attempts</code> — INT DEFAULT 0</li>
@@ -210,7 +216,7 @@
         </ul>
       </div>
       <div class="cds--tile">
-        <h3>Paramètres de sécurité</h3>
+        <h3 data-en="Security Settings">Paramètres de sécurité</h3>
         <ul>
           <li><code>jwt.secret</code> — minimum 256 bits (HS256)</li>
           <li><code>jwt.expiration.hours</code> = 24</li>
@@ -221,119 +227,119 @@
     </div>
 
     <!-- ── Endpoints ── -->
-    <h2>Catalogue des endpoints REST</h2>
+    <h2 data-en="RESTful Endpoints Catalog">Catalogue des endpoints REST</h2>
 
-    <h3>AuthResource — Authentification (<code>/api/auth</code>)</h3>
+    <h3 data-en="AuthResource — Authentication (<code>/api/auth</code>)">AuthResource — Authentification (<code>/api/auth</code>)</h3>
     <div class="cds--data-table-container">
       <table class="cds--data-table">
         <thead>
-          <tr><th>Méthode</th><th>Chemin</th><th>Accès</th><th>Description</th></tr>
+          <tr><th data-en="Method">Méthode</th><th data-en="Path">Chemin</th><th data-en="Access">Accès</th><th>Description</th></tr>
         </thead>
         <tbody>
           <tr>
             <td><span class="cds--tag cds--tag--blue">POST</span></td>
             <td><code>/api/auth/login</code></td>
             <td><span class="cds--tag cds--tag--green">Public</span></td>
-            <td>Authentification par identifiants, retourne un token JWT</td>
+            <td data-en="Authentication by credentials, returns a JWT token">Authentification par identifiants, retourne un token JWT</td>
           </tr>
           <tr>
             <td><span class="cds--tag cds--tag--blue">POST</span></td>
             <td><code>/api/auth/register</code></td>
             <td><span class="cds--tag cds--tag--green">Public</span></td>
-            <td>Inscription — rôle CUSTOMER assigné automatiquement</td>
+            <td data-en="Registration - role CUSTOMER assigned automatically">Inscription — rôle CUSTOMER assigné automatiquement</td>
           </tr>
           <tr>
             <td><span class="cds--tag cds--tag--blue">POST</span></td>
             <td><code>/api/auth/logout</code></td>
             <td><span class="cds--tag cds--tag--teal">@PermitAll</span></td>
-            <td>Déconnexion (tout utilisateur authentifié)</td>
+            <td data-en="Logout (all authenticated users)">Déconnexion (tout utilisateur authentifié)</td>
           </tr>
           <tr>
             <td><span class="cds--tag cds--tag--teal">GET</span></td>
             <td><code>/api/auth/me</code></td>
             <td><span class="cds--tag cds--tag--teal">@PermitAll</span></td>
-            <td>Profil de l'utilisateur courant</td>
+            <td data-en="Current User Profile">Profil de l'utilisateur courant</td>
           </tr>
         </tbody>
       </table>
     </div>
 
-    <h3>AccountResource — Comptes (<code>/api/accounts</code>)</h3>
+    <h3 data-en="AccountResource — Accounts (<code>/api/accounts</code>)">AccountResource — Comptes (<code>/api/accounts</code>)</h3>
     <div class="cds--data-table-container">
       <table class="cds--data-table">
         <thead>
-          <tr><th>Méthode</th><th>Chemin</th><th>Rôles</th><th>Description</th></tr>
+          <tr><th data-en="Method">Méthode</th><th data-en="Path">Chemin</th><th data-en="Roles">Rôles</th><th>Description</th></tr>
         </thead>
         <tbody>
           <tr>
             <td><span class="cds--tag cds--tag--teal">GET</span></td>
             <td><code>/api/accounts</code></td>
             <td><span class="cds--tag cds--tag--red">ADMIN</span> <span class="cds--tag cds--tag--purple">MANAGER</span></td>
-            <td>Liste tous les comptes</td>
+            <td data-en="List all accounts">Liste tous les comptes</td>
           </tr>
           <tr>
             <td><span class="cds--tag cds--tag--teal">GET</span></td>
             <td><code>/api/accounts/my</code></td>
-            <td>Tous les rôles</td>
-            <td>Comptes de l'utilisateur connecté</td>
+            <td data-en="All Roles">Tous les rôles</td>
+            <td data-en="User's Accounts">Comptes de l'utilisateur connecté</td>
           </tr>
           <tr>
             <td><span class="cds--tag cds--tag--teal">GET</span></td>
             <td><code>/api/accounts/{id}</code></td>
-            <td>Tous les rôles + ownership CUSTOMER</td>
-            <td>Détail d'un compte</td>
+            <td data-en="All roles + ownership CUSTOMER">Tous les rôles + ownership CUSTOMER</td>
+            <td data-en="Account Detail">Détail d'un compte</td>
           </tr>
           <tr>
             <td><span class="cds--tag cds--tag--blue">POST</span></td>
             <td><code>/api/accounts</code></td>
-            <td><span class="cds--tag cds--tag--red">ADMIN</span> <span class="cds--tag cds--tag--purple">MANAGER</span> <span class="cds--tag cds--tag--blue">TELLER</span></td>
-            <td>Crée un nouveau compte</td>
+            <td data-en="<span class=&quot;cds--tag cds--tag--red&quot;>ADMIN</span> <span class=&quot;cds--tag cds--tag--purple&quot;>MANAGER</span> <span class=&quot;cds--tag cds--tag--blue&quot;>Teller</span>"><span class="cds--tag cds--tag--red">ADMIN</span> <span class="cds--tag cds--tag--purple">MANAGER</span> <span class="cds--tag cds--tag--blue">TELLER</span></td>
+            <td data-en="Create a new account">Crée un nouveau compte</td>
           </tr>
           <tr>
             <td><span class="cds--tag cds--tag--blue">POST</span></td>
             <td><code>/api/accounts/{id}/deposit</code></td>
-            <td><span class="cds--tag cds--tag--red">ADMIN</span> <span class="cds--tag cds--tag--purple">MANAGER</span> <span class="cds--tag cds--tag--blue">TELLER</span></td>
-            <td>Dépôt sur un compte</td>
+            <td data-en="<span class=&quot;cds--tag cds--tag--red&quot;>ADMIN</span> <span class=&quot;cds--tag cds--tag--purple&quot;>MANAGER</span> <span class=&quot;cds--tag cds--tag--blue&quot;>Teller</span>"><span class="cds--tag cds--tag--red">ADMIN</span> <span class="cds--tag cds--tag--purple">MANAGER</span> <span class="cds--tag cds--tag--blue">TELLER</span></td>
+            <td data-en="Deposit to an Account">Dépôt sur un compte</td>
           </tr>
           <tr>
             <td><span class="cds--tag cds--tag--blue">POST</span></td>
             <td><code>/api/accounts/{id}/withdraw</code></td>
-            <td><span class="cds--tag cds--tag--red">ADMIN</span> <span class="cds--tag cds--tag--purple">MANAGER</span> <span class="cds--tag cds--tag--blue">TELLER</span></td>
-            <td>Retrait depuis un compte</td>
+            <td data-en="<span class=&quot;cds--tag cds--tag--red&quot;>ADMIN</span> <span class=&quot;cds--tag cds--tag--purple&quot;>MANAGER</span> <span class=&quot;cds--tag cds--tag--blue&quot;>Teller</span>"><span class="cds--tag cds--tag--red">ADMIN</span> <span class="cds--tag cds--tag--purple">MANAGER</span> <span class="cds--tag cds--tag--blue">TELLER</span></td>
+            <td data-en="Withdraw from an account">Retrait depuis un compte</td>
           </tr>
           <tr>
             <td><span class="cds--tag cds--tag--blue">POST</span></td>
             <td><code>/api/accounts/transfer</code></td>
             <td><span class="cds--tag cds--tag--red">ADMIN</span> <span class="cds--tag cds--tag--purple">MANAGER</span></td>
-            <td>Virement entre comptes</td>
+            <td data-en="Transfer Between Accounts">Virement entre comptes</td>
           </tr>
           <tr>
             <td><span class="cds--tag cds--tag--red">DELETE</span></td>
             <td><code>/api/accounts/{id}</code></td>
             <td><span class="cds--tag cds--tag--red">ADMIN</span></td>
-            <td>Suppression d'un compte</td>
+            <td data-en="Deletion of an Account">Suppression d'un compte</td>
           </tr>
         </tbody>
       </table>
     </div>
 
-    <h3>Endpoints publics / MicroProfile</h3>
+    <h3 data-en="Public Endpoints / MicroProfile">Endpoints publics / MicroProfile</h3>
     <div class="cds--data-table-container">
       <table class="cds--data-table">
         <thead>
-          <tr><th>Chemin</th><th>Accès</th><th>Description</th></tr>
+          <tr><th data-en="Path">Chemin</th><th data-en="Access">Accès</th><th>Description</th></tr>
         </thead>
         <tbody>
-          <tr><td><code>/health</code></td><td><span class="cds--tag cds--tag--green">Public</span></td><td>MicroProfile Health — liveness + readiness</td></tr>
+          <tr><td><code>/health</code></td><td><span class="cds--tag cds--tag--green">Public</span></td><td data-en="MicroProfile Health - Liveness + Readiness">MicroProfile Health — liveness + readiness</td></tr>
           <tr><td><code>/metrics</code></td><td><span class="cds--tag cds--tag--green">Public</span></td><td>MicroProfile Metrics</td></tr>
           <tr><td><code>/openapi</code></td><td><span class="cds--tag cds--tag--green">Public</span></td><td>MicroProfile OpenAPI</td></tr>
-          <tr><td>Ressources statiques</td><td><span class="cds--tag cds--tag--green">Public</span></td><td>HTML, CSS, JS, images</td></tr>
+          <tr><td data-en="Static Resources">Ressources statiques</td><td><span class="cds--tag cds--tag--green">Public</span></td><td>HTML, CSS, JS, images</td></tr>
         </tbody>
       </table>
     </div>
 
     <hr class="cds--divider"/>
-    <p style="font-size:.75rem;color:#a8a8a8;">
+    <p style="font-size:.75rem;color:#a8a8a8;" data-en="Group: <code>com.bank</code> · Artifact: <code>bank-security</code> · Java 17 · Jakarta EE 10 · Open Liberty 24.0.0.1">
       Groupe : <code>com.bank</code> · Artefact : <code>bank-security</code> · Java 17 · Jakarta EE 10 · Open Liberty 24.0.0.1
     </p>
   </main>
@@ -342,5 +348,6 @@
 <footer class="cds--footer">
   Bank Security Application — Lab 09 · Jakarta EE 10 Security · © 2025 Olivier Planson
 </footer>
+<script src="assets/lang-toggle.js"></script>
 </body>
 </html>

@@ -4,70 +4,76 @@
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Banking EJB App — Règles Métier</title>
+  <title data-en="Banking EJB App — Business Rules">Banking EJB App — Règles Métier</title>
   <link rel="stylesheet" href="assets/carbon.css"/>
+  <link rel="stylesheet" href="assets/lang-toggle.css"/>
 </head>
 <body>
 
 <header class="cds--header">
-  <a class="cds--header__name" href="index.html">☕ Jakarta EE 10 <span>/ Banking EJB Application — Lab 04B</span></a>
+  <a class="cds--header__name" href="index.html" data-en="☕ Jakarta EE 10 <span>/ Banking EJB Application - Lab 04B</span>">☕ Jakarta EE 10 <span>/ Banking EJB Application — Lab 04B</span></a>
+  <div class="lang-toggle" id="lang-toggle" role="group" aria-label="Language / Langue">
+    <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+    <span class="sep">|</span>
+    <button type="button" data-set-lang="fr" aria-pressed="true" class="active">FR</button>
+  </div>
 </header>
 
 <div class="cds--shell">
   <nav class="cds--side-nav">
     <p class="cds--side-nav__section-title">Navigation</p>
-    <a class="cds--side-nav__link" href="index.html"><i class="icon">⌂</i> Vue d'ensemble</a>
-    <a class="cds--side-nav__link" href="functional.html"><i class="icon">⬡</i> Architecture Fonctionnelle</a>
-    <a class="cds--side-nav__link" href="technical.html"><i class="icon">⚙</i> Architecture Technique</a>
-    <a class="cds--side-nav__link" href="sequences.html"><i class="icon">⇄</i> Diagrammes de séquence</a>
-    <a class="cds--side-nav__link active" href="rules.html"><i class="icon">⚑</i> Règles métier</a>
-    <p class="cds--side-nav__section-title" style="margin-top:1.5rem">Règles</p>
+    <a class="cds--side-nav__link" href="index.html" data-en="<i class=&quot;icon&quot;>⌂</i> Overview"><i class="icon">⌂</i> Vue d'ensemble</a>
+    <a class="cds--side-nav__link" href="functional.html" data-en="<i class=&quot;icon&quot;>⬡</i> Functional Architecture"><i class="icon">⬡</i> Architecture Fonctionnelle</a>
+    <a class="cds--side-nav__link" href="technical.html" data-en="<i class=&quot;icon&quot;>⚙</i> Technical Architecture"><i class="icon">⚙</i> Architecture Technique</a>
+    <a class="cds--side-nav__link" href="sequences.html" data-en="<i class=&quot;icon&quot;>⇄</i> Sequence Diagrams"><i class="icon">⇄</i> Diagrammes de séquence</a>
+    <a class="cds--side-nav__link active" href="rules.html" data-en="<i class=&quot;icon&quot;>⚑</i> Business Rules"><i class="icon">⚑</i> Règles métier</a>
+    <p class="cds--side-nav__section-title" style="margin-top:1.5rem" data-en="Rules">Règles</p>
     <a class="cds--side-nav__link" href="#transactions">Transactions</a>
-    <a class="cds--side-nav__link" href="#security">Sécurité &amp; Rôles</a>
-    <a class="cds--side-nav__link" href="#limits">Plafonds</a>
+    <a class="cds--side-nav__link" href="#security" data-en="Security &amp;amp; Roles">Sécurité &amp; Rôles</a>
+    <a class="cds--side-nav__link" href="#limits" data-en="Ceilings">Plafonds</a>
     <a class="cds--side-nav__link" href="#config">Configuration</a>
-    <a class="cds--side-nav__link" href="#accounts">Comptes</a>
+    <a class="cds--side-nav__link" href="#accounts" data-en="Accounts">Comptes</a>
     <a class="cds--side-nav__link" href="#infra">Infrastructure</a>
   </nav>
 
   <main class="cds--content">
 
-    <div class="cds--breadcrumb">
+    <div class="cds--breadcrumb" data-en="<a href=&quot;index.html&quot;>Overview</a> <span class=&quot;sep&quot;>/</span> <span class=&quot;current&quot;>Business Rules</span>">
       <a href="index.html">Vue d'ensemble</a>
       <span class="sep">/</span>
       <span class="current">Règles métier</span>
     </div>
 
-    <h1>Règles métier</h1>
-    <p class="page-lead">
+    <h1 data-en="Business Rules">Règles métier</h1>
+    <p class="page-lead" data-en="12 rules structuring the behavior of the banking EJB. Critical rules ensure data integrity and security. Warning rules signal significant constraints.">
       12 règles structurant le comportement de l'application bancaire EJB.
       Les règles critiques garantissent l'intégrité des données et la sécurité.
       Les règles d'avertissement signalent des contraintes importantes.
     </p>
 
     <!-- Legend -->
-    <div class="tag-stack">
+    <div class="tag-stack" data-en="<span class=&quot;cds--tag cds--tag--red&quot;>● Review</span> <span class=&quot;cds--tag cds--tag--warm&quot;>● Warning</span> <span class=&quot;cds--tag cds--tag--blue&quot;>● Standard</span>">
       <span class="cds--tag cds--tag--red">● Critique</span>
       <span class="cds--tag cds--tag--warm">● Avertissement</span>
       <span class="cds--tag cds--tag--blue">● Standard</span>
     </div>
 
     <!-- ─── Transactions ─── -->
-    <h2 id="transactions">Transactions &amp; Intégrité</h2>
+    <h2 id="transactions" data-en="Transactions &amp;amp; Integrity">Transactions &amp; Intégrité</h2>
 
     <div class="rule-card critical">
       <div class="rule-id">
         <span class="cds--tag cds--tag--red">CRITIQUE</span>
         R1
       </div>
-      <div class="rule-title">Transfert atomique — débit et crédit dans la même transaction CMT</div>
-      <div class="rule-desc">
+      <div class="rule-title" data-en="Atomic Transfer - Debit and Credit in the same CMT transaction">Transfert atomique — débit et crédit dans la même transaction CMT</div>
+      <div class="rule-desc" data-en="The debit (source account) and credit (destination account) operations must be executed in the <strong>same CMT transaction with REQUIRED</strong> attribute. Any exception (insufficient balance, suspended account, JPA error) causes an automatic rollback of both operations, ensuring no funds are lost or created inadvertently.">
         Les opérations de débit (compte source) et de crédit (compte destinataire) doivent s'exécuter
         dans la <strong>même transaction CMT avec attribut REQUIRED</strong>. Toute exception (solde insuffisant,
         compte suspendu, erreur JPA) provoque un rollback automatique des deux opérations, garantissant
         qu'aucun fonds n'est perdu ni créé de toutes pièces.
       </div>
-      <p style="margin-top:.75rem;margin-bottom:0;font-size:.75rem;color:#a8a8a8;">
+      <p style="margin-top:.75rem;margin-bottom:0;font-size:.75rem;color:#a8a8a8;" data-en="Source: <code>AccountServiceBean.transfer(fromId, toId, amount)</code> — <code>@TransactionAttribute(REQUIRED)</code>">
         Source : <code>AccountServiceBean.transfer(fromId, toId, amount)</code> —
         <code>@TransactionAttribute(REQUIRED)</code>
       </p>
@@ -78,91 +84,91 @@
         <span class="cds--tag cds--tag--red">CRITIQUE</span>
         R2
       </div>
-      <div class="rule-title">Verrouillage optimiste (@Version) — prévention des modifications concurrentes</div>
-      <div class="rule-desc">
+      <div class="rule-title" data-en="Optimistic locking (@Version) — preventing concurrent modifications">Verrouillage optimiste (@Version) — prévention des modifications concurrentes</div>
+      <div class="rule-desc" data-en="The entity <code>Account</code> has a field <code>@Version int version</code> managed automatically by EclipseLink. Any concurrent modification of the same account triggers a <code>OptimisticLockException</code>, which causes the losing transaction to roll back. This mechanism protects against race conditions in the <code>@Stateless</code> bean pool.">
         L'entité <code>Account</code> possède un champ <code>@Version int version</code> géré automatiquement
         par EclipseLink. Toute modification concurrente du même compte déclenche une
         <code>OptimisticLockException</code>, qui provoque le rollback de la transaction perdante.
         Ce mécanisme protège contre les race conditions dans le pool de beans <code>@Stateless</code>.
       </div>
-      <p style="margin-top:.75rem;margin-bottom:0;font-size:.75rem;color:#a8a8a8;">
+      <p style="margin-top:.75rem;margin-bottom:0;font-size:.75rem;color:#a8a8a8;" data-en="Source: Entity <code>Account</code> — Field <code>@Version</code>">
         Source : entité <code>Account</code> — champ <code>@Version</code>
       </p>
     </div>
 
     <div class="rule-card">
       <div class="rule-id">R6</div>
-      <div class="rule-title">Lots @Stateful — chaque transfert dans sa propre transaction REQUIRES_NEW</div>
-      <div class="rule-desc">
+      <div class="rule-title" data-en="Lots @Stateful — each transfer in its own transaction REQUIRES_NEW">Lots @Stateful — chaque transfert dans sa propre transaction REQUIRES_NEW</div>
+      <div class="rule-desc" data-en="When processing in batch via <code>TransactionBatchBean.commitBatch()</code>, each transfer is delegated to <code>AccountServiceBean.transfer()</code> with the attribute <code>@TransactionAttribute(REQUIRES_NEW)</code>. Each transfer is thus independent: the failure of a transfer does not cancel previously committed transfers.">
         Lors du traitement en lot via <code>TransactionBatchBean.commitBatch()</code>, chaque transfert
         est délégué à <code>AccountServiceBean.transfer()</code> avec l'attribut
         <code>@TransactionAttribute(REQUIRES_NEW)</code>. Chaque transfert est ainsi indépendant :
         l'échec d'un transfert n'annule pas les précédents déjà commis.
       </div>
-      <p style="margin-top:.75rem;margin-bottom:0;font-size:.75rem;color:#a8a8a8;">
+      <p style="margin-top:.75rem;margin-bottom:0;font-size:.75rem;color:#a8a8a8;" data-en="Source: <code>TransactionBatchBean.commitBatch()</code>">
         Source : <code>TransactionBatchBean.commitBatch()</code>
       </p>
     </div>
 
     <!-- ─── Security ─── -->
-    <h2 id="security">Sécurité &amp; Contrôle d'accès</h2>
+    <h2 id="security" data-en="Security &amp;amp; Access Control">Sécurité &amp; Contrôle d'accès</h2>
 
     <div class="rule-card critical">
       <div class="rule-id">
         <span class="cds--tag cds--tag--red">CRITIQUE</span>
         R3
       </div>
-      <div class="rule-title">Rôles d'accès — admin+teller pour les opérations, admin seul pour suppression et clôture</div>
+      <div class="rule-title" data-en="Access Roles — admin+teller for operations, admin only for deletion and closure">Rôles d'accès — admin+teller pour les opérations, admin seul pour suppression et clôture</div>
       <div class="rule-desc">
         <ul style="margin-top:.5rem">
-          <li><strong>admin + teller :</strong> dépôt, retrait, transfert, création/modification client, liste clients</li>
-          <li><strong>admin uniquement :</strong> suppression de client, clôture de compte (<code>closeAccount</code>), suspension de compte (<code>suspendAccount</code>), mise à jour des limites (<code>ConfigServiceBean</code>)</li>
-          <li><strong>@PermitAll :</strong> lectures (<code>getAccount</code>, <code>findClientByName</code>) accessibles à tous les utilisateurs authentifiés</li>
-          <li><strong>@DeclareRoles</strong> déclaré sur <code>BankingServlet</code>, BASIC auth sur <code>/banking/*</code></li>
+          <li data-en="<strong>admin + teller:</strong> deposit, withdrawal, transfer, create/update client, list clients"><strong>admin + teller :</strong> dépôt, retrait, transfert, création/modification client, liste clients</li>
+          <li data-en="<strong>admin only:</strong> Deletion of Client, Account Closure (<code>closeAccount</code>), account suspension (<code>suspendAccount</code>), updating limits (<code>ConfigServiceBean</code>)"><strong>admin uniquement :</strong> suppression de client, clôture de compte (<code>closeAccount</code>), suspension de compte (<code>suspendAccount</code>), mise à jour des limites (<code>ConfigServiceBean</code>)</li>
+          <li data-en="<strong>@PermitAll:</strong> reads (<code>getAccount</code>, <code>findClientByName</code>) accessible to all authenticated users"><strong>@PermitAll :</strong> lectures (<code>getAccount</code>, <code>findClientByName</code>) accessibles à tous les utilisateurs authentifiés</li>
+          <li data-en="<strong>@DeclareRoles</strong> declared on <code>BankingServlet</code>, BASIC auth on <code>/banking/*</code>"><strong>@DeclareRoles</strong> déclaré sur <code>BankingServlet</code>, BASIC auth sur <code>/banking/*</code></li>
         </ul>
       </div>
-      <p style="margin-top:.75rem;margin-bottom:0;font-size:.75rem;color:#a8a8a8;">
+      <p style="margin-top:.75rem;margin-bottom:0;font-size:.75rem;color:#a8a8a8;" data-en="Source: annotations <code>@RolesAllowed</code> on <code>AccountServiceBean</code> and <code>ClientServiceBean</code>">
         Source : annotations <code>@RolesAllowed</code> sur <code>AccountServiceBean</code> et <code>ClientServiceBean</code>
       </p>
     </div>
 
     <!-- ─── Solde ─── -->
-    <h2 id="limits">Validation du solde &amp; Plafonds</h2>
+    <h2 id="limits" data-en="Balance Check &amp;amp; Limits">Validation du solde &amp; Plafonds</h2>
 
     <div class="rule-card critical">
       <div class="rule-id">
         <span class="cds--tag cds--tag--red">CRITIQUE</span>
         R4
       </div>
-      <div class="rule-title">Solde suffisant obligatoire pour tout retrait ou transfert</div>
-      <div class="rule-desc">
+      <div class="rule-title" data-en="Sufficient balance required for any withdrawal or transfer">Solde suffisant obligatoire pour tout retrait ou transfert</div>
+      <div class="rule-desc" data-en="Before any debit, the method <code>Account.withdraw(amount)</code> checks that <code>balance &amp;gt;= amount</code>. If the condition is not met, a <code>InsufficientFundsException</code> (RuntimeException) is thrown, resulting in the automatic rollback of the encompassing CMT transaction.">
         Avant tout débit, la méthode <code>Account.withdraw(amount)</code> vérifie que
         <code>balance &gt;= amount</code>. Si la condition n'est pas satisfaite,
         une <code>InsufficientFundsException</code> (RuntimeException) est levée,
         entraînant le rollback automatique de la transaction CMT englobante.
       </div>
-      <p style="margin-top:.75rem;margin-bottom:0;font-size:.75rem;color:#a8a8a8;">
+      <p style="margin-top:.75rem;margin-bottom:0;font-size:.75rem;color:#a8a8a8;" data-en="Source: <code>Account.withdraw(BigDecimal amount)</code>">
         Source : <code>Account.withdraw(BigDecimal amount)</code>
       </p>
     </div>
 
     <div class="rule-card warning">
-      <div class="rule-id">
+      <div class="rule-id" data-en="<span class=&quot;cds--tag cds--tag--warm&quot;>WARNING</span> R5">
         <span class="cds--tag cds--tag--warm">AVERTISSEMENT</span>
         R5
       </div>
-      <div class="rule-title">Plafonds par défaut configurables via ConfigServiceBean</div>
+      <div class="rule-title" data-en="Default limits configurable via ConfigServiceBean">Plafonds par défaut configurables via ConfigServiceBean</div>
       <div class="rule-desc">
-        Les plafonds suivants sont définis par défaut et chargés au démarrage par
+        <span data-en="The following thresholds are set by default and loaded on startup by <code>ConfigServiceBean @Startup</code>. They can be updated dynamically by an administrator without restarting.">Les plafonds suivants sont définis par défaut et chargés au démarrage par
         <code>ConfigServiceBean @Startup</code>. Ils peuvent être mis à jour dynamiquement
-        par un administrateur sans redémarrage.
+        par un administrateur sans redémarrage.</span>
         <ul style="margin-top:.5rem">
-          <li><strong>Retrait journalier :</strong> 5 000 € par compte</li>
-          <li><strong>Montant par transfert :</strong> 10 000 €</li>
-          <li><strong>Montant par transaction :</strong> 10 000 €</li>
+          <li data-en="<strong>Daily Withdrawal:</strong> 5 000 € per account"><strong>Retrait journalier :</strong> 5 000 € par compte</li>
+          <li data-en="<strong>Amount per transfer: </strong> 10,000 €"><strong>Montant par transfert :</strong> 10 000 €</li>
+          <li data-en="<strong>Amount per transaction: </strong> 10,000 €"><strong>Montant par transaction :</strong> 10 000 €</li>
         </ul>
       </div>
-      <p style="margin-top:.75rem;margin-bottom:0;font-size:.75rem;color:#a8a8a8;">
+      <p style="margin-top:.75rem;margin-bottom:0;font-size:.75rem;color:#a8a8a8;" data-en="Source: <code>ConfigServiceBean</code> — method <code>updateLimits(limits)</code> protected by <code>@Lock(WRITE)</code>">
         Source : <code>ConfigServiceBean</code> — méthode <code>updateLimits(limits)</code>
         protégée par <code>@Lock(WRITE)</code>
       </p>
@@ -173,31 +179,31 @@
 
     <div class="rule-card">
       <div class="rule-id">R7</div>
-      <div class="rule-title">ConfigServiceBean @Lock(READ) pour lectures concurrentes, @Lock(WRITE) pour mises à jour</div>
-      <div class="rule-desc">
+      <div class="rule-title" data-en="ConfigServiceBean @Lock(READ) for concurrent reads, @Lock(WRITE) for updates">ConfigServiceBean @Lock(READ) pour lectures concurrentes, @Lock(WRITE) pour mises à jour</div>
+      <div class="rule-desc" data-en="Being a <code>@Singleton</code>, <code>ConfigServiceBean</code> is accessible from multiple threads simultaneously (bean pool <code>@Stateless</code>). Read methods carry <code>@Lock(LockType.READ)</code> (concurrent access allowed), while update methods carry <code>@Lock(LockType.WRITE)</code> (exclusive access).">
         Étant un <code>@Singleton</code>, <code>ConfigServiceBean</code> est accessible depuis plusieurs
         threads simultanément (pool de beans <code>@Stateless</code>). Les méthodes de lecture portent
         <code>@Lock(LockType.READ)</code> (accès concurrent autorisé), tandis que les méthodes de mise
         à jour portent <code>@Lock(LockType.WRITE)</code> (accès exclusif).
       </div>
-      <p style="margin-top:.75rem;margin-bottom:0;font-size:.75rem;color:#a8a8a8;">
+      <p style="margin-top:.75rem;margin-bottom:0;font-size:.75rem;color:#a8a8a8;" data-en="Source: <code>ConfigServiceBean</code>">
         Source : <code>ConfigServiceBean</code>
       </p>
     </div>
 
     <div class="rule-card">
       <div class="rule-id">R8</div>
-      <div class="rule-title">Feature flags dynamiques — transferts, lots, notifications activables/désactivables</div>
+      <div class="rule-title" data-en="Dynamic feature flags — enabled/disabled for transfers, batches, notifications">Feature flags dynamiques — transferts, lots, notifications activables/désactivables</div>
       <div class="rule-desc">
-        Trois feature flags contrôlent l'activation dynamique des fonctionnalités sans redémarrage :
+        <span data-en="Three feature flags control dynamic activation of features without restart:">Trois feature flags contrôlent l'activation dynamique des fonctionnalités sans redémarrage :</span>
         <ul style="margin-top:.5rem">
-          <li><code>transfersEnabled</code> — active/désactive tous les virements</li>
-          <li><code>batchEnabled</code> — active/désactive le traitement en lot (Stateful)</li>
-          <li><code>notificationsEnabled</code> — active/désactive l'envoi de messages JMS vers NotificationMDB</li>
+          <li data-en="<code>transfersEnabled</code> — toggle all transfers"><code>transfersEnabled</code> — active/désactive tous les virements</li>
+          <li data-en="<code>batchEnabled</code> — enables/disables batch processing (Stateful)"><code>batchEnabled</code> — active/désactive le traitement en lot (Stateful)</li>
+          <li data-en="<code>notificationsEnabled</code> — enables/disables sending JMS messages to NotificationMDB"><code>notificationsEnabled</code> — active/désactive l'envoi de messages JMS vers NotificationMDB</li>
         </ul>
-        Un flag à <code>false</code> lève immédiatement une <code>FeatureDisabledException</code>.
+        <span data-en="A flag at <code>false</code> immediately raises a <code>FeatureDisabledException</code>.">Un flag à <code>false</code> lève immédiatement une <code>FeatureDisabledException</code>.</span>
       </div>
-      <p style="margin-top:.75rem;margin-bottom:0;font-size:.75rem;color:#a8a8a8;">
+      <p style="margin-top:.75rem;margin-bottom:0;font-size:.75rem;color:#a8a8a8;" data-en="Source: <code>ConfigServiceBean</code> — flags controlled via <code>@Lock(WRITE)</code>">
         Source : <code>ConfigServiceBean</code> — flags contrôlés via <code>@Lock(WRITE)</code>
       </p>
     </div>
@@ -207,58 +213,58 @@
 
     <div class="rule-card">
       <div class="rule-id">R9</div>
-      <div class="rule-title">Rapports planifiés non-persistants — ne survivent pas au redémarrage</div>
-      <div class="rule-desc">
+      <div class="rule-title" data-en="Scheduled Reports Non-Persistent — do not survive restart">Rapports planifiés non-persistants — ne survivent pas au redémarrage</div>
+      <div class="rule-desc" data-en="The timers declared with <code>@Schedule</code> in <code>ReportGeneratorBean</code> are created as timers <strong>Non-persisted</strong> (attribut <code>persistent=false</code>). After a restart of the Open Liberty server, timers are not restored and must wait for the next scheduled execution to trigger. This behavior is intentional to avoid noisy reports during a maintenance start.">
         Les timers déclarés avec <code>@Schedule</code> dans <code>ReportGeneratorBean</code> sont
         créés comme timers <strong>non-persistants</strong> (attribut <code>persistent=false</code>).
         Après un redémarrage du serveur Open Liberty, les timers ne sont pas restaurés et doivent
         attendre la prochaine exécution planifiée pour se déclencher. Ce comportement est intentionnel
         pour éviter des rapports parasites lors d'un démarrage en maintenance.
       </div>
-      <p style="margin-top:.75rem;margin-bottom:0;font-size:.75rem;color:#a8a8a8;">
+      <p style="margin-top:.75rem;margin-bottom:0;font-size:.75rem;color:#a8a8a8;" data-en="Source: <code>ReportGeneratorBean</code> — annotations <code>@Schedule(persistent=false)</code>">
         Source : <code>ReportGeneratorBean</code> — annotations <code>@Schedule(persistent=false)</code>
       </p>
     </div>
 
     <div class="rule-card">
       <div class="rule-id">R10</div>
-      <div class="rule-title">NotificationMDB — types supportés et format pipe-delimited</div>
+      <div class="rule-title" data-en="NotificationMDB — Supported Types and Pipe-Delimited Format">NotificationMDB — types supportés et format pipe-delimited</div>
       <div class="rule-desc">
-        Le <code>NotificationMDB</code> accepte les 4 types de notifications suivants via la queue
+        <span data-en="The <code>NotificationMDB</code> accepts the following 4 types of notifications via the queue <code>jms/notificationQueue</code>. The format of the JMS message text is: <br/><code style=&quot;display:block;margin:.5rem 0;&quot;>TYPE|DESTINATAIRE|SUJET|CORPS</code>">Le <code>NotificationMDB</code> accepte les 4 types de notifications suivants via la queue
         <code>jms/notificationQueue</code>. Le format du message texte JMS est :
-        <br/><code style="display:block;margin:.5rem 0;">TYPE|DESTINATAIRE|SUJET|CORPS</code>
+        <br/><code style="display:block;margin:.5rem 0;">TYPE|DESTINATAIRE|SUJET|CORPS</code></span>
         <ul>
-          <li><code>EMAIL</code> — envoi d'e-mail (confirmations, relevés)</li>
-          <li><code>SMS</code> — message court (OTP, alertes urgentes)</li>
-          <li><code>PUSH</code> — notification push mobile</li>
-          <li><code>ALERT</code> — alerte interne sécurité, routée vers le groupe admin</li>
+          <li data-en="<code>EMAIL</code> — sending emails (confirmations, statements)"><code>EMAIL</code> — envoi d'e-mail (confirmations, relevés)</li>
+          <li data-en="<code>SMS</code> — short message (OTP, urgent alerts)"><code>SMS</code> — message court (OTP, alertes urgentes)</li>
+          <li data-en="<code>PUSH</code> — Mobile Push Notification"><code>PUSH</code> — notification push mobile</li>
+          <li data-en="<code>ALERT</code> — internal security alert, routed to the admin group"><code>ALERT</code> — alerte interne sécurité, routée vers le groupe admin</li>
         </ul>
-        Tout type inconnu est logué comme erreur et le message est acquitté (pas de requeue).
+        <span data-en="Any unknown type is logged as an error and the message is discarded (no requeue).">Tout type inconnu est logué comme erreur et le message est acquitté (pas de requeue).</span>
       </div>
-      <p style="margin-top:.75rem;margin-bottom:0;font-size:.75rem;color:#a8a8a8;">
+      <p style="margin-top:.75rem;margin-bottom:0;font-size:.75rem;color:#a8a8a8;" data-en="Source: <code>NotificationMDB.onMessage(Message msg)</code>">
         Source : <code>NotificationMDB.onMessage(Message msg)</code>
       </p>
     </div>
 
     <!-- ─── Comptes ─── -->
-    <h2 id="accounts">Cycle de vie des comptes</h2>
+    <h2 id="accounts" data-en="Account Lifecycle">Cycle de vie des comptes</h2>
 
     <div class="rule-card critical">
       <div class="rule-id">
         <span class="cds--tag cds--tag--red">CRITIQUE</span>
         R11
       </div>
-      <div class="rule-title">Clôture de compte — solde zéro et statut ACTIVE obligatoires</div>
+      <div class="rule-title" data-en="Account Closure — zero balance and status ACTIVE required">Clôture de compte — solde zéro et statut ACTIVE obligatoires</div>
       <div class="rule-desc">
-        Un compte ne peut être clôturé que si les deux conditions suivantes sont simultanément vérifiées :
+        <span data-en="A account can only be closed if both of the following conditions are simultaneously met:">Un compte ne peut être clôturé que si les deux conditions suivantes sont simultanément vérifiées :</span>
         <ul style="margin-top:.5rem">
-          <li>Solde exactement égal à zéro (<code>balance.compareTo(BigDecimal.ZERO) == 0</code>)</li>
-          <li>Statut du compte égal à <code>AccountStatus.ACTIVE</code></li>
+          <li data-en="Balance exactly equal to zero (<code>balance.compareTo(BigDecimal.ZERO) == 0</code>)">Solde exactement égal à zéro (<code>balance.compareTo(BigDecimal.ZERO) == 0</code>)</li>
+          <li data-en="Account status equal to <code>AccountStatus.ACTIVE</code>">Statut du compte égal à <code>AccountStatus.ACTIVE</code></li>
         </ul>
-        Si l'une de ces conditions n'est pas remplie, une <code>AccountCloseException</code> est levée
-        et la transaction est rollbackée. Un compte SUSPENDED doit d'abord être réactivé avant clôture.
+        <span data-en="If any of these conditions are not met, a <code>AccountCloseException</code> is thrown and the transaction is rolled back. A SUSPENDED account must first be reactivated before closing.">Si l'une de ces conditions n'est pas remplie, une <code>AccountCloseException</code> est levée
+        et la transaction est rollbackée. Un compte SUSPENDED doit d'abord être réactivé avant clôture.</span>
       </div>
-      <p style="margin-top:.75rem;margin-bottom:0;font-size:.75rem;color:#a8a8a8;">
+      <p style="margin-top:.75rem;margin-bottom:0;font-size:.75rem;color:#a8a8a8;" data-en="Source: <code>AccountServiceBean.closeAccount(accountId)</code>">
         Source : <code>AccountServiceBean.closeAccount(accountId)</code>
       </p>
     </div>
@@ -268,14 +274,14 @@
         <span class="cds--tag cds--tag--red">CRITIQUE</span>
         R12
       </div>
-      <div class="rule-title">Compte SUSPENDED — aucune opération financière permise</div>
-      <div class="rule-desc">
+      <div class="rule-title" data-en="Account SUSPENDED — no financial operations allowed">Compte SUSPENDED — aucune opération financière permise</div>
+      <div class="rule-desc" data-en="An account with status <code>AccountStatus.SUSPENDED</code> cannot be involved in any financial operation: deposit, withdrawal, or transfer (neither source nor destination). Any attempt raises a <code>AccountSuspendedException</code>, causing the rollback of the CMT transaction. Only an administrator (<code>@RolesAllowed(&quot;admin&quot;)</code>) can reactivate a suspended account.">
         Un compte avec le statut <code>AccountStatus.SUSPENDED</code> ne peut faire l'objet d'aucune
         opération financière : dépôt, retrait ou transfert (ni source ni destinataire). Toute tentative
         lève une <code>AccountSuspendedException</code>, provoquant le rollback de la transaction CMT.
         Seul un administrateur (<code>@RolesAllowed("admin")</code>) peut réactiver un compte suspendu.
       </div>
-      <p style="margin-top:.75rem;margin-bottom:0;font-size:.75rem;color:#a8a8a8;">
+      <p style="margin-top:.75rem;margin-bottom:0;font-size:.75rem;color:#a8a8a8;" data-en="Source: Business Logic <code>Account.checkActive()</code> called before any operation">
         Source : logique métier <code>Account.checkActive()</code> appelée avant toute opération
       </p>
     </div>
@@ -283,25 +289,25 @@
     <hr class="cds--divider"/>
 
     <!-- Summary table -->
-    <h2>Récapitulatif</h2>
+    <h2 data-en="Summary">Récapitulatif</h2>
     <div class="cds--data-table-container">
       <table class="cds--data-table">
         <thead>
-          <tr><th>#</th><th>Titre</th><th>Sévérité</th><th>Source</th></tr>
+          <tr><th>#</th><th data-en="Title">Titre</th><th data-en="Severity">Sévérité</th><th>Source</th></tr>
         </thead>
         <tbody>
-          <tr><td>R1</td><td>Transfert atomique CMT REQUIRED</td><td><span class="cds--tag cds--tag--red">Critique</span></td><td><code>AccountServiceBean.transfer()</code></td></tr>
-          <tr><td>R2</td><td>Verrouillage optimiste @Version</td><td><span class="cds--tag cds--tag--red">Critique</span></td><td>Entité <code>Account</code></td></tr>
-          <tr><td>R3</td><td>RBAC @RolesAllowed par rôle</td><td><span class="cds--tag cds--tag--red">Critique</span></td><td><code>AccountServiceBean</code>, <code>ClientServiceBean</code></td></tr>
-          <tr><td>R4</td><td>Solde suffisant obligatoire</td><td><span class="cds--tag cds--tag--red">Critique</span></td><td><code>Account.withdraw()</code></td></tr>
-          <tr><td>R5</td><td>Plafonds retrait/transfert par défaut</td><td><span class="cds--tag cds--tag--warm">Avertissement</span></td><td><code>ConfigServiceBean</code></td></tr>
+          <tr><td>R1</td><td data-en="Atomic CMT Transfer Required">Transfert atomique CMT REQUIRED</td><td data-en="<span class=&quot;cds--tag cds--tag--red&quot;>Review</span>"><span class="cds--tag cds--tag--red">Critique</span></td><td><code>AccountServiceBean.transfer()</code></td></tr>
+          <tr><td>R2</td><td data-en="Optimistic Locking @Version">Verrouillage optimiste @Version</td><td data-en="<span class=&quot;cds--tag cds--tag--red&quot;>Review</span>"><span class="cds--tag cds--tag--red">Critique</span></td><td data-en="Entity <code>Account</code>">Entité <code>Account</code></td></tr>
+          <tr><td>R3</td><td data-en="RBAC @RolesAllowed by role">RBAC @RolesAllowed par rôle</td><td data-en="<span class=&quot;cds--tag cds--tag--red&quot;>Review</span>"><span class="cds--tag cds--tag--red">Critique</span></td><td><code>AccountServiceBean</code>, <code>ClientServiceBean</code></td></tr>
+          <tr><td>R4</td><td data-en="Sufficient Balance Required">Solde suffisant obligatoire</td><td data-en="<span class=&quot;cds--tag cds--tag--red&quot;>Review</span>"><span class="cds--tag cds--tag--red">Critique</span></td><td><code>Account.withdraw()</code></td></tr>
+          <tr><td>R5</td><td data-en="Default Withdrawal/Transfer Limits">Plafonds retrait/transfert par défaut</td><td data-en="<span class=&quot;cds--tag cds--tag--warm&quot;>Warning</span>"><span class="cds--tag cds--tag--warm">Avertissement</span></td><td><code>ConfigServiceBean</code></td></tr>
           <tr><td>R6</td><td>Lots @Stateful → REQUIRES_NEW</td><td><span class="cds--tag cds--tag--blue">Standard</span></td><td><code>TransactionBatchBean.commitBatch()</code></td></tr>
-          <tr><td>R7</td><td>@Lock READ/WRITE sur ConfigServiceBean</td><td><span class="cds--tag cds--tag--blue">Standard</span></td><td><code>ConfigServiceBean</code></td></tr>
-          <tr><td>R8</td><td>Feature flags dynamiques</td><td><span class="cds--tag cds--tag--blue">Standard</span></td><td><code>ConfigServiceBean</code></td></tr>
-          <tr><td>R9</td><td>Timers @Schedule non-persistants</td><td><span class="cds--tag cds--tag--blue">Standard</span></td><td><code>ReportGeneratorBean</code></td></tr>
+          <tr><td>R7</td><td data-en="@Lock READ/WRITE on ConfigServiceBean">@Lock READ/WRITE sur ConfigServiceBean</td><td><span class="cds--tag cds--tag--blue">Standard</span></td><td><code>ConfigServiceBean</code></td></tr>
+          <tr><td>R8</td><td data-en="Dynamic Feature Flags">Feature flags dynamiques</td><td><span class="cds--tag cds--tag--blue">Standard</span></td><td><code>ConfigServiceBean</code></td></tr>
+          <tr><td>R9</td><td data-en="Non-persisted Timers @Schedule">Timers @Schedule non-persistants</td><td><span class="cds--tag cds--tag--blue">Standard</span></td><td><code>ReportGeneratorBean</code></td></tr>
           <tr><td>R10</td><td>NotificationMDB formats pipe-delimited</td><td><span class="cds--tag cds--tag--blue">Standard</span></td><td><code>NotificationMDB.onMessage()</code></td></tr>
-          <tr><td>R11</td><td>Clôture : solde=0 &amp; statut ACTIVE</td><td><span class="cds--tag cds--tag--red">Critique</span></td><td><code>AccountServiceBean.closeAccount()</code></td></tr>
-          <tr><td>R12</td><td>Compte SUSPENDED — blocage total</td><td><span class="cds--tag cds--tag--red">Critique</span></td><td><code>Account.checkActive()</code></td></tr>
+          <tr><td>R11</td><td data-en="Closure: balance=0 &amp;amp; status ACTIVE">Clôture : solde=0 &amp; statut ACTIVE</td><td data-en="<span class=&quot;cds--tag cds--tag--red&quot;>Review</span>"><span class="cds--tag cds--tag--red">Critique</span></td><td><code>AccountServiceBean.closeAccount()</code></td></tr>
+          <tr><td>R12</td><td data-en="Account SUSPENDED — total lock">Compte SUSPENDED — blocage total</td><td data-en="<span class=&quot;cds--tag cds--tag--red&quot;>Review</span>"><span class="cds--tag cds--tag--red">Critique</span></td><td><code>Account.checkActive()</code></td></tr>
         </tbody>
       </table>
     </div>
@@ -312,5 +318,6 @@
 </div>
 
 <footer class="cds--footer">Banking EJB Application — Lab 04B · Jakarta EE 10 · Open Liberty 23 · © 2025 Olivier Planson</footer>
+<script src="assets/lang-toggle.js"></script>
 </body>
 </html>

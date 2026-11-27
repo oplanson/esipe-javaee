@@ -6,34 +6,40 @@
   <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
   <title>Banking JMS Application — Documentation</title>
   <link rel="stylesheet" href="assets/carbon.css"/>
+  <link rel="stylesheet" href="assets/lang-toggle.css"/>
 </head>
 <body>
 <header class="cds--header">
-  <a class="cds--header__name" href="index.html">Banking JMS Application<span>Documentation Technique — Lab 05B</span></a>
-  <a href="../../../index.html" style="margin-left:auto;font-size:.75rem;color:#c6c6c6;text-decoration:none;border:1px solid #393939;padding:.2rem .75rem;border-radius:2px;white-space:nowrap;">← Tous les Labs</a>
+  <a class="cds--header__name" href="index.html" data-en="Banking JMS Application<span>Technical Documentation — Lab 05B</span>">Banking JMS Application<span>Documentation Technique — Lab 05B</span></a>
+  <a href="../../../index.html" style="margin-left:auto;font-size:.75rem;color:#c6c6c6;text-decoration:none;border:1px solid #393939;padding:.2rem .75rem;border-radius:2px;white-space:nowrap;" data-en="← All Labs">← Tous les Labs</a>
+  <div class="lang-toggle" id="lang-toggle" role="group" aria-label="Language / Langue">
+    <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+    <span class="sep">|</span>
+    <button type="button" data-set-lang="fr" aria-pressed="true" class="active">FR</button>
+  </div>
 </header>
 <div class="cds--shell">
-  <nav class="cds--side-nav" aria-label="Navigation principale">
+  <nav data-aria-label-en="Main Navigation" class="cds--side-nav" aria-label="Navigation principale">
     <p class="cds--side-nav__section-title">Documentation</p>
-    <a class="cds--side-nav__link active" href="index.html"><i class="icon">⊙</i> Vue d'ensemble</a>
-    <a class="cds--side-nav__link" href="functional.html"><i class="icon">⊞</i> Architecture Fonctionnelle</a>
-    <a class="cds--side-nav__link" href="technical.html"><i class="icon">⊟</i> Architecture Technique</a>
-    <a class="cds--side-nav__link" href="sequences.html"><i class="icon">⇄</i> Diagrammes de Séquences</a>
-    <a class="cds--side-nav__link" href="rules.html"><i class="icon">≡</i> Règles de Gestion</a>
+    <a class="cds--side-nav__link active" href="index.html" data-en="<i class=&quot;icon&quot;>⊙</i> Overview"><i class="icon">⊙</i> Vue d'ensemble</a>
+    <a class="cds--side-nav__link" href="functional.html" data-en="<i class=&quot;icon&quot;>⊞</i> Functional Architecture"><i class="icon">⊞</i> Architecture Fonctionnelle</a>
+    <a class="cds--side-nav__link" href="technical.html" data-en="<i class=&quot;icon&quot;>⊟</i> Technical Architecture"><i class="icon">⊟</i> Architecture Technique</a>
+    <a class="cds--side-nav__link" href="sequences.html" data-en="<i class=&quot;icon&quot;>⇄</i> Sequence Diagrams"><i class="icon">⇄</i> Diagrammes de Séquences</a>
+    <a class="cds--side-nav__link" href="rules.html" data-en="<i class=&quot;icon&quot;>≡</i> Business Rules"><i class="icon">≡</i> Règles de Gestion</a>
   </nav>
   <main class="cds--content">
-    <nav class="cds--breadcrumb"><a href="index.html">Accueil</a><span class="sep">/</span><span class="current">Vue d'ensemble</span></nav>
-    <h1>Banking JMS Application — Lab 05B</h1>
-    <p class="page-lead">Application bancaire démontrant la messagerie asynchrone Jakarta Messaging 3.1 (JMS) sur Open Liberty. Elle met en œuvre les patterns Queue (point-à-point), Topic (publication/abonnement), Dead Letter Queue et la sécurisation de la désérialisation JSON.</p>
+    <nav class="cds--breadcrumb"><a href="index.html" data-en="Home">Accueil</a><span class="sep">/</span><span class="current" data-en="Overview">Vue d'ensemble</span></nav>
+    <h1 data-en="Banking JMS Application - Lab 05B">Banking JMS Application — Lab 05B</h1>
+    <p class="page-lead" data-en="Banking Sample Application Demonstrating Jakarta Messaging 3.1 (JMS) on Open Liberty. It implements the Queue (point-to-point), Topic (publish/subscribe), Dead Letter Queue patterns, and secure JSON deserialization.">Application bancaire démontrant la messagerie asynchrone Jakarta Messaging 3.1 (JMS) sur Open Liberty. Elle met en œuvre les patterns Queue (point-à-point), Topic (publication/abonnement), Dead Letter Queue et la sécurisation de la désérialisation JSON.</p>
 
-    <h2>Informations du projet</h2>
+    <h2 data-en="Project Information">Informations du projet</h2>
     <div class="tile-grid">
       <div class="cds--tile">
-        <h3>Identité</h3>
+        <h3 data-en="Identity">Identité</h3>
         <div class="cds--data-table-container">
           <table class="cds--data-table">
             <tbody>
-              <tr><td><strong>Nom</strong></td><td>Banking JMS Application</td></tr>
+              <tr><td data-en="<strong>Name</strong>"><strong>Nom</strong></td><td>Banking JMS Application</td></tr>
               <tr><td><strong>ArtifactId</strong></td><td><code>banking-jms-app</code></td></tr>
               <tr><td><strong>Version</strong></td><td>1.0-SNAPSHOT</td></tr>
               <tr><td><strong>Packaging</strong></td><td>WAR</td></tr>
@@ -43,15 +49,15 @@
         </div>
       </div>
       <div class="cds--tile">
-        <h3>Environnement d'exécution</h3>
+        <h3 data-en="Runtime Environment">Environnement d'exécution</h3>
         <div class="cds--data-table-container">
           <table class="cds--data-table">
             <tbody>
               <tr><td><strong>Java</strong></td><td>17</td></tr>
               <tr><td><strong>Jakarta EE</strong></td><td>10</td></tr>
               <tr><td><strong>MicroProfile</strong></td><td>6.0</td></tr>
-              <tr><td><strong>Serveur</strong></td><td>Open Liberty 23</td></tr>
-              <tr><td><strong>Base de données</strong></td><td>PostgreSQL</td></tr>
+              <tr><td data-en="<strong>Server</strong>"><strong>Serveur</strong></td><td>Open Liberty 23</td></tr>
+              <tr><td data-en="<strong>Database</strong>"><strong>Base de données</strong></td><td>PostgreSQL</td></tr>
               <tr><td><strong>ORM</strong></td><td>EclipseLink</td></tr>
             </tbody>
           </table>
@@ -59,22 +65,22 @@
       </div>
     </div>
 
-    <h2>Stack technologique</h2>
+    <h2 data-en="Technology Stack">Stack technologique</h2>
     <div class="cds--data-table-container">
       <table class="cds--data-table">
-        <thead><tr><th>Technologie</th><th>Version</th><th>Rôle</th></tr></thead>
+        <thead><tr><th data-en="Technology">Technologie</th><th>Version</th><th data-en="Role">Rôle</th></tr></thead>
         <tbody>
           <tr><td><code>jakarta.jakartaee-api</code></td><td>10.0.0</td><td>APIs Jakarta EE — JMS 3.1, CDI 4.0, JPA 3.1, Servlet 6.0 — scope provided</td></tr>
-          <tr><td><code>microprofile</code></td><td>6.0</td><td>APIs MicroProfile (Health, Config, Metrics) — scope provided</td></tr>
-          <tr><td>Jakarta Messaging (JMS)</td><td>3.1</td><td>API de messagerie asynchrone : JMSContext, Queue, Topic, MessageDrivenBean</td></tr>
-          <tr><td>EclipseLink</td><td>4.x</td><td>Implémentation JPA — persistance des entités <code>AuditLog</code> et <code>FailedMessage</code></td></tr>
-          <tr><td>PostgreSQL JDBC</td><td>42.x</td><td>Connecteur base de données — datasource Liberty</td></tr>
-          <tr><td>Open Liberty Messaging</td><td>23</td><td>Serveur JMS embarqué (features <code>messaging-3.1</code>, <code>messagingServer-3.0</code>)</td></tr>
+          <tr><td><code>microprofile</code></td><td>6.0</td><td data-en="MicroProfile APIs (Health, Config, Metrics) — scope provided">APIs MicroProfile (Health, Config, Metrics) — scope provided</td></tr>
+          <tr><td>Jakarta Messaging (JMS)</td><td>3.1</td><td data-en="Asynchronous Messaging API: JMSContext, Queue, Topic, MessageDrivenBean">API de messagerie asynchrone : JMSContext, Queue, Topic, MessageDrivenBean</td></tr>
+          <tr><td>EclipseLink</td><td>4.x</td><td data-en="JPA Implementation — persisting entities <code>AuditLog</code> and <code>FailedMessage</code>">Implémentation JPA — persistance des entités <code>AuditLog</code> et <code>FailedMessage</code></td></tr>
+          <tr><td data-en="PostgreSQL JDBC Driver">PostgreSQL JDBC</td><td>42.x</td><td data-en="Database Connector — Liberty DataSource">Connecteur base de données — datasource Liberty</td></tr>
+          <tr><td>Open Liberty Messaging</td><td>23</td><td data-en="Embedded JMS Server (features <code>messaging-3.1</code>, <code>messagingServer-3.0</code>)">Serveur JMS embarqué (features <code>messaging-3.1</code>, <code>messagingServer-3.0</code>)</td></tr>
         </tbody>
       </table>
     </div>
 
-    <h2>Annotations JMS clés</h2>
+    <h2 data-en="JMS Key Annotations">Annotations JMS clés</h2>
     <div class="tag-stack">
       <span class="cds--tag cds--tag--blue">@MessageDriven</span>
       <span class="cds--tag cds--tag--blue">@JMSConnectionFactory</span>
@@ -90,18 +96,19 @@
       <span class="cds--tag cds--tag--warm">JSON</span>
     </div>
 
-    <h2>Navigation rapide</h2>
+    <h2 data-en="Quick Navigation">Navigation rapide</h2>
     <div class="tile-grid">
-      <div class="cds--tile"><h3><a href="functional.html">Architecture Fonctionnelle</a></h3><p>4 domaines : production de messages, consommateurs MDB, persistance d'audit et interface de test. Diagramme de flux JMS.</p></div>
-      <div class="cds--tile"><h3><a href="technical.html">Architecture Technique</a></h3><p>Couches Jakarta EE, infrastructure JMS (queues, topic, pool), format de message JSON, priorités et features Liberty.</p></div>
-      <div class="cds--tile"><h3><a href="sequences.html">Diagrammes de Séquences</a></h3><p>3 flux : dépôt (queue P2P), audit topic (pub/sub durable) et gestion Dead Letter Queue.</p></div>
-      <div class="cds--tile"><h3><a href="rules.html">Règles de Gestion</a></h3><p>R1–R11 : sécurité de désérialisation, livraison persistante, priorités, message selector, acquittement et concurrence.</p></div>
+      <div class="cds--tile"><h3 data-en="<a href=&quot;functional.html&quot;>Functional Architecture</a>"><a href="functional.html">Architecture Fonctionnelle</a></h3><p data-en="4 domains: message production, MDB consumers, audit persistence, and test interface. JMS flow diagram.">4 domaines : production de messages, consommateurs MDB, persistance d'audit et interface de test. Diagramme de flux JMS.</p></div>
+      <div class="cds--tile"><h3 data-en="<a href=&quot;technical.html&quot;>Technical Architecture</a>"><a href="technical.html">Architecture Technique</a></h3><p data-en="Layers Jakarta EE, JMS infrastructure (queues, topics, pools), JSON message format, priorities and Liberty features.">Couches Jakarta EE, infrastructure JMS (queues, topic, pool), format de message JSON, priorités et features Liberty.</p></div>
+      <div class="cds--tile"><h3 data-en="<a href=&quot;sequences.html&quot;>Sequence Diagrams</a>"><a href="sequences.html">Diagrammes de Séquences</a></h3><p data-en="3 flows: deposit (queue P2P), audit topic (pub/sub durable) and Dead Letter Queue management.">3 flux : dépôt (queue P2P), audit topic (pub/sub durable) et gestion Dead Letter Queue.</p></div>
+      <div class="cds--tile"><h3 data-en="<a href=&quot;rules.html&quot;>Business Rules</a>"><a href="rules.html">Règles de Gestion</a></h3><p data-en="R1–R11: serialization security, persistence delivery, priorities, message selector, acknowledgment, and concurrency.">R1–R11 : sécurité de désérialisation, livraison persistante, priorités, message selector, acquittement et concurrence.</p></div>
     </div>
 
     <hr class="cds--divider"/>
-    <div class="cds--inline-notification"><div><strong>Lab 05B</strong> — Démontre la messagerie asynchrone JMS 3.1 avec les patterns Queue (point-à-point), Topic (pub/sub), Dead Letter Queue et gestion de la sécurité de désérialisation.</div></div>
+    <div class="cds--inline-notification"><div data-en="<strong>Lab 05B</strong> — Demonstrates JMS 3.1 asynchronous messaging with Queue (point-to-point), Topic (pub/sub), Dead Letter Queue, and deserialization security management."><strong>Lab 05B</strong> — Démontre la messagerie asynchrone JMS 3.1 avec les patterns Queue (point-à-point), Topic (pub/sub), Dead Letter Queue et gestion de la sécurité de désérialisation.</div></div>
   </main>
 </div>
 <footer class="cds--footer">Made with IBM Bob &nbsp;|&nbsp; Banking JMS Application — Lab 05B &nbsp;|&nbsp; Jakarta EE 10 &amp; JMS 3.1</footer>
+<script src="assets/lang-toggle.js"></script>
 </body>
 </html>

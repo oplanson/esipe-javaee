@@ -4,35 +4,41 @@
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-  <title>Diagrammes de Séquences — Banking JMS App</title>
+  <title data-en="Sequence Diagrams — Banking JMS App">Diagrammes de Séquences — Banking JMS App</title>
   <link rel="stylesheet" href="assets/carbon.css"/>
   <style>
     .seq-box { background:#f4f4f4; border:1px solid #e0e0e0; padding:1.5rem; margin:1rem 0 2rem; overflow-x:auto; }
     .seq-box svg { display:block; min-width:700px; }
   </style>
+  <link rel="stylesheet" href="assets/lang-toggle.css"/>
 </head>
 <body>
 <header class="cds--header">
-  <a class="cds--header__name" href="index.html">Banking JMS Application<span>Documentation Technique — Lab 05B</span></a>
+  <a class="cds--header__name" href="index.html" data-en="Banking JMS Application<span>Technical Documentation — Lab 05B</span>">Banking JMS Application<span>Documentation Technique — Lab 05B</span></a>
+  <div class="lang-toggle" id="lang-toggle" role="group" aria-label="Language / Langue">
+    <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+    <span class="sep">|</span>
+    <button type="button" data-set-lang="fr" aria-pressed="true" class="active">FR</button>
+  </div>
 </header>
 <div class="cds--shell">
-  <nav class="cds--side-nav" aria-label="Navigation principale">
+  <nav data-aria-label-en="Main Navigation" class="cds--side-nav" aria-label="Navigation principale">
     <p class="cds--side-nav__section-title">Documentation</p>
-    <a class="cds--side-nav__link" href="index.html"><i class="icon">⊙</i> Vue d'ensemble</a>
-    <a class="cds--side-nav__link" href="functional.html"><i class="icon">⊞</i> Architecture Fonctionnelle</a>
-    <a class="cds--side-nav__link" href="technical.html"><i class="icon">⊟</i> Architecture Technique</a>
-    <a class="cds--side-nav__link active" href="sequences.html"><i class="icon">⇄</i> Diagrammes de Séquences</a>
-    <a class="cds--side-nav__link" href="rules.html"><i class="icon">≡</i> Règles de Gestion</a>
+    <a class="cds--side-nav__link" href="index.html" data-en="<i class=&quot;icon&quot;>⊙</i> Overview"><i class="icon">⊙</i> Vue d'ensemble</a>
+    <a class="cds--side-nav__link" href="functional.html" data-en="<i class=&quot;icon&quot;>⊞</i> Functional Architecture"><i class="icon">⊞</i> Architecture Fonctionnelle</a>
+    <a class="cds--side-nav__link" href="technical.html" data-en="<i class=&quot;icon&quot;>⊟</i> Technical Architecture"><i class="icon">⊟</i> Architecture Technique</a>
+    <a class="cds--side-nav__link active" href="sequences.html" data-en="<i class=&quot;icon&quot;>⇄</i> Sequence Diagrams"><i class="icon">⇄</i> Diagrammes de Séquences</a>
+    <a class="cds--side-nav__link" href="rules.html" data-en="<i class=&quot;icon&quot;>≡</i> Business Rules"><i class="icon">≡</i> Règles de Gestion</a>
   </nav>
   <main class="cds--content">
-    <nav class="cds--breadcrumb"><a href="index.html">Accueil</a><span class="sep">/</span><span class="current">Diagrammes de Séquences</span></nav>
-    <h1>Diagrammes de Séquences</h1>
-    <p class="page-lead">Trois flux JMS détaillés : traitement d'un dépôt (queue point-à-point), publication sur topic d'audit (pub/sub durable) et gestion de la Dead Letter Queue.</p>
+    <nav class="cds--breadcrumb"><a href="index.html" data-en="Home">Accueil</a><span class="sep">/</span><span class="current" data-en="Sequence Diagrams">Diagrammes de Séquences</span></nav>
+    <h1 data-en="Sequence Diagrams">Diagrammes de Séquences</h1>
+    <p class="page-lead" data-en="Three detailed JMS flows: processing a deposit (point-to-point queue), publishing to an audit topic (pub/sub durable), and handling the Dead Letter Queue.">Trois flux JMS détaillés : traitement d'un dépôt (queue point-à-point), publication sur topic d'audit (pub/sub durable) et gestion de la Dead Letter Queue.</p>
 
     <!-- ============================================================ -->
     <!-- SD1 — Transaction deposit event flow                         -->
     <!-- ============================================================ -->
-    <h2>SD1 — Flux d'un événement de dépôt (Queue P2P)</h2>
+    <h2 data-en="SD1 - P2P Deposit Event Flow">SD1 — Flux d'un événement de dépôt (Queue P2P)</h2>
     <div class="seq-box">
       <svg viewBox="0 0 820 380" xmlns="http://www.w3.org/2000/svg" font-family="IBM Plex Sans,Arial,sans-serif" font-size="12">
         <defs>
@@ -86,15 +92,15 @@
 
         <!-- 5. ACK -->
         <line x1="377" y1="196" x2="233" y2="196" stroke="#525252" stroke-dasharray="5,3" marker-end="url(#a2)"/>
-        <text x="305" y="191" text-anchor="middle" fill="#525252" font-size="11">message enfilé (PERSISTENT)</text>
+        <text x="305" y="191" text-anchor="middle" fill="#525252" font-size="11" data-en="Pipelined message (PERSISTENT)">message enfilé (PERSISTENT)</text>
 
         <!-- 6. return 200 OK to servlet -->
         <line x1="205" y1="218" x2="73" y2="218" stroke="#525252" stroke-dasharray="5,3" marker-end="url(#a2)"/>
-        <text x="139" y="213" text-anchor="middle" fill="#525252" font-size="11">200 OK — message envoyé</text>
+        <text x="139" y="213" text-anchor="middle" fill="#525252" font-size="11" data-en="200 OK — message sent">200 OK — message envoyé</text>
 
         <!-- Async separator -->
         <line x1="320" y1="235" x2="820" y2="235" stroke="#c6c6c6" stroke-dasharray="2,2"/>
-        <text x="450" y="248" text-anchor="middle" fill="#a8a8a8" font-size="10">[Traitement asynchrone — MDB déclenché par le conteneur EJB]</text>
+        <text x="450" y="248" text-anchor="middle" fill="#a8a8a8" font-size="10" data-en="[Asynchronous Processing - MDB Triggered by EJB Container]">[Traitement asynchrone — MDB déclenché par le conteneur EJB]</text>
 
         <!-- Activation bar: MDB -->
         <rect x="545" y="258" width="20" height="98" fill="#defbe6" stroke="#198038"/>
@@ -118,14 +124,14 @@
 
         <!-- 12. AUTO_ACKNOWLEDGE -->
         <line x1="565" y1="345" x2="393" y2="345" stroke="#525252" stroke-dasharray="5,3" marker-end="url(#a2)"/>
-        <text x="479" y="340" text-anchor="middle" fill="#525252" font-size="11">AUTO_ACKNOWLEDGE (conteneur)</text>
+        <text x="479" y="340" text-anchor="middle" fill="#525252" font-size="11" data-en="AUTO_ACKNOWLEDGE (container)">AUTO_ACKNOWLEDGE (conteneur)</text>
       </svg>
     </div>
 
     <!-- ============================================================ -->
     <!-- SD2 — Audit topic durable pub/sub                            -->
     <!-- ============================================================ -->
-    <h2>SD2 — Publication sur le Topic d'audit (Pub/Sub durable)</h2>
+    <h2 data-en="SD2 — Publish on Audit Topic (Durable Pub/Sub)">SD2 — Publication sur le Topic d'audit (Pub/Sub durable)</h2>
     <div class="seq-box">
       <svg viewBox="0 0 820 360" xmlns="http://www.w3.org/2000/svg" font-family="IBM Plex Sans,Arial,sans-serif" font-size="12">
         <defs>
@@ -172,12 +178,12 @@
 
         <!-- 3. topic delivers to all durable subscribers -->
         <line x1="230" y1="160" x2="233" y2="160" stroke="#525252" stroke-dasharray="5,3" marker-end="url(#b2)"/>
-        <text x="153" y="173" text-anchor="middle" fill="#525252" font-size="10">livraison garantie (abonnement durable)</text>
+        <text x="153" y="173" text-anchor="middle" fill="#525252" font-size="10" data-en="Guaranteed Delivery (Persistent Subscription)">livraison garantie (abonnement durable)</text>
         <text x="153" y="185" text-anchor="middle" fill="#525252" font-size="10">clientId=AuditClient · subscriptionName=AuditSubscription</text>
 
         <!-- Async separator -->
         <line x1="165" y1="198" x2="820" y2="198" stroke="#c6c6c6" stroke-dasharray="2,2"/>
-        <text x="480" y="210" text-anchor="middle" fill="#a8a8a8" font-size="10">[Consommation asynchrone — MDB durable]</text>
+        <text x="480" y="210" text-anchor="middle" fill="#a8a8a8" font-size="10" data-en="[Asynchronous Consumption — Persistent MDB]">[Consommation asynchrone — MDB durable]</text>
 
         <!-- Activation bar: AuditMDB -->
         <rect x="375" y="220" width="20" height="110" fill="#d9fbfb" stroke="#004144"/>
@@ -212,7 +218,7 @@
     <!-- ============================================================ -->
     <!-- SD3 — Dead Letter Queue handling                             -->
     <!-- ============================================================ -->
-    <h2>SD3 — Gestion de la Dead Letter Queue</h2>
+    <h2 data-en="SD3 — Managing the Dead Letter Queue">SD3 — Gestion de la Dead Letter Queue</h2>
     <div class="seq-box">
       <svg viewBox="0 0 820 380" xmlns="http://www.w3.org/2000/svg" font-family="IBM Plex Sans,Arial,sans-serif" font-size="12">
         <defs>
@@ -226,7 +232,7 @@
         <rect x="10"  y="10" width="110" height="28" rx="3" fill="#defbe6" stroke="#198038"/>
         <text x="65"  y="29" text-anchor="middle" fill="#0e6027" font-weight="600">Transaction</text>
         <rect x="10"  y="38" width="110" height="16" rx="0" fill="none"/>
-        <text x="65"  y="50" text-anchor="middle" fill="#0e6027" font-size="10">MDB (échec)</text>
+        <text x="65"  y="50" text-anchor="middle" fill="#0e6027" font-size="10" data-en="MDB (Failure)">MDB (échec)</text>
         <rect x="155" y="10" width="120" height="28" rx="3" fill="#defbe6" stroke="#198038"/>
         <text x="215" y="29" text-anchor="middle" fill="#0e6027" font-weight="600">JMS Broker</text>
         <rect x="315" y="10" width="120" height="28" rx="3" fill="#ffd7d9" stroke="#750e13"/>
@@ -248,17 +254,17 @@
         <!-- 1. onMessage() throws RuntimeException -->
         <rect x="55" y="68" width="20" height="50" fill="#ffd7d9" stroke="#750e13"/>
         <text x="80" y="82" text-anchor="start" fill="#da1e28" font-size="10">onMessage() → RuntimeException</text>
-        <text x="80" y="96" text-anchor="start" fill="#525252" font-size="10">traitement échoue</text>
+        <text x="80" y="96" text-anchor="start" fill="#525252" font-size="10" data-en="processing failed">traitement échoue</text>
 
         <!-- 2. JMS broker retry -->
         <line x1="65" y1="118" x2="207" y2="118" stroke="#da1e28" stroke-width="1.5" marker-end="url(#c3)"/>
-        <text x="136" y="113" text-anchor="middle" fill="#da1e28" font-size="11">ROLLBACK → relivraison</text>
+        <text x="136" y="113" text-anchor="middle" fill="#da1e28" font-size="11" data-en="ROLLBACK → resending">ROLLBACK → relivraison</text>
         <line x1="215" y1="134" x2="73" y2="134" stroke="#525252" stroke-dasharray="5,3" marker-end="url(#c2)"/>
-        <text x="144" y="129" text-anchor="middle" fill="#525252" font-size="10">tentative 1 … tentative N (maxRetries)</text>
+        <text x="144" y="129" text-anchor="middle" fill="#525252" font-size="10" data-en="attempt 1 … attempt N (maxRetries)">tentative 1 … tentative N (maxRetries)</text>
 
         <!-- 3. max retries exceeded -->
         <rect x="155" y="148" width="180" height="22" rx="2" fill="#fdf6dd" stroke="#c47900"/>
-        <text x="245" y="163" text-anchor="middle" fill="#8c4f00" font-size="10">max tentatives atteint → DLQ routing</text>
+        <text x="245" y="163" text-anchor="middle" fill="#8c4f00" font-size="10" data-en="Maximum attempts reached → DLQ routing">max tentatives atteint → DLQ routing</text>
 
         <!-- 4. route to DLQ -->
         <line x1="215" y1="185" x2="367" y2="185" stroke="#da1e28" stroke-width="2" marker-end="url(#c3)"/>
@@ -266,7 +272,7 @@
 
         <!-- Async separator -->
         <line x1="305" y1="200" x2="820" y2="200" stroke="#c6c6c6" stroke-dasharray="2,2"/>
-        <text x="570" y="212" text-anchor="middle" fill="#a8a8a8" font-size="10">[DeadLetterQueueMDB déclenché par le conteneur]</text>
+        <text x="570" y="212" text-anchor="middle" fill="#a8a8a8" font-size="10" data-en="[DeadLetterQueueMDB triggered by container]">[DeadLetterQueueMDB déclenché par le conteneur]</text>
 
         <!-- Activation bar: DLQMDB -->
         <rect x="530" y="222" width="20" height="120" fill="#ffd7d9" stroke="#750e13"/>
@@ -293,12 +299,13 @@
 
         <!-- 10. log ERROR alert -->
         <line x1="530" y1="338" x2="538" y2="338" stroke="#525252" stroke-dasharray="5,3" marker-end="url(#c2)"/>
-        <text x="555" y="350" text-anchor="start" fill="#da1e28" font-size="10">log.error("DEAD LETTER — message capturé")</text>
+        <text x="555" y="350" text-anchor="start" fill="#da1e28" font-size="10" data-en="log.error(&quot;DEAD LETTER — message captured&quot;)">log.error("DEAD LETTER — message capturé")</text>
       </svg>
     </div>
 
   </main>
 </div>
 <footer class="cds--footer">Made with IBM Bob &nbsp;|&nbsp; Banking JMS Application — Lab 05B &nbsp;|&nbsp; Jakarta EE 10 &amp; JMS 3.1</footer>
+<script src="assets/lang-toggle.js"></script>
 </body>
 </html>

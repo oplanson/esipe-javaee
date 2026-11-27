@@ -4,47 +4,53 @@
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Bank Security — Lab 09 — Règles de Sécurité</title>
+  <title data-en="Bank Security - Lab 09 - Security Rules">Bank Security — Lab 09 — Règles de Sécurité</title>
   <link rel="stylesheet" href="assets/carbon.css"/>
+  <link rel="stylesheet" href="assets/lang-toggle.css"/>
 </head>
 <body>
 
 <header class="cds--header">
-  <a class="cds--header__name" href="index.html">🔐 Bank Security<span>Lab 09 — Sécurité Jakarta EE 10</span></a>
+  <a class="cds--header__name" href="index.html" data-en="🔐 Bank Security<span>Lab 09 — Security Jakarta EE 10</span>">🔐 Bank Security<span>Lab 09 — Sécurité Jakarta EE 10</span></a>
+  <div class="lang-toggle" id="lang-toggle" role="group" aria-label="Language / Langue">
+    <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+    <span class="sep">|</span>
+    <button type="button" data-set-lang="fr" aria-pressed="true" class="active">FR</button>
+  </div>
 </header>
 
 <div class="cds--shell">
   <nav class="cds--side-nav">
     <p class="cds--side-nav__section-title">Navigation</p>
-    <a class="cds--side-nav__link" href="index.html"><i class="icon">🏠</i>Vue d'ensemble</a>
-    <a class="cds--side-nav__link" href="functional.html"><i class="icon">⚙️</i>Architecture Fonctionnelle</a>
-    <a class="cds--side-nav__link" href="technical.html"><i class="icon">🔧</i>Architecture Technique</a>
-    <a class="cds--side-nav__link" href="sequences.html"><i class="icon">🔄</i>Diagrammes de Séquence</a>
-    <a class="cds--side-nav__link active" href="rules.html"><i class="icon">📋</i>Règles de Sécurité</a>
+    <a class="cds--side-nav__link" href="index.html" data-en="<i class=&quot;icon&quot;>🏠</i>Overview"><i class="icon">🏠</i>Vue d'ensemble</a>
+    <a class="cds--side-nav__link" href="functional.html" data-en="<i class=&quot;icon&quot;>⚙️</i>Functional Architecture"><i class="icon">⚙️</i>Architecture Fonctionnelle</a>
+    <a class="cds--side-nav__link" href="technical.html" data-en="<i class=&quot;icon&quot;>🔧</i>Technical Architecture"><i class="icon">🔧</i>Architecture Technique</a>
+    <a class="cds--side-nav__link" href="sequences.html" data-en="<i class=&quot;icon&quot;>🔄</i>Sequence Diagrams"><i class="icon">🔄</i>Diagrammes de Séquence</a>
+    <a class="cds--side-nav__link active" href="rules.html" data-en="<i class=&quot;icon&quot;>📋</i>Security Rules"><i class="icon">📋</i>Règles de Sécurité</a>
   </nav>
 
   <main class="cds--content">
     <nav class="cds--breadcrumb">
-      <a href="index.html">Vue d'ensemble</a>
+      <a href="index.html" data-en="Overview">Vue d'ensemble</a>
       <span class="sep">/</span>
-      <span class="current">Règles de Sécurité</span>
+      <span class="current" data-en="Security Rules">Règles de Sécurité</span>
     </nav>
 
-    <h1>Règles de Sécurité</h1>
-    <p class="page-lead">
+    <h1 data-en="Security Rules">Règles de Sécurité</h1>
+    <p class="page-lead" data-en="12 rules from the application source code, categorized by criticality. Rules <strong>critical</strong> constitute non-negotiable security requirements; rules <strong>warning</strong> indicate configurations to reinforce in production.">
       12 règles issues du code source de l'application, classées par criticité.
       Les règles <strong>critiques</strong> constituent des exigences non négociables de sécurité ;
       les règles <strong>d'avertissement</strong> signalent des configurations à renforcer en production.
     </p>
 
     <!-- Légende -->
-    <div class="tag-stack">
+    <div class="tag-stack" data-en="<span class=&quot;cds--tag cds--tag--red&quot;>● Review</span> <span class=&quot;cds--tag cds--tag--warm&quot;>● Warning</span> <span class=&quot;cds--tag cds--tag--blue&quot;>● Recommendation</span>">
       <span class="cds--tag cds--tag--red">● Critique</span>
       <span class="cds--tag cds--tag--warm">● Avertissement</span>
       <span class="cds--tag cds--tag--blue">● Recommandation</span>
     </div>
 
-    <h2>Règles critiques — Authentification et cryptographie</h2>
+    <h2 data-en="Critical Rules — Authentication and Encryption">Règles critiques — Authentification et cryptographie</h2>
 
     <!-- R1 -->
     <div class="rule-card critical">
@@ -52,8 +58,8 @@
         <span>🔴</span> R1
         <span class="cds--tag cds--tag--red" style="font-size:.65rem;">CRITIQUE</span>
       </div>
-      <div class="rule-title">Authentification JWT obligatoire sur tous les endpoints protégés</div>
-      <div class="rule-desc">
+      <div class="rule-title" data-en="JWT authentication required on all protected endpoints">Authentification JWT obligatoire sur tous les endpoints protégés</div>
+      <div class="rule-desc" data-en="All protected endpoints require a valid Bearer JWT token in the header <code>Authorization: Bearer &amp;lt;token&amp;gt;</code>. The absence or invalidity of the token triggers a return <strong>401 Unauthorized</strong> before executing business code. <br/><br/> <strong>Source:</strong> <code>JwtAuthenticationMechanism.validateRequest()</code>">
         Tout endpoint protégé exige un token Bearer JWT valide dans l'en-tête
         <code>Authorization: Bearer &lt;token&gt;</code>. L'absence ou l'invalidité du token
         déclenche un retour <strong>401 Unauthorized</strong> avant l'exécution du code métier.
@@ -68,8 +74,8 @@
         <span>🔴</span> R2
         <span class="cds--tag cds--tag--red" style="font-size:.65rem;">CRITIQUE</span>
       </div>
-      <div class="rule-title">Hachage PBKDF2-SHA512 avec 310 000 itérations (standard OWASP 2023)</div>
-      <div class="rule-desc">
+      <div class="rule-title" data-en="PBKDF2-SHA512 hashing with 310,000 iterations (OWASP 2023 standard)">Hachage PBKDF2-SHA512 avec 310 000 itérations (standard OWASP 2023)</div>
+      <div class="rule-desc" data-en="Passwords are never stored in clear. The algorithm <code>PBKDF2WithHmacSHA512</code> is applied with <strong>310 000 iterations</strong> and a random salt of <strong>64 bytes</strong> unique per user. This setting follows the OWASP Password Storage Cheat Sheet 2023 recommendation. <br/><br/> <strong>Source: </strong> <code>PasswordService.hashPassword()</code>">
         Les mots de passe ne sont jamais stockés en clair. L'algorithme
         <code>PBKDF2WithHmacSHA512</code> est appliqué avec <strong>310 000 itérations</strong>
         et un sel aléatoire de <strong>64 octets</strong> unique par utilisateur.
@@ -85,8 +91,8 @@
         <span>🔴</span> R3
         <span class="cds--tag cds--tag--red" style="font-size:.65rem;">CRITIQUE</span>
       </div>
-      <div class="rule-title">Verrouillage du compte après 5 tentatives de connexion échouées</div>
-      <div class="rule-desc">
+      <div class="rule-title" data-en="Account lockout after 5 failed login attempts">Verrouillage du compte après 5 tentatives de connexion échouées</div>
+      <div class="rule-desc" data-en="The <code>failed_login_attempts</code> field of the <code>User</code> entity is incremented on each authentication failure. When the counter reaches <strong>5</strong>, the <code>account_locked = true</code> field is set and any subsequent access is blocked until administrative unlocking. <br/><br/> <strong>Source: </strong> <code>DatabaseIdentityStore</code> + entity <code>User</code>">
         Le champ <code>failed_login_attempts</code> de l'entité <code>User</code> est incrémenté
         à chaque échec d'authentification. Lorsque le compteur atteint <strong>5</strong>,
         le champ <code>account_locked = true</code> est positionné et tout accès ultérieur
@@ -102,8 +108,8 @@
         <span>🔴</span> R4
         <span class="cds--tag cds--tag--red" style="font-size:.65rem;">CRITIQUE</span>
       </div>
-      <div class="rule-title">Isolation CUSTOMER — accès aux seuls comptes personnels</div>
-      <div class="rule-desc">
+      <div class="rule-title" data-en="Isolation CUSTOMER — access to personal accounts only">Isolation CUSTOMER — accès aux seuls comptes personnels</div>
+      <div class="rule-desc" data-en="A user holding only the role <code>CUSTOMER</code> can only view accounts of which <code>account.ownerUsername == principal.getName()</code>. Any access to a third-party account is denied with <strong>403 Forbidden</strong> and logged in the audit trail as <code>ACCESS_DENIED</code>. <br/><br/> <strong>Source:</strong> <code>AccountResource.getAccountById()</code> + <code>SecurityContext.isUserInRole(&quot;CUSTOMER&quot;)</code>">
         Un utilisateur portant uniquement le rôle <code>CUSTOMER</code> ne peut consulter
         que les comptes dont <code>account.ownerUsername == principal.getName()</code>.
         Tout accès à un compte tiers est refusé avec <strong>403 Forbidden</strong>
@@ -120,30 +126,30 @@
         <span>🔴</span> R5
         <span class="cds--tag cds--tag--red" style="font-size:.65rem;">CRITIQUE</span>
       </div>
-      <div class="rule-title">Secret JWT minimum 256 bits, expiration 24 h, double validation obligatoire</div>
+      <div class="rule-title" data-en="Secret JWT minimum 256 bits, expiration 24 hours, double validation mandatory">Secret JWT minimum 256 bits, expiration 24 h, double validation obligatoire</div>
       <div class="rule-desc">
-        Le secret de signature HS256 doit comporter au minimum <strong>256 bits</strong>
-        (32 octets). Chaque token est validé sur deux critères simultanés :
+        <span data-en="The HS256 secret key must contain at least <strong>256 bits</strong> (32 bytes). Each token is validated against two criteria simultaneously:">Le secret de signature HS256 doit comporter au minimum <strong>256 bits</strong>
+        (32 octets). Chaque token est validé sur deux critères simultanés :</span>
         <ol style="margin-top:.5rem;">
-          <li><strong>Signature HS256</strong> — intégrité du token</li>
-          <li><strong>Expiration (<code>exp</code>)</strong> — token non expiré (24 h par défaut)</li>
+          <li data-en="<strong>HS256 Signature </strong> — token integrity"><strong>Signature HS256</strong> — intégrité du token</li>
+          <li data-en="<strong>Expiration (<code>exp</code>)</strong> — token not expired (default 24 h)"><strong>Expiration (<code>exp</code>)</strong> — token non expiré (24 h par défaut)</li>
         </ol>
-        Un token dont l'une des deux validations échoue est rejeté immédiatement.
+        <span data-en="A token where one of the two validations fails is immediately rejected. <br/><br/> <strong> Source: </strong> <code>JwtService.validateToken()</code> / <code>parseToken()</code>">Un token dont l'une des deux validations échoue est rejeté immédiatement.
         <br/><br/>
-        <strong>Source :</strong> <code>JwtService.validateToken()</code> / <code>parseToken()</code>
+        <strong>Source :</strong> <code>JwtService.validateToken()</code> / <code>parseToken()</code></span>
       </div>
     </div>
 
-    <h2>Règle d'avertissement — Configuration CORS</h2>
+    <h2 data-en="Warning Rule — CORS Configuration">Règle d'avertissement — Configuration CORS</h2>
 
     <!-- R6 -->
     <div class="rule-card warning">
-      <div class="rule-id">
+      <div class="rule-id" data-en="<span>⚠️</span> R6 <span class=&quot;cds--tag cds--tag--warm&quot; style=&quot;font-size:.65rem;&quot;>WARNING</span>">
         <span>⚠️</span> R6
         <span class="cds--tag cds--tag--warm" style="font-size:.65rem;">AVERTISSEMENT</span>
       </div>
-      <div class="rule-title">CORS ouvert à toutes les origines — à restreindre en production</div>
-      <div class="rule-desc">
+      <div class="rule-title" data-en="Open CORS to all origins - restrict in production">CORS ouvert à toutes les origines — à restreindre en production</div>
+      <div class="rule-desc" data-en="The current configuration allows <code>Access-Control-Allow-Origin: *</code>, which allows any domain to make cross-origin requests to the API. In production environments, it is advisable to restrict this value to known front-end domains (e.g., <code>https://bank.example.com</code>). <br/><br/> <strong>Source: </strong> <code>CorsFilter</code>">
         La configuration actuelle autorise <code>Access-Control-Allow-Origin: *</code>,
         ce qui permet à n'importe quel domaine d'effectuer des requêtes cross-origin vers l'API.
         En environnement de production, il convient de restreindre cette valeur
@@ -153,49 +159,49 @@
       </div>
     </div>
 
-    <h2>Règles de bonnes pratiques</h2>
+    <h2 data-en="Best Practices Rules">Règles de bonnes pratiques</h2>
 
     <!-- R7 -->
     <div class="rule-card">
       <div class="rule-id"><span>🔵</span> R7</div>
-      <div class="rule-title">Politique de mot de passe fort</div>
+      <div class="rule-title" data-en="Strong Password Policy">Politique de mot de passe fort</div>
       <div class="rule-desc">
-        Tout mot de passe soumis lors de l'inscription est évalué par
+        <span data-en="All passwords submitted during registration are evaluated by <code>PasswordService.isPasswordStrong()</code>. Cumulative criteria:">Tout mot de passe soumis lors de l'inscription est évalué par
         <code>PasswordService.isPasswordStrong()</code>.
-        Critères cumulatifs :
+        Critères cumulatifs :</span>
         <ul style="margin-top:.4rem;">
-          <li>Longueur minimum : <strong>8 caractères</strong></li>
-          <li>Au moins une <strong>lettre majuscule</strong></li>
-          <li>Au moins une <strong>lettre minuscule</strong></li>
-          <li>Au moins un <strong>chiffre</strong></li>
-          <li>Au moins un <strong>caractère spécial</strong></li>
+          <li data-en="Minimum length: <strong>8 characters</strong>">Longueur minimum : <strong>8 caractères</strong></li>
+          <li data-en="At least one <strong>Uppercase</strong>">Au moins une <strong>lettre majuscule</strong></li>
+          <li data-en="At least one <strong>lowercase letter</strong>">Au moins une <strong>lettre minuscule</strong></li>
+          <li data-en="At least one <strong>digit</strong>">Au moins un <strong>chiffre</strong></li>
+          <li data-en="At least one <strong>special character</strong>">Au moins un <strong>caractère spécial</strong></li>
         </ul>
-        Un mot de passe non conforme déclenche <strong>400 Bad Request</strong>.
-        <br/><strong>Source :</strong> <code>PasswordService.isPasswordStrong()</code>
+        <span data-en="A non-compliant password triggers <strong>400 Bad Request</strong>. <br/><strong>Source:</strong> <code>PasswordService.isPasswordStrong()</code>">Un mot de passe non conforme déclenche <strong>400 Bad Request</strong>.
+        <br/><strong>Source :</strong> <code>PasswordService.isPasswordStrong()</code></span>
       </div>
     </div>
 
     <!-- R8 -->
     <div class="rule-card">
       <div class="rule-id"><span>🔵</span> R8</div>
-      <div class="rule-title">Hiérarchie stricte des rôles et cloisonnement des accès</div>
+      <div class="rule-title" data-en="Strict Role Hierarchy and Access Segregation">Hiérarchie stricte des rôles et cloisonnement des accès</div>
       <div class="rule-desc">
-        Les droits d'accès sont déclarés via <code>@RolesAllowed</code> au niveau méthode :
+        <span data-en="Access rights are declared via <code>@RolesAllowed</code> at the method level:">Les droits d'accès sont déclarés via <code>@RolesAllowed</code> au niveau méthode :</span>
         <ul style="margin-top:.4rem;">
-          <li><code>ADMIN</code> — toutes opérations, y compris suppression</li>
-          <li><code>MANAGER</code> — toutes opérations sauf suppression ; virements inclus</li>
-          <li><code>TELLER</code> — dépôts, retraits, création de compte ; pas de virement</li>
-          <li><code>CUSTOMER</code> — consultation de ses propres comptes uniquement</li>
+          <li data-en="<code>ADMIN</code> — all operations, including deletion"><code>ADMIN</code> — toutes opérations, y compris suppression</li>
+          <li data-en="<code>MANAGER</code> — all operations except deletion; transfers included"><code>MANAGER</code> — toutes opérations sauf suppression ; virements inclus</li>
+          <li data-en="<code>TELLER</code> — Deposits, Withdrawals, Account Creation; No Transfers"><code>TELLER</code> — dépôts, retraits, création de compte ; pas de virement</li>
+          <li data-en="<code>CUSTOMER</code> — viewing own accounts only"><code>CUSTOMER</code> — consultation de ses propres comptes uniquement</li>
         </ul>
-        <strong>Source :</strong> annotations <code>@RolesAllowed</code> sur <code>AccountResource</code>
+        <span data-en="<strong>Source:</strong> annotations <code>@RolesAllowed</code> on <code>AccountResource</code>"><strong>Source :</strong> annotations <code>@RolesAllowed</code> sur <code>AccountResource</code></span>
       </div>
     </div>
 
     <!-- R9 -->
     <div class="rule-card">
       <div class="rule-id"><span>🔵</span> R9</div>
-      <div class="rule-title">Piste d'audit exhaustive — tous les événements de sécurité sont enregistrés</div>
-      <div class="rule-desc">
+      <div class="rule-title" data-en="Comprehensive Audit Trail — all security events are logged">Piste d'audit exhaustive — tous les événements de sécurité sont enregistrés</div>
+      <div class="rule-desc" data-en="All security events (LOGIN, LOGOUT, ACCESS, ACCESS_DENIED, ACCOUNT_LOCKED, PASSWORD_CHANGE, REGISTRATION) are persisted in the database with metadata: IP address, UserAgent, timestamp, result (SUCCESS / FAILURE / DENIED), and textual details. <br/><br/> <strong>Source:</strong> <code>SecurityAuditService</code>">
         L'ensemble des événements de sécurité (LOGIN, LOGOUT, ACCESS, ACCESS_DENIED,
         ACCOUNT_LOCKED, PASSWORD_CHANGE, REGISTRATION) est persisté en base avec
         les métadonnées : adresse IP, UserAgent, horodatage, résultat (SUCCESS / FAILURE / DENIED)
@@ -208,9 +214,9 @@
     <!-- R10 -->
     <div class="rule-card">
       <div class="rule-id"><span>🔵</span> R10</div>
-      <div class="rule-title">7 en-têtes de sécurité HTTP ajoutés systématiquement</div>
+      <div class="rule-title" data-en="7 HTTP security headers added automatically">7 en-têtes de sécurité HTTP ajoutés systématiquement</div>
       <div class="rule-desc">
-        Chaque réponse HTTP reçoit les en-têtes suivants, quels que soient le chemin et le résultat :
+        <span data-en="Each HTTP response receives the following headers, regardless of the path and result:">Chaque réponse HTTP reçoit les en-têtes suivants, quels que soient le chemin et le résultat :</span>
         <ul style="margin-top:.4rem;">
           <li><code>X-Frame-Options: DENY</code></li>
           <li><code>X-Content-Type-Options: nosniff</code></li>
@@ -220,15 +226,15 @@
           <li><code>Permissions-Policy</code></li>
           <li><code>Strict-Transport-Security</code> (HSTS)</li>
         </ul>
-        <strong>Source :</strong> <code>SecurityHeadersFilter</code>
+        <span data-en="<strong>Source:</strong> <code>SecurityHeadersFilter</code>"><strong>Source :</strong> <code>SecurityHeadersFilter</code></span>
       </div>
     </div>
 
     <!-- R11 -->
     <div class="rule-card">
       <div class="rule-id"><span>🔵</span> R11</div>
-      <div class="rule-title">Comparaison de mots de passe en temps constant</div>
-      <div class="rule-desc">
+      <div class="rule-title" data-en="Comparing passwords in constant time">Comparaison de mots de passe en temps constant</div>
+      <div class="rule-desc" data-en="The password verification uses a comparison in <strong>constant time</strong> This approach makes the application resistant to time oracle attacks (<em>timing attacks</em>), which exploit differences in latency of <code>String.equals()</code> Do not guess a hash character by character. <br/><br/> <strong>Source:</strong> <code>PasswordService.verifyPassword()</code>">
         La vérification du mot de passe utilise une comparaison en <strong>temps constant</strong>
         qui ne court-circuite pas selon la position du premier octet différent.
         Cette approche rend l'application résistante aux attaques par oracle temporel
@@ -242,8 +248,8 @@
     <!-- R12 -->
     <div class="rule-card">
       <div class="rule-id"><span>🔵</span> R12</div>
-      <div class="rule-title">Rôle CUSTOMER attribué automatiquement à l'inscription</div>
-      <div class="rule-desc">
+      <div class="rule-title" data-en="Role CUSTOMER automatically assigned on registration">Rôle CUSTOMER attribué automatiquement à l'inscription</div>
+      <div class="rule-desc" data-en="When registering via <code>POST /api/auth/register</code>, the role <code>CUSTOMER</code> is automatically assigned to any new user. Privilege elevation (to TELLER, MANAGER, or ADMIN) is an operation exclusively reserved for administrators and managers — it cannot be self-assigned. <br/><br/> <strong> Source: </strong> <code>AuthResource.register()</code>">
         Lors de l'inscription via <code>POST /api/auth/register</code>, le rôle
         <code>CUSTOMER</code> est attribué automatiquement à tout nouvel utilisateur.
         L'élévation de privilèges (vers TELLER, MANAGER ou ADMIN) est une opération
@@ -256,88 +262,88 @@
 
     <hr class="cds--divider"/>
 
-    <h2>Résumé</h2>
+    <h2 data-en="Summary">Résumé</h2>
     <div class="cds--data-table-container">
       <table class="cds--data-table">
         <thead>
           <tr>
             <th>ID</th>
-            <th>Titre</th>
-            <th>Criticité</th>
+            <th data-en="Title">Titre</th>
+            <th data-en="Criticality">Criticité</th>
             <th>Source</th>
           </tr>
         </thead>
         <tbody>
           <tr>
             <td>R1</td>
-            <td>Authentification JWT obligatoire</td>
-            <td><span class="cds--tag cds--tag--red">Critique</span></td>
+            <td data-en="Authentication JWT Mandatory">Authentification JWT obligatoire</td>
+            <td data-en="<span class=&quot;cds--tag cds--tag--red&quot;>Review</span>"><span class="cds--tag cds--tag--red">Critique</span></td>
             <td><code>JwtAuthenticationMechanism</code></td>
           </tr>
           <tr>
             <td>R2</td>
-            <td>PBKDF2-SHA512 310 000 itérations</td>
-            <td><span class="cds--tag cds--tag--red">Critique</span></td>
+            <td data-en="PBKDF2-SHA512 310,000 iterations">PBKDF2-SHA512 310 000 itérations</td>
+            <td data-en="<span class=&quot;cds--tag cds--tag--red&quot;>Review</span>"><span class="cds--tag cds--tag--red">Critique</span></td>
             <td><code>PasswordService</code></td>
           </tr>
           <tr>
             <td>R3</td>
-            <td>Verrouillage après 5 échecs</td>
-            <td><span class="cds--tag cds--tag--red">Critique</span></td>
+            <td data-en="Lock after 5 failures">Verrouillage après 5 échecs</td>
+            <td data-en="<span class=&quot;cds--tag cds--tag--red&quot;>Review</span>"><span class="cds--tag cds--tag--red">Critique</span></td>
             <td><code>DatabaseIdentityStore</code></td>
           </tr>
           <tr>
             <td>R4</td>
             <td>Isolation CUSTOMER</td>
-            <td><span class="cds--tag cds--tag--red">Critique</span></td>
+            <td data-en="<span class=&quot;cds--tag cds--tag--red&quot;>Review</span>"><span class="cds--tag cds--tag--red">Critique</span></td>
             <td><code>AccountResource</code> + <code>SecurityContext</code></td>
           </tr>
           <tr>
             <td>R5</td>
             <td>Secret JWT ≥ 256 bits, exp 24 h, double validation</td>
-            <td><span class="cds--tag cds--tag--red">Critique</span></td>
+            <td data-en="<span class=&quot;cds--tag cds--tag--red&quot;>Review</span>"><span class="cds--tag cds--tag--red">Critique</span></td>
             <td><code>JwtService</code></td>
           </tr>
           <tr>
             <td>R6</td>
-            <td>CORS ouvert — restreindre en production</td>
-            <td><span class="cds--tag cds--tag--warm">Avertissement</span></td>
+            <td data-en="Open CORS — Restrict in production">CORS ouvert — restreindre en production</td>
+            <td data-en="<span class=&quot;cds--tag cds--tag--warm&quot;>Warning</span>"><span class="cds--tag cds--tag--warm">Avertissement</span></td>
             <td><code>CorsFilter</code></td>
           </tr>
           <tr>
             <td>R7</td>
-            <td>Politique de mot de passe fort</td>
-            <td><span class="cds--tag cds--tag--blue">Recommandation</span></td>
+            <td data-en="Strong Password Policy">Politique de mot de passe fort</td>
+            <td data-en="<span class=&quot;cds--tag cds--tag--blue&quot;>Recommendation</span>"><span class="cds--tag cds--tag--blue">Recommandation</span></td>
             <td><code>PasswordService.isPasswordStrong()</code></td>
           </tr>
           <tr>
             <td>R8</td>
-            <td>Hiérarchie RBAC stricte</td>
-            <td><span class="cds--tag cds--tag--blue">Recommandation</span></td>
-            <td><code>@RolesAllowed</code> sur <code>AccountResource</code></td>
+            <td data-en="Strict RBAC Hierarchy">Hiérarchie RBAC stricte</td>
+            <td data-en="<span class=&quot;cds--tag cds--tag--blue&quot;>Recommendation</span>"><span class="cds--tag cds--tag--blue">Recommandation</span></td>
+            <td data-en="<code>@RolesAllowed</code> On <code>AccountResource</code>"><code>@RolesAllowed</code> sur <code>AccountResource</code></td>
           </tr>
           <tr>
             <td>R9</td>
-            <td>Piste d'audit exhaustive</td>
-            <td><span class="cds--tag cds--tag--blue">Recommandation</span></td>
+            <td data-en="Comprehensive Audit Trail">Piste d'audit exhaustive</td>
+            <td data-en="<span class=&quot;cds--tag cds--tag--blue&quot;>Recommendation</span>"><span class="cds--tag cds--tag--blue">Recommandation</span></td>
             <td><code>SecurityAuditService</code></td>
           </tr>
           <tr>
             <td>R10</td>
-            <td>7 en-têtes de sécurité HTTP</td>
-            <td><span class="cds--tag cds--tag--blue">Recommandation</span></td>
+            <td data-en="7 HTTP Security Headers">7 en-têtes de sécurité HTTP</td>
+            <td data-en="<span class=&quot;cds--tag cds--tag--blue&quot;>Recommendation</span>"><span class="cds--tag cds--tag--blue">Recommandation</span></td>
             <td><code>SecurityHeadersFilter</code></td>
           </tr>
           <tr>
             <td>R11</td>
-            <td>Comparaison en temps constant</td>
-            <td><span class="cds--tag cds--tag--blue">Recommandation</span></td>
+            <td data-en="Comparison in Constant Time">Comparaison en temps constant</td>
+            <td data-en="<span class=&quot;cds--tag cds--tag--blue&quot;>Recommendation</span>"><span class="cds--tag cds--tag--blue">Recommandation</span></td>
             <td><code>PasswordService.verifyPassword()</code></td>
           </tr>
           <tr>
             <td>R12</td>
-            <td>Rôle CUSTOMER par défaut à l'inscription</td>
-            <td><span class="cds--tag cds--tag--blue">Recommandation</span></td>
+            <td data-en="Default Role CUSTOMER at Registration">Rôle CUSTOMER par défaut à l'inscription</td>
+            <td data-en="<span class=&quot;cds--tag cds--tag--blue&quot;>Recommendation</span>"><span class="cds--tag cds--tag--blue">Recommandation</span></td>
             <td><code>AuthResource.register()</code></td>
           </tr>
         </tbody>
@@ -350,5 +356,6 @@
 <footer class="cds--footer">
   Bank Security Application — Lab 09 · Jakarta EE 10 · Open Liberty 24.0.0.1 · © 2025 Olivier Planson
 </footer>
+<script src="assets/lang-toggle.js"></script>
 </body>
 </html>

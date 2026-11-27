@@ -4,39 +4,45 @@
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Règles de Gestion — Banking JSF Application Lab 02B</title>
+  <title data-en="Business Rules - Banking JSF Application Lab 02B">Règles de Gestion — Banking JSF Application Lab 02B</title>
   <link rel="stylesheet" href="assets/carbon.css"/>
+  <link rel="stylesheet" href="assets/lang-toggle.css"/>
 </head>
 <body>
 <header class="cds--header">
-  <a class="cds--header__name" href="index.html">Banking JSF Application<span>Documentation Technique — Lab 02B</span></a>
+  <a class="cds--header__name" href="index.html" data-en="Banking JSF Application<span>Technical Documentation — Lab 02B</span>">Banking JSF Application<span>Documentation Technique — Lab 02B</span></a>
+  <div class="lang-toggle" id="lang-toggle" role="group" aria-label="Language / Langue">
+    <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+    <span class="sep">|</span>
+    <button type="button" data-set-lang="fr" aria-pressed="true" class="active">FR</button>
+  </div>
 </header>
 <div class="cds--shell">
   <nav class="cds--side-nav">
     <p class="cds--side-nav__section-title">Documentation</p>
-    <a class="cds--side-nav__link" href="index.html"><i class="icon">⊙</i> Vue d'ensemble</a>
-    <a class="cds--side-nav__link" href="functional.html"><i class="icon">⊞</i> Architecture Fonctionnelle</a>
-    <a class="cds--side-nav__link" href="technical.html"><i class="icon">⊟</i> Architecture Technique</a>
-    <a class="cds--side-nav__link" href="sequences.html"><i class="icon">⇄</i> Diagrammes de Séquences</a>
-    <a class="cds--side-nav__link active" href="rules.html"><i class="icon">≡</i> Règles de Gestion</a>
+    <a class="cds--side-nav__link" href="index.html" data-en="<i class=&quot;icon&quot;>⊙</i> Overview"><i class="icon">⊙</i> Vue d'ensemble</a>
+    <a class="cds--side-nav__link" href="functional.html" data-en="<i class=&quot;icon&quot;>⊞</i> Functional Architecture"><i class="icon">⊞</i> Architecture Fonctionnelle</a>
+    <a class="cds--side-nav__link" href="technical.html" data-en="<i class=&quot;icon&quot;>⊟</i> Technical Architecture"><i class="icon">⊟</i> Architecture Technique</a>
+    <a class="cds--side-nav__link" href="sequences.html" data-en="<i class=&quot;icon&quot;>⇄</i> Sequence Diagrams"><i class="icon">⇄</i> Diagrammes de Séquences</a>
+    <a class="cds--side-nav__link active" href="rules.html" data-en="<i class=&quot;icon&quot;>≡</i> Business Rules"><i class="icon">≡</i> Règles de Gestion</a>
   </nav>
   <main class="cds--content">
 
     <nav class="cds--breadcrumb">
-      <a href="index.html">Vue d'ensemble</a>
+      <a href="index.html" data-en="Overview">Vue d'ensemble</a>
       <span class="sep">/</span>
-      <span class="current">Règles de Gestion</span>
+      <span class="current" data-en="Business Rules">Règles de Gestion</span>
     </nav>
 
-    <h1>Règles de Gestion</h1>
-    <p class="page-lead">
+    <h1 data-en="Business Rules">Règles de Gestion</h1>
+    <p class="page-lead" data-en="10 Management Rules numbered R1–R10, covering data validation, CDI scopes, session management, and the Banking JSF application UX rules.">
       10 règles de gestion numérotées R1–R10, couvrant la validation des données,
       les scopes CDI, la gestion de session et les règles UX de l'application Banking JSF.
     </p>
 
     <div class="cds--inline-notification">
       <span>ℹ</span>
-      <div>
+      <div data-en="<strong>Criticality Convention:</strong> the rules <span style=&quot;color:var(--cds-support-error);font-weight:600;&quot;>Reviews</span> Block form submission if violated. The rules <span style=&quot;color:#8c4f00;font-weight:600;&quot;>Important</span> Rules without marking affect behavior. Unmarked rules are expected behaviors.">
         <strong>Convention de criticité :</strong>
         les règles <span style="color:var(--cds-support-error);font-weight:600;">critiques</span>
         bloquent la soumission du formulaire si violées.
@@ -45,16 +51,16 @@
       </div>
     </div>
 
-    <h2>Validation des données client</h2>
+    <h2 data-en="Client Data Validation">Validation des données client</h2>
 
     <!-- R1 -->
     <div class="rule-card critical">
-      <div class="rule-id">
+      <div class="rule-id" data-en="<span>R1</span> <span class=&quot;cds--tag cds--tag--red&quot;>Review</span>">
         <span>R1</span>
         <span class="cds--tag cds--tag--red">Critique</span>
       </div>
-      <div class="rule-title">Nom client obligatoire — longueur 2 à 100 caractères</div>
-      <div class="rule-desc">
+      <div class="rule-title" data-en="Client name required — length 2 to 100 characters">Nom client obligatoire — longueur 2 à 100 caractères</div>
+      <div class="rule-desc" data-en="The name field is required (<code>required=&quot;true&quot;</code>) and its length is constrained between 2 and 100 characters via <code>&amp;lt;f:validateLength minimum=&quot;2&quot; maximum=&quot;100&quot;/&amp;gt;</code>. Any violation throws an <code>FacesMessage</code> of <code>SEVERITY_ERROR</code> and prevents progression to the phase <em>Update Model Values</em>. <br/><strong>Source:</strong> <code>WEB-INF/views/client-form.xhtml</code> — <code>f:validateLength</code> + <code>required=true</code>">
         Le champ nom est requis (<code>required="true"</code>) et sa longueur est contrainte entre
         2 et 100 caractères via <code>&lt;f:validateLength minimum="2" maximum="100"/&gt;</code>.
         Toute violation lève un <code>FacesMessage</code> de type <code>SEVERITY_ERROR</code>
@@ -65,12 +71,12 @@
 
     <!-- R2 -->
     <div class="rule-card critical">
-      <div class="rule-id">
+      <div class="rule-id" data-en="<span>R2</span> <span class=&quot;cds--tag cds--tag--red&quot;>Review</span>">
         <span>R2</span>
         <span class="cds--tag cds--tag--red">Critique</span>
       </div>
-      <div class="rule-title">Format d'adresse email valide</div>
-      <div class="rule-desc">
+      <div class="rule-title" data-en="Valid email format">Format d'adresse email valide</div>
+      <div class="rule-desc" data-en="The email address is validated by the custom validator <code>EmailValidator</code> annotated <code>@FacesValidator(&quot;emailValidator&quot;)</code>. The regex used is: <code>^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$</code>. On failure, a localized error message is added to the JSF context. <br/><strong>Source:</strong> <code>com/bank/validator/EmailValidator.java</code> — <code>@FacesValidator</code>">
         L'adresse email est validée par le validateur personnalisé <code>EmailValidator</code> annoté
         <code>@FacesValidator("emailValidator")</code>. Le regex utilisé est :
         <code>^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$</code>.
@@ -81,28 +87,28 @@
 
     <!-- R3 -->
     <div class="rule-card critical">
-      <div class="rule-id">
+      <div class="rule-id" data-en="<span>R3</span> <span class=&quot;cds--tag cds--tag--red&quot;>Review</span>">
         <span>R3</span>
         <span class="cds--tag cds--tag--red">Critique</span>
       </div>
-      <div class="rule-title">Email requis</div>
-      <div class="rule-desc">
+      <div class="rule-title" data-en="Email required">Email requis</div>
+      <div class="rule-desc" data-en="The email field cannot be empty. The attribute <code>required=&quot;true&quot;</code> on the component <code>h:inputText</code> triggers a JSF validation before even calling the custom validator. <br/><strong>Source: </strong> <code>WEB-INF/views/client-form.xhtml</code> — attribute <code>required=&quot;true&quot;</code>">
         Le champ email ne peut pas être vide. L'attribut <code>required="true"</code> sur le composant
         <code>h:inputText</code> déclenche une validation JSF avant même l'appel au validateur personnalisé.
         <br/><strong>Source :</strong> <code>WEB-INF/views/client-form.xhtml</code> — attribut <code>required="true"</code>
       </div>
     </div>
 
-    <h2>Validation de l'adresse postale</h2>
+    <h2 data-en="Postal Address Validation">Validation de l'adresse postale</h2>
 
     <!-- R4 -->
     <div class="rule-card critical">
-      <div class="rule-id">
+      <div class="rule-id" data-en="<span>R4</span> <span class=&quot;cds--tag cds--tag--red&quot;>Review</span>">
         <span>R4</span>
         <span class="cds--tag cds--tag--red">Critique</span>
       </div>
-      <div class="rule-title">Adresse postale complète obligatoire</div>
-      <div class="rule-desc">
+      <div class="rule-title" data-en="Full postal address is required">Adresse postale complète obligatoire</div>
+      <div class="rule-desc" data-en="The four address fields required: street, city, postal code, and country. Each field has the attribute <code>required=&quot;true&quot;</code> in the form. The object <code>Address</code> is a value object nested within <code>Client</code>. <br/><strong>Source: </strong> <code>WEB-INF/views/client-form.xhtml</code> — four <code>required=&quot;true&quot;</code> fields">
         Les quatre champs de l'adresse sont requis : rue, ville, code postal et pays.
         Chaque champ porte l'attribut <code>required="true"</code> dans le formulaire.
         L'objet <code>Address</code> est un value object imbriqué dans <code>Client</code>.
@@ -113,8 +119,8 @@
     <!-- R5 -->
     <div class="rule-card">
       <div class="rule-id"><span>R5</span></div>
-      <div class="rule-title">Code postal — longueur 4 à 10 caractères</div>
-      <div class="rule-desc">
+      <div class="rule-title" data-en="Postal Code — length 4 to 10 characters">Code postal — longueur 4 à 10 caractères</div>
+      <div class="rule-desc" data-en="The postal code must contain between 4 and 10 characters to accept international formats (FR 5 digits, UK alphanumeric, etc.). Controlled by <code>&amp;lt;f:validateLength minimum=&quot;4&quot; maximum=&quot;10&quot;/&amp;gt;</code>. <br/><strong>Source: </strong> <code>WEB-INF/views/client-form.xhtml</code> — <code>f:validateLength</code> on the field CP">
         Le code postal doit comporter entre 4 et 10 caractères pour accepter les formats
         internationaux (FR 5 chiffres, UK alphanumérique, etc.).
         Contrôlé par <code>&lt;f:validateLength minimum="4" maximum="10"/&gt;</code>.
@@ -122,13 +128,13 @@
       </div>
     </div>
 
-    <h2>Recherche et navigation</h2>
+    <h2 data-en="Search and Navigation">Recherche et navigation</h2>
 
     <!-- R6 -->
     <div class="rule-card">
       <div class="rule-id"><span>R6</span></div>
-      <div class="rule-title">Recherche insensible à la casse sur nom OU email</div>
-      <div class="rule-desc">
+      <div class="rule-title" data-en="Case-insensitive search on name OR email">Recherche insensible à la casse sur nom OU email</div>
+      <div class="rule-desc" data-en="The method <code>ClientService.searchClients(String term)</code> converts the search term and values to lowercase before comparison (<code>toLowerCase().contains(...)</code>). The search simultaneously looks for the client's full name and email address. <br/><strong>Source: </strong> <code>com/bank/service/ClientService.java</code> - method <code>searchClients()</code>">
         La méthode <code>ClientService.searchClients(String term)</code> convertit le terme de recherche
         et les valeurs en minuscules avant comparaison (<code>toLowerCase().contains(...)</code>).
         La recherche porte simultanément sur le nom complet et l'adresse email du client.
@@ -136,7 +142,7 @@
       </div>
     </div>
 
-    <h2>Architecture CDI et scopes</h2>
+    <h2 data-en="Architecture CDI and Scopes">Architecture CDI et scopes</h2>
 
     <!-- R7 -->
     <div class="rule-card">
@@ -144,8 +150,8 @@
         <span>R7</span>
         <span class="cds--tag cds--tag--green">CDI</span>
       </div>
-      <div class="rule-title">ClientBean @SessionScoped — état maintenu entre les requêtes</div>
-      <div class="rule-desc">
+      <div class="rule-title" data-en="ClientBean @SessionScoped — state maintained between requests">ClientBean @SessionScoped — état maintenu entre les requêtes</div>
+      <div class="rule-desc" data-en="<code>ClientBean</code> is annotated <code>@Named @SessionScoped</code>: an instance is created per HTTP session and survives multiple requests. This allows the currently edited client, search results, and confirmation messages to be remembered between redirects. The instance is destroyed upon session expiration or invalidation. <br/><strong>Source: </strong> <code>com/bank/beans/ClientBean.java</code> — CDI annotation <code>@SessionScoped</code>">
         <code>ClientBean</code> est annoté <code>@Named @SessionScoped</code> : une instance est créée
         par session HTTP et survit à plusieurs requêtes. Cela permet de mémoriser le client en cours
         d'édition, les résultats de recherche et les messages de confirmation entre les redirections.
@@ -160,8 +166,8 @@
         <span>R8</span>
         <span class="cds--tag cds--tag--warm">CDI</span>
       </div>
-      <div class="rule-title">ClientService @ApplicationScoped — singleton partagé entre toutes les sessions</div>
-      <div class="rule-desc">
+      <div class="rule-title" data-en="ClientService @ApplicationScoped — singleton shared among all sessions">ClientService @ApplicationScoped — singleton partagé entre toutes les sessions</div>
+      <div class="rule-desc" data-en="<code>ClientService</code> is annotated <code>@ApplicationScoped</code>: a single instance exists for the entire lifetime of the application. It is shared among all sessions and all threads. <code>ArrayList&amp;lt;Client&amp;gt;</code> storage in memory is therefore shared among all concurrently logged-in users. <br/><strong>Source: </strong> <code>com/bank/service/ClientService.java</code> — CDI annotation <code>@ApplicationScoped</code>">
         <code>ClientService</code> est annoté <code>@ApplicationScoped</code> : une unique instance
         existe pour toute la durée de vie de l'application. Elle est partagée entre toutes les sessions
         et tous les threads. Le stockage <code>ArrayList&lt;Client&gt;</code> en mémoire est donc commun
@@ -170,7 +176,7 @@
       </div>
     </div>
 
-    <h2>Expérience utilisateur</h2>
+    <h2 data-en="User Experience">Expérience utilisateur</h2>
 
     <!-- R9 -->
     <div class="rule-card warning">
@@ -178,8 +184,8 @@
         <span>R9</span>
         <span class="cds--tag cds--tag--warm">UX</span>
       </div>
-      <div class="rule-title">Confirmation obligatoire avant suppression d'un client</div>
-      <div class="rule-desc">
+      <div class="rule-title" data-en="Confirmation required before deleting a client">Confirmation obligatoire avant suppression d'un client</div>
+      <div class="rule-desc" data-en="Deleting a client from the list only executes after user confirmation. A JavaScript confirmation dialog (<code>onclick=&quot;return confirm(...)&quot;</code>) is displayed on button click Delete. If the user cancels, no request is sent to the server. <br/><strong>Source: </strong> <code>WEB-INF/views/client-list.xhtml</code> — attribute <code>onclick</code> on the commandButton">
         La suppression d'un client depuis la liste ne s'exécute qu'après confirmation de l'utilisateur.
         Un dialogue de confirmation JavaScript (<code>onclick="return confirm(...)"</code>) est affiché
         au clic du bouton Supprimer. Si l'utilisateur annule, aucune requête n'est envoyée au serveur.
@@ -193,8 +199,8 @@
         <span>R10</span>
         <span class="cds--tag cds--tag--blue">Session</span>
       </div>
-      <div class="rule-title">Timeout de session : 30 minutes</div>
-      <div class="rule-desc">
+      <div class="rule-title" data-en="Session Timeout: 30 minutes">Timeout de session : 30 minutes</div>
+      <div class="rule-desc" data-en="The HTTP session expires automatically after 30 minutes of inactivity. Upon expiration, the bean <code>@SessionScoped ClientBean</code> is destroyed and the navigation context is lost. The user is redirected to the home page. <br/><strong>Source: </strong> <code>WEB-INF/web.xml</code> — tag <code>&amp;lt;session-timeout&amp;gt;30&amp;lt;/session-timeout&amp;gt;</code>">
         La session HTTP expire automatiquement après 30 minutes d'inactivité.
         À l'expiration, le bean <code>@SessionScoped ClientBean</code> est détruit et le contexte de
         navigation est perdu. L'utilisateur est redirigé vers la page de démarrage.
@@ -204,22 +210,22 @@
 
     <hr class="cds--divider"/>
 
-    <h2>Récapitulatif</h2>
+    <h2 data-en="Summary">Récapitulatif</h2>
     <div class="cds--data-table-container">
       <table class="cds--data-table">
         <thead>
-          <tr><th>Règle</th><th>Titre court</th><th>Criticité</th><th>Source technique</th></tr>
+          <tr><th data-en="Rule">Règle</th><th data-en="Short Title">Titre court</th><th data-en="Criticality">Criticité</th><th data-en="Technical Source">Source technique</th></tr>
         </thead>
         <tbody>
-          <tr><td>R1</td><td>Nom obligatoire, 2–100 chars</td><td><span class="cds--tag cds--tag--red">Critique</span></td><td><code>f:validateLength</code></td></tr>
-          <tr><td>R2</td><td>Format email (regex)</td><td><span class="cds--tag cds--tag--red">Critique</span></td><td><code>EmailValidator @FacesValidator</code></td></tr>
-          <tr><td>R3</td><td>Email requis</td><td><span class="cds--tag cds--tag--red">Critique</span></td><td><code>required="true"</code></td></tr>
-          <tr><td>R4</td><td>Adresse complète obligatoire</td><td><span class="cds--tag cds--tag--red">Critique</span></td><td><code>required="true"</code> × 4 champs</td></tr>
-          <tr><td>R5</td><td>Code postal 4–10 chars</td><td>Standard</td><td><code>f:validateLength</code></td></tr>
-          <tr><td>R6</td><td>Recherche insensible à la casse</td><td>Standard</td><td><code>ClientService.searchClients()</code></td></tr>
-          <tr><td>R7</td><td>ClientBean état par session</td><td>Standard</td><td><code>@SessionScoped</code></td></tr>
-          <tr><td>R8</td><td>ClientService singleton applicatif</td><td>Standard</td><td><code>@ApplicationScoped</code></td></tr>
-          <tr><td>R9</td><td>Confirmation avant suppression</td><td><span class="cds--tag cds--tag--warm">Important</span></td><td><code>onclick confirm()</code></td></tr>
+          <tr><td>R1</td><td data-en="Required name, 2-100 chars">Nom obligatoire, 2–100 chars</td><td data-en="<span class=&quot;cds--tag cds--tag--red&quot;>Review</span>"><span class="cds--tag cds--tag--red">Critique</span></td><td><code>f:validateLength</code></td></tr>
+          <tr><td>R2</td><td data-en="Email format (regex)">Format email (regex)</td><td data-en="<span class=&quot;cds--tag cds--tag--red&quot;>Review</span>"><span class="cds--tag cds--tag--red">Critique</span></td><td><code>EmailValidator @FacesValidator</code></td></tr>
+          <tr><td>R3</td><td data-en="Email required">Email requis</td><td data-en="<span class=&quot;cds--tag cds--tag--red&quot;>Review</span>"><span class="cds--tag cds--tag--red">Critique</span></td><td><code>required="true"</code></td></tr>
+          <tr><td>R4</td><td data-en="Full address required">Adresse complète obligatoire</td><td data-en="<span class=&quot;cds--tag cds--tag--red&quot;>Review</span>"><span class="cds--tag cds--tag--red">Critique</span></td><td data-en="<code>required=&quot;true&quot;</code> × 4 fields"><code>required="true"</code> × 4 champs</td></tr>
+          <tr><td>R5</td><td data-en="Postal Code 4–10 chars">Code postal 4–10 chars</td><td>Standard</td><td><code>f:validateLength</code></td></tr>
+          <tr><td>R6</td><td data-en="Case-insensitive search">Recherche insensible à la casse</td><td>Standard</td><td><code>ClientService.searchClients()</code></td></tr>
+          <tr><td>R7</td><td data-en="ClientBean session state">ClientBean état par session</td><td>Standard</td><td><code>@SessionScoped</code></td></tr>
+          <tr><td>R8</td><td data-en="ClientService singleton application">ClientService singleton applicatif</td><td>Standard</td><td><code>@ApplicationScoped</code></td></tr>
+          <tr><td>R9</td><td data-en="Confirmation before deletion">Confirmation avant suppression</td><td><span class="cds--tag cds--tag--warm">Important</span></td><td><code>onclick confirm()</code></td></tr>
           <tr><td>R10</td><td>Session timeout 30 min</td><td>Standard</td><td><code>web.xml session-timeout</code></td></tr>
         </tbody>
       </table>
@@ -228,5 +234,6 @@
   </main>
 </div>
 <footer class="cds--footer">Made with IBM Bob — Banking JSF Application Lab 02B © 2025</footer>
+<script src="assets/lang-toggle.js"></script>
 </body>
 </html>

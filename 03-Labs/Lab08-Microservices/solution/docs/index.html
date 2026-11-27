@@ -4,8 +4,9 @@
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Vue d'ensemble — Banking Microservices Lab 08</title>
+  <title data-en="Overview — Banking Microservices Lab 08">Vue d'ensemble — Banking Microservices Lab 08</title>
   <link rel="stylesheet" href="assets/carbon.css"/>
+  <link rel="stylesheet" href="assets/lang-toggle.css"/>
 </head>
 <body>
 
@@ -13,75 +14,80 @@
   <a class="cds--header__name" href="index.html">🏦 Banking Microservices<span>Lab 08</span></a>
   <span class="cds--header__divider">|</span>
   <span style="font-size:.8125rem;color:#c6c6c6;">Java 17 · Jakarta EE 10 · MicroProfile 6.0 · Open Liberty</span>
-  <a href="../../../index.html" style="margin-left:auto;font-size:.75rem;color:#c6c6c6;text-decoration:none;border:1px solid #393939;padding:.2rem .75rem;border-radius:2px;white-space:nowrap;">← Tous les Labs</a>
+  <a href="../../../index.html" style="margin-left:auto;font-size:.75rem;color:#c6c6c6;text-decoration:none;border:1px solid #393939;padding:.2rem .75rem;border-radius:2px;white-space:nowrap;" data-en="← All Labs">← Tous les Labs</a>
+  <div class="lang-toggle" id="lang-toggle" role="group" aria-label="Language / Langue">
+    <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+    <span class="sep">|</span>
+    <button type="button" data-set-lang="fr" aria-pressed="true" class="active">FR</button>
+  </div>
 </header>
 
 <div class="cds--shell">
   <nav class="cds--side-nav">
     <p class="cds--side-nav__section-title">Navigation</p>
-    <a class="cds--side-nav__link active" href="index.html"><i class="icon">🏠</i>Vue d'ensemble</a>
-    <a class="cds--side-nav__link" href="functional.html"><i class="icon">⚙️</i>Architecture Fonctionnelle</a>
-    <a class="cds--side-nav__link" href="technical.html"><i class="icon">🔧</i>Architecture Technique</a>
-    <a class="cds--side-nav__link" href="sequences.html"><i class="icon">🔄</i>Diagrammes de séquence</a>
-    <a class="cds--side-nav__link" href="rules.html"><i class="icon">📋</i>Règles métier</a>
+    <a class="cds--side-nav__link active" href="index.html" data-en="<i class=&quot;icon&quot;>🏠</i>Overview"><i class="icon">🏠</i>Vue d'ensemble</a>
+    <a class="cds--side-nav__link" href="functional.html" data-en="<i class=&quot;icon&quot;>⚙️</i>Functional Architecture"><i class="icon">⚙️</i>Architecture Fonctionnelle</a>
+    <a class="cds--side-nav__link" href="technical.html" data-en="<i class=&quot;icon&quot;>🔧</i>Technical Architecture"><i class="icon">🔧</i>Architecture Technique</a>
+    <a class="cds--side-nav__link" href="sequences.html" data-en="<i class=&quot;icon&quot;>🔄</i>Sequence Diagrams"><i class="icon">🔄</i>Diagrammes de séquence</a>
+    <a class="cds--side-nav__link" href="rules.html" data-en="<i class=&quot;icon&quot;>📋</i>Business Rules"><i class="icon">📋</i>Règles métier</a>
     <p class="cds--side-nav__section-title" style="margin-top:1.5rem;">Services</p>
-    <a class="cds--side-nav__link" href="#client-service"><i class="icon">👤</i>Client Service :9081</a>
-    <a class="cds--side-nav__link" href="#account-service"><i class="icon">💳</i>Account Service :9082</a>
-    <a class="cds--side-nav__link" href="#api-gateway"><i class="icon">🌐</i>API Gateway :9080</a>
+    <a class="cds--side-nav__link" href="#client-service" data-en="<i class=&quot;icon&quot;>👤</i>Client Service: 9081"><i class="icon">👤</i>Client Service :9081</a>
+    <a class="cds--side-nav__link" href="#account-service" data-en="<i class=&quot;icon&quot;>💳</i>Account Service: 9082"><i class="icon">💳</i>Account Service :9082</a>
+    <a class="cds--side-nav__link" href="#api-gateway" data-en="<i class=&quot;icon&quot;>🌐</i>API Gateway: 9080"><i class="icon">🌐</i>API Gateway :9080</a>
   </nav>
 
   <main class="cds--content">
     <nav class="cds--breadcrumb">
-      <span class="current">Vue d'ensemble</span>
+      <span class="current" data-en="Overview">Vue d'ensemble</span>
     </nav>
 
     <h1>Banking Microservices Architecture</h1>
-    <p class="page-lead">Architecture microservices complète en 3 services indépendants avec pattern BFF/API Gateway, communication REST inter-services et résilience MicroProfile Fault Tolerance.</p>
+    <p class="page-lead" data-en="Full Microservices Architecture in 3 Independent Services with BFF/API Gateway Pattern, Inter-Service REST Communication, and MicroProfile Fault Tolerance Resilience.">Architecture microservices complète en 3 services indépendants avec pattern BFF/API Gateway, communication REST inter-services et résilience MicroProfile Fault Tolerance.</p>
 
     <div class="cds--inline-notification">
       <span style="font-size:1.1rem;">ℹ️</span>
-      <div><strong>Lab 08 — Architecture microservices complète :</strong> 3 services indépendants (Client, Account, API Gateway BFF), communication REST avec MicroProfile Fault Tolerance et pattern Database per Service.</div>
+      <div data-en="<strong>Lab 08 — Complete Microservices Architecture:</strong> 3 independent services (Client, Account, API Gateway BFF), REST communication with MicroProfile Fault Tolerance and Database per Service pattern."><strong>Lab 08 — Architecture microservices complète :</strong> 3 services indépendants (Client, Account, API Gateway BFF), communication REST avec MicroProfile Fault Tolerance et pattern Database per Service.</div>
     </div>
 
-    <h2>Les 3 services</h2>
+    <h2 data-en="The 3 services">Les 3 services</h2>
     <div class="tile-grid">
       <div class="cds--tile" id="client-service">
         <h3>👤 Client Service</h3>
-        <div class="tag-stack">
+        <div class="tag-stack" data-en="<span class=&quot;cds--tag cds--tag--blue&quot;>Port 9081</span> <span class=&quot;cds--tag cds--tag--teal&quot;>PostgreSQL:5432</span>">
           <span class="cds--tag cds--tag--blue">Port 9081</span>
           <span class="cds--tag cds--tag--teal">PostgreSQL :5433</span>
         </div>
-        <p>Gestion du cycle de vie des clients bancaires. CRUD complet, gestion premium, validations Jakarta Bean Validation.</p>
+        <p data-en="Bank Customer Lifecycle Management. Full CRUD, premium management, Jakarta Bean Validation.">Gestion du cycle de vie des clients bancaires. CRUD complet, gestion premium, validations Jakarta Bean Validation.</p>
         <ul>
-          <li><code>ClientResource</code> — API REST <code>@Path /api/clients</code></li>
+          <li data-en="<code>ClientResource</code> — REST API <code>@Path /api/clients</code>"><code>ClientResource</code> — API REST <code>@Path /api/clients</code></li>
           <li><code>ClientService</code> — <code>@ApplicationScoped @Transactional</code></li>
-          <li><code>ClientRepository</code> — port hexagonal</li>
-          <li><code>ClientRepositoryAdapter</code> — implémentation JPA</li>
+          <li data-en="<code>ClientRepository</code> — Hexagonal Port"><code>ClientRepository</code> — port hexagonal</li>
+          <li data-en="<code>ClientRepositoryAdapter</code> — JPA Implementation"><code>ClientRepositoryAdapter</code> — implémentation JPA</li>
           <li><code>ClientEntity</code> + <code>ClientDTO</code> + <code>ClientMapper</code></li>
           <li><code>ClientServiceHealthCheck</code> — <code>@Readiness</code></li>
           <li><code>ClientServiceLivenessCheck</code> — <code>@Liveness</code></li>
           <li><code>DatabaseMigrationStartup</code> — Flyway</li>
-          <li>Base de données : <strong>bank_client_db</strong> (port 5433)</li>
+          <li data-en="Database: <strong>bank_client_db</strong> (port 5433)">Base de données : <strong>bank_client_db</strong> (port 5433)</li>
         </ul>
       </div>
 
       <div class="cds--tile" id="account-service">
         <h3>💳 Account Service</h3>
-        <div class="tag-stack">
+        <div class="tag-stack" data-en="<span class=&quot;cds--tag cds--tag--blue&quot;>Port 9082</span> <span class=&quot;cds--tag cds--tag--teal&quot;>PostgreSQL:5432</span> <span class=&quot;cds--tag cds--tag--purple&quot;>Fault Tolerance</span>">
           <span class="cds--tag cds--tag--blue">Port 9082</span>
           <span class="cds--tag cds--tag--teal">PostgreSQL :5434</span>
           <span class="cds--tag cds--tag--purple">Fault Tolerance</span>
         </div>
-        <p>Gestion des comptes bancaires avec appel inter-service vers Client Service pour valider l'existence du client.</p>
+        <p data-en="Managing bank accounts with inter-service calls to Client Service to validate client existence.">Gestion des comptes bancaires avec appel inter-service vers Client Service pour valider l'existence du client.</p>
         <ul>
-          <li><code>AccountResource</code> — API REST <code>@Path /api/accounts</code></li>
+          <li data-en="<code>AccountResource</code> — REST API <code>@Path /api/accounts</code>"><code>AccountResource</code> — API REST <code>@Path /api/accounts</code></li>
           <li><code>AccountService</code> — <code>@ApplicationScoped @Transactional</code></li>
           <li><code>ClientServiceClient</code> — <code>@RegisterRestClient</code> <code>@Retry</code> <code>@Timeout</code> <code>@CircuitBreaker</code> <code>@Fallback</code></li>
           <li><code>AccountRepository</code> + <code>AccountRepositoryAdapter</code></li>
           <li><code>AccountEntity</code> + <code>AccountDTO</code> + <code>TransactionDTO</code></li>
-          <li>Statuts : <code>ACTIVE</code> / <code>SUSPENDED</code> / <code>CLOSED</code></li>
-          <li>Types : <code>CHECKING</code> / <code>SAVINGS</code> / <code>BUSINESS</code></li>
-          <li>Base de données : <strong>banking_account_db</strong> (port 5434)</li>
+          <li data-en="Statuses: <code>ACTIVE</code> / <code>SUSPENDED</code> / <code>CLOSED</code>">Statuts : <code>ACTIVE</code> / <code>SUSPENDED</code> / <code>CLOSED</code></li>
+          <li data-en="Types: <code>CHECKING</code> / <code>SAVINGS</code> / <code>BUSINESS</code>">Types : <code>CHECKING</code> / <code>SAVINGS</code> / <code>BUSINESS</code></li>
+          <li data-en="Database: <strong>banking_account_db</strong> (port 5434)">Base de données : <strong>banking_account_db</strong> (port 5434)</li>
         </ul>
       </div>
 
@@ -92,33 +98,33 @@
           <span class="cds--tag cds--tag--green">BFF Pattern</span>
           <span class="cds--tag cds--tag--purple">Fault Tolerance</span>
         </div>
-        <p>Backend For Frontend : agrégation des données des deux services, proxy transparent et résilience complète.</p>
+        <p data-en="Backend for Frontend: aggregating data from both services, transparent proxy, and full resilience.">Backend For Frontend : agrégation des données des deux services, proxy transparent et résilience complète.</p>
         <ul>
-          <li><code>BankingResource</code> — <code>@Path /banking</code> (agrégation)</li>
+          <li data-en="<code>BankingResource</code> — <code>@Path /banking</code> (aggregation)"><code>BankingResource</code> — <code>@Path /banking</code> (agrégation)</li>
           <li><code>AccountProxyResource</code> — proxy <code>/api/accounts</code></li>
           <li><code>ClientProxyResource</code> — proxy <code>/api/clients</code></li>
           <li><code>BankingAggregationService</code> — <code>@Retry @CircuitBreaker @Bulkhead(10)</code></li>
           <li><code>AccountServiceClient</code> + <code>ClientServiceClient</code></li>
-          <li><code>ClientWithAccountsDTO</code> — client + comptes + totalBalance + accountCount</li>
-          <li><code>ServicesHealthCheck</code> — <code>@Readiness</code> (vérifie les 2 services)</li>
+          <li data-en="<code>ClientWithAccountsDTO</code> — client + accounts + totalBalance + accountCount"><code>ClientWithAccountsDTO</code> — client + comptes + totalBalance + accountCount</li>
+          <li data-en="<code>ServicesHealthCheck</code> — <code>@Readiness</code> (checks the 2 services)"><code>ServicesHealthCheck</code> — <code>@Readiness</code> (vérifie les 2 services)</li>
           <li><code>GatewayLivenessCheck</code> — <code>@Liveness</code></li>
         </ul>
       </div>
     </div>
 
-    <h2>Stack technologique</h2>
+    <h2 data-en="Technology Stack">Stack technologique</h2>
     <div class="cds--data-table-container">
       <table class="cds--data-table">
-        <thead><tr><th>Technologie</th><th>Version</th><th>Rôle</th></tr></thead>
+        <thead><tr><th data-en="Technology">Technologie</th><th>Version</th><th data-en="Role">Rôle</th></tr></thead>
         <tbody>
-          <tr><td>Java</td><td>17</td><td>Langage de développement (LTS)</td></tr>
-          <tr><td>Jakarta EE</td><td>10</td><td>Spécifications enterprise (CDI, JPA, JAX-RS, Bean Validation)</td></tr>
-          <tr><td>MicroProfile</td><td>6.0</td><td>Extensions microservices (Config, Health, Metrics, OpenAPI, RestClient, FaultTolerance)</td></tr>
-          <tr><td>Open Liberty</td><td>23.x</td><td>Serveur d'application léger IBM</td></tr>
-          <tr><td>PostgreSQL</td><td>15</td><td>Base de données relationnelle (une instance par service)</td></tr>
-          <tr><td>Flyway</td><td>9.x</td><td>Migration et versionnement des schémas de base de données</td></tr>
-          <tr><td>Maven</td><td>3.9+</td><td>Build, dépendances et packaging</td></tr>
-          <tr><td>Docker / Docker Compose</td><td>—</td><td>Conteneurisation et orchestration locale</td></tr>
+          <tr><td>Java</td><td>17</td><td data-en="Development Language (LTS)">Langage de développement (LTS)</td></tr>
+          <tr><td>Jakarta EE</td><td>10</td><td data-en="Enterprise Specifications (CDI, JPA, JAX-RS, Bean Validation)">Spécifications enterprise (CDI, JPA, JAX-RS, Bean Validation)</td></tr>
+          <tr><td>MicroProfile</td><td>6.0</td><td data-en="Microservices Extensions (Config, Health, Metrics, OpenAPI, RestClient, FaultTolerance)">Extensions microservices (Config, Health, Metrics, OpenAPI, RestClient, FaultTolerance)</td></tr>
+          <tr><td>Open Liberty</td><td>23.x</td><td data-en="Lightweight IBM Application Server">Serveur d'application léger IBM</td></tr>
+          <tr><td>PostgreSQL</td><td>15</td><td data-en="Relational Database (one instance per service)">Base de données relationnelle (une instance par service)</td></tr>
+          <tr><td>Flyway</td><td>9.x</td><td data-en="Database Migration and Versioning">Migration et versionnement des schémas de base de données</td></tr>
+          <tr><td>Maven</td><td>3.9+</td><td data-en="Build, Dependencies, and Packaging">Build, dépendances et packaging</td></tr>
+          <tr><td>Docker / Docker Compose</td><td>—</td><td data-en="Local Containerization and Orchestration">Conteneurisation et orchestration locale</td></tr>
         </tbody>
       </table>
     </div>
@@ -135,8 +141,8 @@
       <span class="cds--tag cds--tag--green">@Liveness</span>
     </div>
 
-    <h2>Concepts clés</h2>
-    <div class="tag-stack">
+    <h2 data-en="Key Concepts">Concepts clés</h2>
+    <div class="tag-stack" data-en="<span class=&quot;cds--tag cds--tag--blue&quot;>Microservices</span> <span class=&quot;cds--tag cds--tag--blue&quot;>BFF</span> <span class=&quot;cds--tag cds--tag--blue&quot;>API Gateway</span> <span class=&quot;cds--tag cds--tag--purple&quot;>@RegisterRestClient</span> <span class=&quot;cds--tag cds--tag--purple&quot;>@Retry</span> <span class=&quot;cds--tag cds--tag--purple&quot;>@Timeout</span> <span class=&quot;cds--tag cds--tag--red&quot;>@CircuitBreaker</span> <span class=&quot;cds--tag cds--tag--warm&quot;>@Fallback</span> <span class=&quot;cds--tag cds--tag--teal&quot;>@Bulkhead</span> <span class=&quot;cds--tag cds--tag--green&quot;>Fault Tolerance</span> <span class=&quot;cds--tag cds--tag--green&quot;>@Readiness</span> <span class=&quot;cds--tag cds--tag--green&quot;>@Liveness</span> <span class=&quot;cds--tag cds--tag--teal&quot;>Database Per Service</span>">
       <span class="cds--tag cds--tag--blue">Microservices</span>
       <span class="cds--tag cds--tag--blue">BFF</span>
       <span class="cds--tag cds--tag--blue">APIGateway</span>
@@ -155,20 +161,20 @@
     <h2>Navigation</h2>
     <div class="tile-grid">
       <a class="cds--tile" href="functional.html" style="text-decoration:none;display:block;cursor:pointer;">
-        <h3>⚙️ Architecture Fonctionnelle</h3>
-        <p>Domaines métier, ressources REST, modèles de domaine et flux inter-services.</p>
+        <h3 data-en="⚙️ Functional Architecture">⚙️ Architecture Fonctionnelle</h3>
+        <p data-en="Business Domains, REST Resources, Domain Models, and Inter-Service Flows.">Domaines métier, ressources REST, modèles de domaine et flux inter-services.</p>
       </a>
       <a class="cds--tile" href="technical.html" style="text-decoration:none;display:block;cursor:pointer;">
-        <h3>🔧 Architecture Technique</h3>
-        <p>Pattern hexagonal, Fault Tolerance, features Liberty, communication URLs.</p>
+        <h3 data-en="🔧 Technical Architecture">🔧 Architecture Technique</h3>
+        <p data-en="Hexagonal Pattern, Fault Tolerance, features Liberty, communication URLs.">Pattern hexagonal, Fault Tolerance, features Liberty, communication URLs.</p>
       </a>
       <a class="cds--tile" href="sequences.html" style="text-decoration:none;display:block;cursor:pointer;">
-        <h3>🔄 Diagrammes de séquence</h3>
-        <p>Flux nominal, circuit breaker ouvert, création de compte avec validation client.</p>
+        <h3 data-en="🔄 Sequence Diagrams">🔄 Diagrammes de séquence</h3>
+        <p data-en="Nominal flow, circuit breaker open, account creation with client validation.">Flux nominal, circuit breaker ouvert, création de compte avec validation client.</p>
       </a>
       <a class="cds--tile" href="rules.html" style="text-decoration:none;display:block;cursor:pointer;">
-        <h3>📋 Règles métier</h3>
-        <p>12 règles : validation client, solde, statut, Fault Tolerance, Database per Service.</p>
+        <h3 data-en="📋 Business Rules">📋 Règles métier</h3>
+        <p data-en="12 rules: client validation, balance, status, Fault Tolerance, Database per Service.">12 règles : validation client, solde, statut, Fault Tolerance, Database per Service.</p>
       </a>
     </div>
 
@@ -179,5 +185,6 @@
 <footer class="cds--footer">
   Banking Microservices Architecture — Lab 08 · Java 17 / Jakarta EE 10 / MicroProfile 6.0 / Open Liberty · © 2025 Olivier Planson
 </footer>
+<script src="assets/lang-toggle.js"></script>
 </body>
 </html>

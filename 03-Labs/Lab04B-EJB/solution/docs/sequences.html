@@ -4,39 +4,45 @@
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Banking EJB App — Diagrammes de Séquence</title>
+  <title data-en="Banking EJB App — Sequence Diagrams">Banking EJB App — Diagrammes de Séquence</title>
   <link rel="stylesheet" href="assets/carbon.css"/>
+  <link rel="stylesheet" href="assets/lang-toggle.css"/>
 </head>
 <body>
 
 <header class="cds--header">
-  <a class="cds--header__name" href="index.html">☕ Jakarta EE 10 <span>/ Banking EJB Application — Lab 04B</span></a>
+  <a class="cds--header__name" href="index.html" data-en="☕ Jakarta EE 10 <span>/ Banking EJB Application - Lab 04B</span>">☕ Jakarta EE 10 <span>/ Banking EJB Application — Lab 04B</span></a>
+  <div class="lang-toggle" id="lang-toggle" role="group" aria-label="Language / Langue">
+    <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+    <span class="sep">|</span>
+    <button type="button" data-set-lang="fr" aria-pressed="true" class="active">FR</button>
+  </div>
 </header>
 
 <div class="cds--shell">
   <nav class="cds--side-nav">
     <p class="cds--side-nav__section-title">Navigation</p>
-    <a class="cds--side-nav__link" href="index.html"><i class="icon">⌂</i> Vue d'ensemble</a>
-    <a class="cds--side-nav__link" href="functional.html"><i class="icon">⬡</i> Architecture Fonctionnelle</a>
-    <a class="cds--side-nav__link" href="technical.html"><i class="icon">⚙</i> Architecture Technique</a>
-    <a class="cds--side-nav__link active" href="sequences.html"><i class="icon">⇄</i> Diagrammes de séquence</a>
-    <a class="cds--side-nav__link" href="rules.html"><i class="icon">⚑</i> Règles métier</a>
-    <p class="cds--side-nav__section-title" style="margin-top:1.5rem">Scénarios</p>
-    <a class="cds--side-nav__link" href="#sd1"><i class="icon">①</i> Transfert atomique</a>
-    <a class="cds--side-nav__link" href="#sd2"><i class="icon">②</i> Lot Stateful</a>
-    <a class="cds--side-nav__link" href="#sd3"><i class="icon">③</i> Rapport planifié</a>
+    <a class="cds--side-nav__link" href="index.html" data-en="<i class=&quot;icon&quot;>⌂</i> Overview"><i class="icon">⌂</i> Vue d'ensemble</a>
+    <a class="cds--side-nav__link" href="functional.html" data-en="<i class=&quot;icon&quot;>⬡</i> Functional Architecture"><i class="icon">⬡</i> Architecture Fonctionnelle</a>
+    <a class="cds--side-nav__link" href="technical.html" data-en="<i class=&quot;icon&quot;>⚙</i> Technical Architecture"><i class="icon">⚙</i> Architecture Technique</a>
+    <a class="cds--side-nav__link active" href="sequences.html" data-en="<i class=&quot;icon&quot;>⇄</i> Sequence Diagrams"><i class="icon">⇄</i> Diagrammes de séquence</a>
+    <a class="cds--side-nav__link" href="rules.html" data-en="<i class=&quot;icon&quot;>⚑</i> Business Rules"><i class="icon">⚑</i> Règles métier</a>
+    <p class="cds--side-nav__section-title" style="margin-top:1.5rem" data-en="Scenarios">Scénarios</p>
+    <a class="cds--side-nav__link" href="#sd1" data-en="<i class=&quot;icon&quot;>①</i> Atomic Transfer"><i class="icon">①</i> Transfert atomique</a>
+    <a class="cds--side-nav__link" href="#sd2" data-en="<i class=&quot;icon&quot;>②</i> Stateful"><i class="icon">②</i> Lot Stateful</a>
+    <a class="cds--side-nav__link" href="#sd3" data-en="<i class=&quot;icon&quot;>③</i> Scheduled Report"><i class="icon">③</i> Rapport planifié</a>
   </nav>
 
   <main class="cds--content">
 
-    <div class="cds--breadcrumb">
+    <div class="cds--breadcrumb" data-en="<a href=&quot;index.html&quot;>Overview</a> <span class=&quot;sep&quot;>/</span> <span class=&quot;current&quot;>Sequence Diagrams</span>">
       <a href="index.html">Vue d'ensemble</a>
       <span class="sep">/</span>
       <span class="current">Diagrammes de séquence</span>
     </div>
 
-    <h1>Diagrammes de séquence</h1>
-    <p class="page-lead">
+    <h1 data-en="Sequence Diagrams">Diagrammes de séquence</h1>
+    <p class="page-lead" data-en="Three key scenarios illustrating the transactional behavior of EJBs: atomic transfer CMT, batch processing with Stateful bean and REQUIRES_NEW, and scheduled reporting triggered by the Timer Service.">
       Trois scénarios clés illustrant le comportement transactionnel des EJBs :
       transfert atomique CMT, traitement en lot avec bean Stateful et REQUIRES_NEW,
       et rapport planifié déclenché par le Timer Service.
@@ -45,10 +51,10 @@
     <!-- ═══════════════════════════════════════════════ -->
     <!-- SD1 – Transfert atomique                        -->
     <!-- ═══════════════════════════════════════════════ -->
-    <h2 id="sd1">SD1 — Transfert atomique entre comptes</h2>
+    <h2 id="sd1" data-en="SD1 — Atomic Transfer Between Accounts">SD1 — Transfert atomique entre comptes</h2>
     <div class="cds--inline-notification">
       <span>ℹ️</span>
-      <div>
+      <div data-en="<strong>CMT Principle REQUIRED:</strong> the debit and credit execute in the<em>same</em> transaction managed by the container. Any exception triggers an automatic rollback of both operations.">
         <strong>Principe CMT REQUIRED :</strong> le débit et le crédit s'exécutent dans la
         <em>même</em> transaction gérée par le container. Toute exception provoque un rollback automatique des deux opérations.
       </div>
@@ -73,7 +79,7 @@
         <text x="275" y="40" text-anchor="middle" fill="#0e6027" font-size="9">@Stateless CMT</text>
 
         <rect x="400" y="10" width="130" height="36" rx="2" fill="#defbe6" stroke="#198038"/>
-        <text x="465" y="25" text-anchor="middle" font-weight="600" fill="#0e6027" font-size="10">Account (entité)</text>
+        <text x="465" y="25" text-anchor="middle" font-weight="600" fill="#0e6027" font-size="10" data-en="Account (Entity)">Account (entité)</text>
         <text x="465" y="40" text-anchor="middle" fill="#0e6027" font-size="9">JPA @Version</text>
 
         <rect x="580" y="10" width="130" height="36" rx="2" fill="#e0e0e0" stroke="#8d8d8d"/>
@@ -108,7 +114,7 @@
         <!-- Step 4: check balance -->
         <text x="10" y="148" fill="#525252" font-size="9">4</text>
         <line x1="465" y1="142" x2="465" y2="158" stroke="#161616" stroke-width="1" stroke-dasharray="3,2"/>
-        <text x="480" y="152" fill="#525252" font-size="9">solde suffisant?</text>
+        <text x="480" y="152" fill="#525252" font-size="9" data-en="Sufficient Balance?">solde suffisant?</text>
 
         <!-- Step 5: em.merge account1 -->
         <text x="10" y="178" fill="#525252" font-size="9">5</text>
@@ -139,7 +145,7 @@
 
         <!-- Error path separator -->
         <line x1="20" y1="305" x2="800" y2="305" stroke="#da1e28" stroke-width="1" stroke-dasharray="6,3" opacity=".5"/>
-        <text x="410" y="300" text-anchor="middle" fill="#da1e28" font-size="9">ALT — en cas d'erreur (solde insuffisant / exception JPA)</text>
+        <text x="410" y="300" text-anchor="middle" fill="#da1e28" font-size="9" data-en="ALT — in case of error (insufficient balance / JPA exception)">ALT — en cas d'erreur (solde insuffisant / exception JPA)</text>
 
         <!-- Step E1: exception -->
         <text x="10" y="328" fill="#da1e28" font-size="9">E1</text>
@@ -150,24 +156,24 @@
         <text x="10" y="352" fill="#da1e28" font-size="9">E2</text>
         <rect x="255" y="340" width="40" height="14" rx="1" fill="#da1e28" opacity=".2"/>
         <text x="275" y="351" text-anchor="middle" fill="#da1e28" font-size="9" font-weight="600">ROLLBACK</text>
-        <text x="340" y="351" fill="#da1e28" font-size="9">rollback automatique (CMT)</text>
+        <text x="340" y="351" fill="#da1e28" font-size="9" data-en="Automatic rollback (CMT)">rollback automatique (CMT)</text>
 
         <!-- Step E3: error response -->
         <text x="10" y="380" fill="#da1e28" font-size="9">E3</text>
         <line x1="275" y1="372" x2="87" y2="372" stroke="#da1e28" stroke-width="1" stroke-dasharray="5,2" marker-end="url(#ah-err)"/>
-        <text x="175" y="368" text-anchor="middle" fill="#da1e28" font-size="9">HTTP 400 — transfert annulé</text>
+        <text x="175" y="368" text-anchor="middle" fill="#da1e28" font-size="9" data-en="HTTP 400 — Transfer Cancelled">HTTP 400 — transfert annulé</text>
 
-        <text x="30" y="420" fill="#0043ce" font-size="9">Note : @TransactionAttribute(REQUIRED) — les deux opérations partagent la même transaction CMT. Rollback = rollback total.</text>
+        <text x="30" y="420" fill="#0043ce" font-size="9" data-en="Note: @TransactionAttribute(REQUIRED) — both operations share the same CMT transaction. Rollback = total rollback.">Note : @TransactionAttribute(REQUIRED) — les deux opérations partagent la même transaction CMT. Rollback = rollback total.</text>
       </svg>
     </div>
 
     <!-- ═══════════════════════════════════════════════ -->
     <!-- SD2 – Lot Stateful                             -->
     <!-- ═══════════════════════════════════════════════ -->
-    <h2 id="sd2">SD2 — Traitement en lot (Bean Stateful)</h2>
+    <h2 id="sd2" data-en="SD2 - Batch Processing (Stateful Bean)">SD2 — Traitement en lot (Bean Stateful)</h2>
     <div class="cds--inline-notification">
       <span>ℹ️</span>
-      <div>
+      <div data-en="<strong>Principle @Stateful + REQUIRES_NEW: </strong> each batch transfer runs in its own independent transaction. A transfer can fail without rolling back the others. The bean is destroyed after <code>@Remove</code>.">
         <strong>Principe @Stateful + REQUIRES_NEW :</strong> chaque transfert du lot s'exécute dans
         sa propre transaction indépendante. Un transfert peut échouer sans annuler les autres.
         Le bean est détruit après <code>@Remove</code>.
@@ -239,7 +245,7 @@
 
         <!-- TX1 box -->
         <rect x="572" y="170" width="22" height="60" rx="1" fill="#edf5ff" stroke="#0043ce" stroke-width="1" opacity=".7"/>
-        <text x="583" y="185" text-anchor="middle" fill="#0043ce" font-size="8" font-weight="600" transform="rotate(-90,583,200)">Tx 1 REQUIRES_NEW</text>
+        <text x="583" y="185" text-anchor="middle" fill="#0043ce" font-size="8" font-weight="600" transform="rotate(-90,583,200)" data-en="Tx 1 REQUIRED">Tx 1 REQUIRES_NEW</text>
 
         <!-- Step 6: transfer 1 REQUIRES_NEW -->
         <text x="5" y="190" fill="#525252" font-size="8">6</text>
@@ -264,7 +270,7 @@
         <!-- Step 8: transfer 2 REQUIRES_NEW -->
         <text x="5" y="264" fill="#525252" font-size="8">8</text>
         <rect x="372" y="248" width="30" height="14" rx="1" fill="#0043ce" opacity=".15"/>
-        <text x="390" y="259" text-anchor="middle" fill="#0043ce" font-size="8" font-weight="600">BEGIN Tx2</text>
+        <text x="390" y="259" text-anchor="middle" fill="#0043ce" font-size="8" font-weight="600" data-en="BEGIN Tx">BEGIN Tx2</text>
         <line x1="390" y1="267" x2="563" y2="267" stroke="#161616" stroke-width="1.5" marker-end="url(#bh)"/>
         <text x="480" y="263" text-anchor="middle" fill="#161616" font-size="10">AccountServiceBean.transfer(t2)</text>
 
@@ -282,24 +288,24 @@
         <text x="5" y="335" fill="#525252" font-size="8">10</text>
         <line x1="210" y1="330" x2="370" y2="330" stroke="#750e13" stroke-width="1.5" marker-end="url(#bh)"/>
         <text x="290" y="326" text-anchor="middle" fill="#750e13" font-size="10">destroy() — @Remove</text>
-        <text x="400" y="333" fill="#525252" font-size="9">instance Stateful détruite</text>
+        <text x="400" y="333" fill="#525252" font-size="9" data-en="Stateful instance destroyed">instance Stateful détruite</text>
 
         <!-- Step 11: response -->
         <text x="5" y="360" fill="#525252" font-size="8">11</text>
         <line x1="210" y1="354" x2="62" y2="354" stroke="#525252" stroke-width="1" stroke-dasharray="5,2" marker-end="url(#bh-ret)"/>
         <text x="135" y="350" text-anchor="middle" fill="#525252" font-size="10">BatchResult [OK, OK]</text>
 
-        <text x="10" y="488" fill="#0043ce" font-size="9">Note : chaque transfert = REQUIRES_NEW → transactions indépendantes → l'échec d'un lot n'annule pas les autres.</text>
+        <text x="10" y="488" fill="#0043ce" font-size="9" data-en="Note: each transfer = REQUIRES_NEW → independent transactions → failure of one batch does not cancel others.">Note : chaque transfert = REQUIRES_NEW → transactions indépendantes → l'échec d'un lot n'annule pas les autres.</text>
       </svg>
     </div>
 
     <!-- ═══════════════════════════════════════════════ -->
     <!-- SD3 – Rapport planifié                         -->
     <!-- ═══════════════════════════════════════════════ -->
-    <h2 id="sd3">SD3 — Rapport quotidien planifié (@Schedule)</h2>
+    <h2 id="sd3" data-en="SD3 — Scheduled Daily Report (@Schedule)">SD3 — Rapport quotidien planifié (@Schedule)</h2>
     <div class="cds--inline-notification">
       <span>ℹ️</span>
-      <div>
+      <div data-en="<strong>Timer Service non-persistent: </strong> triggers the timer <code>@Schedule(hour=&quot;0&quot;, minute=&quot;0&quot;)</code> every midnight. It does not survive a server restart (non-persistent).">
         <strong>Timer Service non-persistant :</strong> le timer <code>@Schedule(hour="0", minute="0")</code>
         se déclenche chaque jour à minuit. Il ne survit pas à un redémarrage du serveur (non-persistent).
       </div>
@@ -320,7 +326,7 @@
 
         <rect x="170" y="10" width="160" height="36" rx="2" fill="#f5e0c3" stroke="#5d3b1e"/>
         <text x="250" y="25" text-anchor="middle" font-weight="600" fill="#5d3b1e" font-size="10">ReportGeneratorBean</text>
-        <text x="250" y="40" text-anchor="middle" fill="#5d3b1e" font-size="9">@Singleton · @Schedule</text>
+        <text x="250" y="40" text-anchor="middle" fill="#5d3b1e" font-size="9" data-en="@Singleton @Schedule">@Singleton · @Schedule</text>
 
         <rect x="370" y="10" width="130" height="36" rx="2" fill="#defbe6" stroke="#198038"/>
         <text x="435" y="25" text-anchor="middle" font-weight="600" fill="#0e6027" font-size="10">EntityManager</text>
@@ -328,11 +334,11 @@
 
         <rect x="540" y="10" width="130" height="36" rx="2" fill="#e0e0e0" stroke="#8d8d8d"/>
         <text x="605" y="25" text-anchor="middle" font-weight="600" fill="#161616" font-size="10">PostgreSQL</text>
-        <text x="605" y="40" text-anchor="middle" fill="#525252" font-size="9">transactions</text>
+        <text x="605" y="40" text-anchor="middle" fill="#525252" font-size="9" data-en="Transactions">transactions</text>
 
         <rect x="700" y="10" width="110" height="36" rx="2" fill="#edf5ff" stroke="#0043ce"/>
-        <text x="755" y="25" text-anchor="middle" font-weight="600" fill="#0043ce" font-size="10">Logger / Rapport</text>
-        <text x="755" y="40" text-anchor="middle" fill="#0043ce" font-size="9">fichier / console</text>
+        <text x="755" y="25" text-anchor="middle" font-weight="600" fill="#0043ce" font-size="10" data-en="Logger / Report">Logger / Rapport</text>
+        <text x="755" y="40" text-anchor="middle" fill="#0043ce" font-size="9" data-en="file / console">fichier / console</text>
 
         <!-- Lifelines -->
         <line x1="70"  y1="46" x2="70"  y2="365" stroke="#c6c6c6" stroke-width="1" stroke-dasharray="4,3"/>
@@ -358,7 +364,7 @@
         <text x="332" y="120" text-anchor="middle" fill="#161616" font-size="10">JPQL: transactions last 24h</text>
 
         <line x1="435" y1="134" x2="583" y2="134" stroke="#161616" stroke-width="1.5" marker-end="url(#ch)"/>
-        <text x="505" y="130" text-anchor="middle" fill="#161616" font-size="9">SELECT … WHERE date &gt; now()-24h</text>
+        <text x="505" y="130" text-anchor="middle" fill="#161616" font-size="9" data-en="SELECT ... WHERE date &amp;gt; now()-24h">SELECT … WHERE date &gt; now()-24h</text>
 
         <!-- Step 4: result -->
         <text x="4" y="162" fill="#525252" font-size="8">4</text>
@@ -366,13 +372,13 @@
         <text x="505" y="152" text-anchor="middle" fill="#525252" font-size="9">List&lt;Transaction&gt;</text>
 
         <line x1="413" y1="166" x2="252" y2="166" stroke="#525252" stroke-width="1" stroke-dasharray="4,2" marker-end="url(#ch-ret)"/>
-        <text x="332" y="162" text-anchor="middle" fill="#525252" font-size="9">résultats JPA</text>
+        <text x="332" y="162" text-anchor="middle" fill="#525252" font-size="9" data-en="JPA Results">résultats JPA</text>
 
         <!-- Step 5: compute stats -->
         <text x="4" y="196" fill="#525252" font-size="8">5</text>
         <line x1="250" y1="190" x2="250" y2="206" stroke="#161616" stroke-width="1"/>
-        <text x="270" y="200" fill="#161616" font-size="9">calcul statistiques internes</text>
-        <text x="270" y="213" fill="#525252" font-size="9">(dépôts totaux, retraits, soldes, nb opérations)</text>
+        <text x="270" y="200" fill="#161616" font-size="9" data-en="Internal Statistics Calculations">calcul statistiques internes</text>
+        <text x="270" y="213" fill="#525252" font-size="9" data-en="(total deposits, withdrawals, balances, number of transactions)">(dépôts totaux, retraits, soldes, nb opérations)</text>
 
         <!-- Step 6: commit -->
         <text x="4" y="240" fill="#525252" font-size="8">6</text>
@@ -382,14 +388,14 @@
         <!-- Step 7: log report -->
         <text x="4" y="268" fill="#525252" font-size="8">7</text>
         <line x1="250" y1="260" x2="733" y2="260" stroke="#161616" stroke-width="1.5" marker-end="url(#ch)"/>
-        <text x="490" y="256" text-anchor="middle" fill="#161616" font-size="10">écriture rapport (log + fichier)</text>
+        <text x="490" y="256" text-anchor="middle" fill="#161616" font-size="10" data-en="Write Report (Log + File)">écriture rapport (log + fichier)</text>
 
         <!-- Step 8: reschedule -->
         <text x="4" y="300" fill="#525252" font-size="8">8</text>
         <line x1="250" y1="292" x2="72" y2="292" stroke="#525252" stroke-width="1" stroke-dasharray="4,2" marker-end="url(#ch-ret)"/>
-        <text x="155" y="288" text-anchor="middle" fill="#525252" font-size="9">timer re-planifié → J+1 00:00</text>
+        <text x="155" y="288" text-anchor="middle" fill="#525252" font-size="9" data-en="timer rescheduled → J+1 00:00">timer re-planifié → J+1 00:00</text>
 
-        <text x="10" y="370" fill="#0043ce" font-size="9">Note : timer @Schedule non-persistant → redémarrage du serveur = perte du timer. Recréé au prochain @PostConstruct.</text>
+        <text x="10" y="370" fill="#0043ce" font-size="9" data-en="Note: non-persistant timer @Schedule → server restart = timer lost. Recreate at next @PostConstruct.">Note : timer @Schedule non-persistant → redémarrage du serveur = perte du timer. Recréé au prochain @PostConstruct.</text>
       </svg>
     </div>
 
@@ -400,5 +406,6 @@
 </div>
 
 <footer class="cds--footer">Banking EJB Application — Lab 04B · Jakarta EE 10 · Open Liberty 23 · © 2025 Olivier Planson</footer>
+<script src="assets/lang-toggle.js"></script>
 </body>
 </html>

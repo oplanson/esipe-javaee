@@ -4,28 +4,34 @@
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-  <title>Architecture Technique — Banking JMS App</title>
+  <title data-en="Technical Architecture — Banking JMS App">Architecture Technique — Banking JMS App</title>
   <link rel="stylesheet" href="assets/carbon.css"/>
+  <link rel="stylesheet" href="assets/lang-toggle.css"/>
 </head>
 <body>
 <header class="cds--header">
-  <a class="cds--header__name" href="index.html">Banking JMS Application<span>Documentation Technique — Lab 05B</span></a>
+  <a class="cds--header__name" href="index.html" data-en="Banking JMS Application<span>Technical Documentation — Lab 05B</span>">Banking JMS Application<span>Documentation Technique — Lab 05B</span></a>
+  <div class="lang-toggle" id="lang-toggle" role="group" aria-label="Language / Langue">
+    <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+    <span class="sep">|</span>
+    <button type="button" data-set-lang="fr" aria-pressed="true" class="active">FR</button>
+  </div>
 </header>
 <div class="cds--shell">
-  <nav class="cds--side-nav" aria-label="Navigation principale">
+  <nav data-aria-label-en="Main Navigation" class="cds--side-nav" aria-label="Navigation principale">
     <p class="cds--side-nav__section-title">Documentation</p>
-    <a class="cds--side-nav__link" href="index.html"><i class="icon">⊙</i> Vue d'ensemble</a>
-    <a class="cds--side-nav__link" href="functional.html"><i class="icon">⊞</i> Architecture Fonctionnelle</a>
-    <a class="cds--side-nav__link active" href="technical.html"><i class="icon">⊟</i> Architecture Technique</a>
-    <a class="cds--side-nav__link" href="sequences.html"><i class="icon">⇄</i> Diagrammes de Séquences</a>
-    <a class="cds--side-nav__link" href="rules.html"><i class="icon">≡</i> Règles de Gestion</a>
+    <a class="cds--side-nav__link" href="index.html" data-en="<i class=&quot;icon&quot;>⊙</i> Overview"><i class="icon">⊙</i> Vue d'ensemble</a>
+    <a class="cds--side-nav__link" href="functional.html" data-en="<i class=&quot;icon&quot;>⊞</i> Functional Architecture"><i class="icon">⊞</i> Architecture Fonctionnelle</a>
+    <a class="cds--side-nav__link active" href="technical.html" data-en="<i class=&quot;icon&quot;>⊟</i> Technical Architecture"><i class="icon">⊟</i> Architecture Technique</a>
+    <a class="cds--side-nav__link" href="sequences.html" data-en="<i class=&quot;icon&quot;>⇄</i> Sequence Diagrams"><i class="icon">⇄</i> Diagrammes de Séquences</a>
+    <a class="cds--side-nav__link" href="rules.html" data-en="<i class=&quot;icon&quot;>≡</i> Business Rules"><i class="icon">≡</i> Règles de Gestion</a>
   </nav>
   <main class="cds--content">
-    <nav class="cds--breadcrumb"><a href="index.html">Accueil</a><span class="sep">/</span><span class="current">Architecture Technique</span></nav>
-    <h1>Architecture Technique</h1>
-    <p class="page-lead">Architecture en couches Jakarta EE déployée sur Open Liberty. La couche HTTP déclenche le producteur JMS, qui distribue les messages vers des queues et un topic. Des MDBs consomment de manière asynchrone et persistent les données d'audit dans PostgreSQL via EclipseLink.</p>
+    <nav class="cds--breadcrumb"><a href="index.html" data-en="Home">Accueil</a><span class="sep">/</span><span class="current" data-en="Technical Architecture">Architecture Technique</span></nav>
+    <h1 data-en="Technical Architecture">Architecture Technique</h1>
+    <p class="page-lead" data-en="Layered Jakarta EE architecture deployed on Open Liberty. The HTTP layer triggers the JMS producer, which distributes messages to queues and a topic. MDBs asynchronously and persistently consume audit data into PostgreSQL using EclipseLink.">Architecture en couches Jakarta EE déployée sur Open Liberty. La couche HTTP déclenche le producteur JMS, qui distribue les messages vers des queues et un topic. Des MDBs consomment de manière asynchrone et persistent les données d'audit dans PostgreSQL via EclipseLink.</p>
 
-    <h2>Diagramme en couches</h2>
+    <h2 data-en="Layered Diagram">Diagramme en couches</h2>
     <div class="arch-box">
       <svg viewBox="0 0 720 480" xmlns="http://www.w3.org/2000/svg" font-family="IBM Plex Sans,Arial,sans-serif" font-size="12">
         <defs>
@@ -36,19 +42,19 @@
 
         <!-- Layer 0: HTTP -->
         <rect x="20" y="10" width="680" height="54" rx="4" fill="#d0e2ff" stroke="#0043ce"/>
-        <text x="360" y="30" text-anchor="middle" font-weight="700" fill="#0043ce" font-size="13">COUCHE HTTP</text>
-        <text x="360" y="48" text-anchor="middle" fill="#525252">MessagingTestServlet &nbsp;@WebServlet(/test-messaging) &nbsp;—&nbsp; endpoints: /deposit /withdrawal /transfer /email /audit /all /batch</text>
+        <text x="360" y="30" text-anchor="middle" font-weight="700" fill="#0043ce" font-size="13" data-en="HTTP Layer">COUCHE HTTP</text>
+        <text x="360" y="48" text-anchor="middle" fill="#525252" data-en="MessagingTestServlet &amp;nbsp;@WebServlet(/test-messaging) &amp;nbsp;—&amp;nbsp; Endpoints: /deposit /withdrawal /transfer /email /audit /all /batch">MessagingTestServlet &nbsp;@WebServlet(/test-messaging) &nbsp;—&nbsp; endpoints: /deposit /withdrawal /transfer /email /audit /all /batch</text>
         <line x1="360" y1="64" x2="360" y2="84" stroke="#525252" stroke-width="2" marker-end="url(#arr2)"/>
 
         <!-- Layer 1: JMS Producer -->
         <rect x="20" y="84" width="680" height="60" rx="4" fill="#e8daff" stroke="#491d8b"/>
-        <text x="180" y="104" text-anchor="middle" font-weight="700" fill="#491d8b" font-size="13">PRODUCTEUR JMS</text>
+        <text x="180" y="104" text-anchor="middle" font-weight="700" fill="#491d8b" font-size="13" data-en="JMS Producer">PRODUCTEUR JMS</text>
         <text x="180" y="120" text-anchor="middle" fill="#525252">JMSContext &nbsp;@JMSConnectionFactory</text>
         <rect x="340" y="92" width="170" height="24" rx="2" fill="#d4bbff" stroke="#491d8b"/>
         <text x="425" y="108" text-anchor="middle" fill="#491d8b">TransactionEventProducer</text>
         <rect x="520" y="92" width="160" height="24" rx="2" fill="#d4bbff" stroke="#491d8b"/>
         <text x="600" y="108" text-anchor="middle" fill="#491d8b">sendTransactionEvent()</text>
-        <text x="360" y="138" text-anchor="middle" fill="#525252" font-size="10">TextMessage JSON · messageFormat='JSON' · priorité TRANSFER=7, WITHDRAWAL=6, DEPOSIT=5, default=4</text>
+        <text x="360" y="138" text-anchor="middle" fill="#525252" font-size="10" data-en="TextMessage JSON: messageFormat='JSON', priority TRANSFER=7, WITHDRAWAL=6, DEPOSIT=5, default=4">TextMessage JSON · messageFormat='JSON' · priorité TRANSFER=7, WITHDRAWAL=6, DEPOSIT=5, default=4</text>
         <line x1="360" y1="144" x2="360" y2="164" stroke="#525252" stroke-width="2" marker-end="url(#arr2)"/>
 
         <!-- Layer 2: JMS Broker -->
@@ -68,7 +74,7 @@
 
         <!-- Layer 3: MDB Consumers -->
         <rect x="20" y="254" width="680" height="70" rx="4" fill="#fdf6dd" stroke="#c47900"/>
-        <text x="110" y="273" text-anchor="middle" font-weight="700" fill="#8c4f00" font-size="13">CONSOMMATEURS MDB</text>
+        <text x="110" y="273" text-anchor="middle" font-weight="700" fill="#8c4f00" font-size="13" data-en="CONSUMERS MDB">CONSOMMATEURS MDB</text>
         <text x="110" y="289" text-anchor="middle" fill="#525252">@MessageDriven</text>
         <rect x="220" y="262" width="120" height="24" rx="2" fill="#f5e0c3" stroke="#c47900"/>
         <text x="280" y="278" text-anchor="middle" fill="#8c4f00">TransactionMDB</text>
@@ -78,36 +84,36 @@
         <text x="535" y="278" text-anchor="middle" fill="#8c4f00">AuditMDB</text>
         <rect x="600" y="262" width="80" height="24" rx="2" fill="#ffd7d9" stroke="#750e13"/>
         <text x="640" y="278" text-anchor="middle" fill="#750e13">DLQMDB</text>
-        <text x="360" y="316" text-anchor="middle" fill="#525252" font-size="10">Validation messageFormat='JSON' · rejet ObjectMessage · simulation 100ms (TransactionMDB)</text>
+        <text x="360" y="316" text-anchor="middle" fill="#525252" font-size="10" data-en="Validation messageFormat='JSON' · reject ObjectMessage · simulation 100ms (TransactionMDB)">Validation messageFormat='JSON' · rejet ObjectMessage · simulation 100ms (TransactionMDB)</text>
         <line x1="360" y1="324" x2="360" y2="344" stroke="#525252" stroke-width="2" marker-end="url(#arr2)"/>
 
         <!-- Layer 4: JPA -->
         <rect x="20" y="344" width="680" height="56" rx="4" fill="#d9fbfb" stroke="#004144"/>
-        <text x="130" y="364" text-anchor="middle" font-weight="700" fill="#004144" font-size="13">COUCHE JPA (EclipseLink)</text>
+        <text x="130" y="364" text-anchor="middle" font-weight="700" fill="#004144" font-size="13" data-en="JPA Layer (EclipseLink)">COUCHE JPA (EclipseLink)</text>
         <rect x="260" y="352" width="120" height="24" rx="2" fill="#9ef0f0" stroke="#004144"/>
         <text x="320" y="368" text-anchor="middle" fill="#004144">AuditLog @Entity</text>
         <rect x="390" y="352" width="140" height="24" rx="2" fill="#9ef0f0" stroke="#004144"/>
         <text x="460" y="368" text-anchor="middle" fill="#004144">FailedMessage @Entity</text>
-        <text x="360" y="392" text-anchor="middle" fill="#525252" font-size="10">persistence.xml · EntityManager injecté · @Transactional container-managed</text>
+        <text x="360" y="392" text-anchor="middle" fill="#525252" font-size="10" data-en="persistence.xml · EntityManager injected · @Transactional container-managed">persistence.xml · EntityManager injecté · @Transactional container-managed</text>
         <line x1="360" y1="400" x2="360" y2="418" stroke="#525252" stroke-width="2" marker-end="url(#arr2)"/>
 
         <!-- Layer 5: PostgreSQL -->
         <rect x="20" y="418" width="680" height="46" rx="4" fill="#e0e0e0" stroke="#8d8d8d"/>
         <text x="360" y="437" text-anchor="middle" font-weight="700" fill="#161616" font-size="13">PostgreSQL</text>
-        <text x="360" y="455" text-anchor="middle" fill="#525252">Tables : audit_logs · failed_messages &nbsp;—&nbsp; datasource Liberty (jdbc-4.2)</text>
+        <text x="360" y="455" text-anchor="middle" fill="#525252" data-en="Tables: audit_logs · failed_messages &amp;nbsp;—&amp;nbsp; datasource Liberty (jdbc-4.2)">Tables : audit_logs · failed_messages &nbsp;—&nbsp; datasource Liberty (jdbc-4.2)</text>
       </svg>
     </div>
 
-    <h2>Infrastructure JMS — Destinations</h2>
+    <h2 data-en="JMS Infrastructure — Destinations">Infrastructure JMS — Destinations</h2>
     <div class="cds--data-table-container">
       <table class="cds--data-table">
-        <thead><tr><th>Ressource JNDI</th><th>Type</th><th>Configuration</th><th>Consommateur</th></tr></thead>
+        <thead><tr><th data-en="JNDI Resource">Ressource JNDI</th><th>Type</th><th>Configuration</th><th data-en="Consumer">Consommateur</th></tr></thead>
         <tbody>
           <tr>
             <td><code>jms/connectionFactory</code></td>
             <td><span class="cds--tag cds--tag--purple">ConnectionFactory</span></td>
-            <td>Pool : 5–20 connexions (<code>maxPoolSize=20</code>)</td>
-            <td>Tous les MDBs + Producer</td>
+            <td data-en="Pool: 5-20 connections (<code>maxPoolSize=20</code>)">Pool : 5–20 connexions (<code>maxPoolSize=20</code>)</td>
+            <td data-en="All MDBs + Producer">Tous les MDBs + Producer</td>
           </tr>
           <tr>
             <td><code>transactionQueue</code></td>
@@ -118,7 +124,7 @@
           <tr>
             <td><code>emailQueue</code></td>
             <td><span class="cds--tag cds--tag--warm">Queue + Selector</span></td>
-            <td>Message selector : <code>notificationType='EMAIL'</code> · <code>maxConcurrency=5</code></td>
+            <td data-en="Message selector: <code>notificationType='EMAIL'</code> · <code>maxConcurrency=5</code>">Message selector : <code>notificationType='EMAIL'</code> · <code>maxConcurrency=5</code></td>
             <td><code>EmailNotificationMDB</code></td>
           </tr>
           <tr>
@@ -130,47 +136,47 @@
           <tr>
             <td><code>auditTopic</code></td>
             <td><span class="cds--tag cds--tag--teal">Topic Pub/Sub</span></td>
-            <td>Abonnement durable · <code>clientId=AuditClient</code> · <code>subscriptionName=AuditSubscription</code> · <code>maxConcurrency=3</code></td>
+            <td data-en="Persistent Subscription · <code>clientId=AuditClient</code> · <code>subscriptionName=AuditSubscription</code> · <code>maxConcurrency=3</code>">Abonnement durable · <code>clientId=AuditClient</code> · <code>subscriptionName=AuditSubscription</code> · <code>maxConcurrency=3</code></td>
             <td><code>AuditLoggingMDB</code></td>
           </tr>
         </tbody>
       </table>
     </div>
 
-    <h2>Format de message &amp; Sécurité</h2>
+    <h2 data-en="Message format &amp;amp; Security">Format de message &amp; Sécurité</h2>
     <div class="cds--data-table-container">
       <table class="cds--data-table">
-        <thead><tr><th>Aspect</th><th>Valeur / Règle</th></tr></thead>
+        <thead><tr><th>Aspect</th><th data-en="Value / Rule">Valeur / Règle</th></tr></thead>
         <tbody>
-          <tr><td>Type de message</td><td><code>TextMessage</code> — payload JSON sérialisé</td></tr>
-          <tr><td>Propriété obligatoire</td><td><code>messageFormat='JSON'</code> — vérifiée par chaque MDB avant traitement</td></tr>
-          <tr><td>Sécurité désérialisation</td><td>Tous les MDBs valident <code>messageFormat</code>. <code>DeadLetterQueueMDB</code> rejette explicitement <code>ObjectMessage</code> (correction CVE-2015-7501)</td></tr>
-          <tr><td>Propriétés transactions</td><td><code>transactionType</code> (DEPOSIT/WITHDRAWAL/TRANSFER), <code>status</code>, <code>accountId</code></td></tr>
-          <tr><td>Propriétés e-mail</td><td><code>notificationType='EMAIL'</code>, <code>customerEmail</code></td></tr>
-          <tr><td>Priorité messages</td><td>TRANSFER=7 (haute) &gt; WITHDRAWAL=6 &gt; DEPOSIT=5 &gt; default=4</td></tr>
-          <tr><td>Mode de livraison</td><td><code>DeliveryMode.PERSISTENT</code> — messages survivent au redémarrage du serveur</td></tr>
-          <tr><td>Acquittement</td><td><code>AUTO_ACKNOWLEDGE</code> — géré par le conteneur après traitement sans exception</td></tr>
+          <tr><td data-en="Message Type">Type de message</td><td data-en="<code>TextMessage</code> — serialized JSON payload"><code>TextMessage</code> — payload JSON sérialisé</td></tr>
+          <tr><td data-en="Required Property">Propriété obligatoire</td><td data-en="<code>messageFormat='JSON'</code> — checked by each MDB before processing"><code>messageFormat='JSON'</code> — vérifiée par chaque MDB avant traitement</td></tr>
+          <tr><td data-en="Deserialization Security">Sécurité désérialisation</td><td data-en="All MDBs validate <code>messageFormat</code>. <code>DeadLetterQueueMDB</code> explicitly rejects <code>ObjectMessage</code> (CVE-2015-7501 fix)">Tous les MDBs valident <code>messageFormat</code>. <code>DeadLetterQueueMDB</code> rejette explicitement <code>ObjectMessage</code> (correction CVE-2015-7501)</td></tr>
+          <tr><td data-en="Transaction Properties">Propriétés transactions</td><td><code>transactionType</code> (DEPOSIT/WITHDRAWAL/TRANSFER), <code>status</code>, <code>accountId</code></td></tr>
+          <tr><td data-en="Email Properties">Propriétés e-mail</td><td><code>notificationType='EMAIL'</code>, <code>customerEmail</code></td></tr>
+          <tr><td data-en="Message Priority">Priorité messages</td><td data-en="TRANSFER=7 (high) &amp;gt; WITHDRAWAL=6 &amp;gt; DEPOSIT=5 &amp;gt; default=4">TRANSFER=7 (haute) &gt; WITHDRAWAL=6 &gt; DEPOSIT=5 &gt; default=4</td></tr>
+          <tr><td data-en="Delivery Mode">Mode de livraison</td><td data-en="<code>DeliveryMode.PERSISTENT</code> — messages survive server restart"><code>DeliveryMode.PERSISTENT</code> — messages survivent au redémarrage du serveur</td></tr>
+          <tr><td data-en="Acknowledgment">Acquittement</td><td data-en="<code>AUTO_ACKNOWLEDGE</code> — managed by the container after processing without exception"><code>AUTO_ACKNOWLEDGE</code> — géré par le conteneur après traitement sans exception</td></tr>
         </tbody>
       </table>
     </div>
 
-    <h2>Features Open Liberty activées</h2>
+    <h2 data-en="Features Open Liberty enabled">Features Open Liberty activées</h2>
     <div class="cds--data-table-container">
       <table class="cds--data-table">
-        <thead><tr><th>Feature Liberty</th><th>Rôle</th></tr></thead>
+        <thead><tr><th>Feature Liberty</th><th data-en="Role">Rôle</th></tr></thead>
         <tbody>
-          <tr><td><code>messaging-3.1</code></td><td>API Jakarta Messaging 3.1 (JMS)</td></tr>
-          <tr><td><code>messagingClient-3.0</code></td><td>Client JMS côté application (JMSContext, MDB)</td></tr>
-          <tr><td><code>messagingServer-3.0</code></td><td>Serveur de messagerie embarqué Liberty</td></tr>
+          <tr><td><code>messaging-3.1</code></td><td data-en="Jakarta Messaging API 3.1 (JMS)">API Jakarta Messaging 3.1 (JMS)</td></tr>
+          <tr><td><code>messagingClient-3.0</code></td><td data-en="Client JMS on Application Side (JMSContext, MDB)">Client JMS côté application (JMSContext, MDB)</td></tr>
+          <tr><td><code>messagingServer-3.0</code></td><td data-en="Embedded Liberty Mail Server">Serveur de messagerie embarqué Liberty</td></tr>
           <tr><td><code>persistence-3.1</code></td><td>Jakarta Persistence (JPA) — EclipseLink</td></tr>
-          <tr><td><code>jdbc-4.2</code></td><td>Connecteur JDBC — datasource PostgreSQL</td></tr>
-          <tr><td><code>cdi-4.0</code></td><td>Injection de dépendances — <code>@ApplicationScoped</code>, <code>@Inject</code></td></tr>
-          <tr><td><code>mpHealth-4.0</code></td><td>MicroProfile Health — sondes liveness / readiness</td></tr>
+          <tr><td><code>jdbc-4.2</code></td><td data-en="JDBC Connector — PostgreSQL DataSource">Connecteur JDBC — datasource PostgreSQL</td></tr>
+          <tr><td><code>cdi-4.0</code></td><td data-en="Dependency Injection — <code>@ApplicationScoped</code>, <code>@Inject</code>">Injection de dépendances — <code>@ApplicationScoped</code>, <code>@Inject</code></td></tr>
+          <tr><td><code>mpHealth-4.0</code></td><td data-en="MicroProfile Health - probes liveness / readiness">MicroProfile Health — sondes liveness / readiness</td></tr>
         </tbody>
       </table>
     </div>
 
-    <h2>Structure du WAR</h2>
+    <h2 data-en="WAR Structure">Structure du WAR</h2>
     <pre>banking-jms-app.war
 ├── WEB-INF/
 │   ├── web.xml
@@ -196,5 +202,6 @@
   </main>
 </div>
 <footer class="cds--footer">Made with IBM Bob &nbsp;|&nbsp; Banking JMS Application — Lab 05B &nbsp;|&nbsp; Jakarta EE 10 &amp; JMS 3.1</footer>
+<script src="assets/lang-toggle.js"></script>
 </body>
 </html>

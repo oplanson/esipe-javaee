@@ -4,34 +4,40 @@
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Bank Security — Lab 09 — Diagrammes de Séquence</title>
+  <title data-en="Bank Security - Lab 09 - Sequence Diagrams">Bank Security — Lab 09 — Diagrammes de Séquence</title>
   <link rel="stylesheet" href="assets/carbon.css"/>
+  <link rel="stylesheet" href="assets/lang-toggle.css"/>
 </head>
 <body>
 
 <header class="cds--header">
-  <a class="cds--header__name" href="index.html">🔐 Bank Security<span>Lab 09 — Sécurité Jakarta EE 10</span></a>
+  <a class="cds--header__name" href="index.html" data-en="🔐 Bank Security<span>Lab 09 — Security Jakarta EE 10</span>">🔐 Bank Security<span>Lab 09 — Sécurité Jakarta EE 10</span></a>
+  <div class="lang-toggle" id="lang-toggle" role="group" aria-label="Language / Langue">
+    <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+    <span class="sep">|</span>
+    <button type="button" data-set-lang="fr" aria-pressed="true" class="active">FR</button>
+  </div>
 </header>
 
 <div class="cds--shell">
   <nav class="cds--side-nav">
     <p class="cds--side-nav__section-title">Navigation</p>
-    <a class="cds--side-nav__link" href="index.html"><i class="icon">🏠</i>Vue d'ensemble</a>
-    <a class="cds--side-nav__link" href="functional.html"><i class="icon">⚙️</i>Architecture Fonctionnelle</a>
-    <a class="cds--side-nav__link" href="technical.html"><i class="icon">🔧</i>Architecture Technique</a>
-    <a class="cds--side-nav__link active" href="sequences.html"><i class="icon">🔄</i>Diagrammes de Séquence</a>
-    <a class="cds--side-nav__link" href="rules.html"><i class="icon">📋</i>Règles de Sécurité</a>
+    <a class="cds--side-nav__link" href="index.html" data-en="<i class=&quot;icon&quot;>🏠</i>Overview"><i class="icon">🏠</i>Vue d'ensemble</a>
+    <a class="cds--side-nav__link" href="functional.html" data-en="<i class=&quot;icon&quot;>⚙️</i>Functional Architecture"><i class="icon">⚙️</i>Architecture Fonctionnelle</a>
+    <a class="cds--side-nav__link" href="technical.html" data-en="<i class=&quot;icon&quot;>🔧</i>Technical Architecture"><i class="icon">🔧</i>Architecture Technique</a>
+    <a class="cds--side-nav__link active" href="sequences.html" data-en="<i class=&quot;icon&quot;>🔄</i>Sequence Diagrams"><i class="icon">🔄</i>Diagrammes de Séquence</a>
+    <a class="cds--side-nav__link" href="rules.html" data-en="<i class=&quot;icon&quot;>📋</i>Security Rules"><i class="icon">📋</i>Règles de Sécurité</a>
   </nav>
 
   <main class="cds--content">
     <nav class="cds--breadcrumb">
-      <a href="index.html">Vue d'ensemble</a>
+      <a href="index.html" data-en="Overview">Vue d'ensemble</a>
       <span class="sep">/</span>
-      <span class="current">Diagrammes de Séquence</span>
+      <span class="current" data-en="Sequence Diagrams">Diagrammes de Séquence</span>
     </nav>
 
-    <h1>Diagrammes de Séquence</h1>
-    <p class="page-lead">
+    <h1 data-en="Sequence Diagrams">Diagrammes de Séquence</h1>
+    <p class="page-lead" data-en="Three diagrams cover the main flows: connecting with PBKDF2 and issuing JWT, accessing a protected resource with CUSTOMER isolation, and registering a new user.">
       Trois diagrammes couvrent les flux principaux : connexion avec PBKDF2 et émission JWT,
       accès à une ressource protégée avec isolation CUSTOMER, et inscription d'un nouvel utilisateur.
     </p>
@@ -39,7 +45,7 @@
     <!-- ══════════════════════════════════════════════════════
          SD1 — Flux de connexion
     ══════════════════════════════════════════════════════ -->
-    <h2>SD1 — Flux de connexion (Login)</h2>
+    <h2 data-en="SD1 - Login Flow">SD1 — Flux de connexion (Login)</h2>
     <div class="arch-box">
       <!-- Participants -->
       <svg viewBox="0 0 860 520" xmlns="http://www.w3.org/2000/svg"
@@ -107,11 +113,11 @@
 
         <!-- 5: User returned -->
         <line x1="713" y1="165" x2="460" y2="165" stroke="#198038" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#a1r)"/>
-        <text x="585" y="160" text-anchor="middle" fill="#198038" font-size="10">User (ou null)</text>
+        <text x="585" y="160" text-anchor="middle" fill="#198038" font-size="10" data-en="User (or null)">User (ou null)</text>
 
         <!-- 6a: alt — account locked -->
         <rect x="260" y="178" width="596" height="40" rx="2" fill="#fff1f1" stroke="#da1e28" stroke-width="1" opacity=".85"/>
-        <text x="266" y="192" fill="#da1e28" font-size="9" font-weight="700">alt [compte verrouillé]</text>
+        <text x="266" y="192" fill="#da1e28" font-size="9" font-weight="700" data-en="alt [account locked]">alt [compte verrouillé]</text>
         <line x1="456" y1="206" x2="309" y2="206" stroke="#da1e28" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#a1e)"/>
         <text x="382" y="202" text-anchor="middle" fill="#da1e28" font-size="10">log(ACCOUNT_LOCKED) → INVALID_RESULT</text>
 
@@ -121,7 +127,7 @@
 
         <!-- 8a: alt — invalid password -->
         <rect x="260" y="248" width="596" height="55" rx="2" fill="#fff1f1" stroke="#da1e28" stroke-width="1" opacity=".85"/>
-        <text x="266" y="262" fill="#da1e28" font-size="9" font-weight="700">alt [mot de passe invalide]</text>
+        <text x="266" y="262" fill="#da1e28" font-size="9" font-weight="700" data-en="alt [invalid password]">alt [mot de passe invalide]</text>
         <line x1="456" y1="276" x2="183" y2="276" stroke="#da1e28" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#a1e)"/>
         <text x="320" y="271" text-anchor="middle" fill="#da1e28" font-size="10">increment failed_attempts; if ≥5 → lock account</text>
         <line x1="313" y1="290" x2="183" y2="290" stroke="#da1e28" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#a1e)"/>
@@ -137,7 +143,7 @@
 
         <!-- 11: token returned -->
         <line x1="713" y1="365" x2="460" y2="365" stroke="#198038" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#a1r)"/>
-        <text x="585" y="361" text-anchor="middle" fill="#198038" font-size="10">JWT HS256 signé (24 h)</text>
+        <text x="585" y="361" text-anchor="middle" fill="#198038" font-size="10" data-en="Signed JWT HS256 (24h)">JWT HS256 signé (24 h)</text>
 
         <!-- 12: log success -->
         <line x1="456" y1="390" x2="309" y2="390" stroke="#0043ce" stroke-width="1.5" marker-end="url(#a1)"/>
@@ -152,10 +158,10 @@
     <!-- ══════════════════════════════════════════════════════
          SD2 — Accès ressource protégée + isolation CUSTOMER
     ══════════════════════════════════════════════════════ -->
-    <h2>SD2 — Accès à une ressource protégée (isolation CUSTOMER)</h2>
+    <h2 data-en="SD2 — Access to a protected resource (isolation CUSTOMER)">SD2 — Accès à une ressource protégée (isolation CUSTOMER)</h2>
     <div class="cds--inline-notification" role="note">
       <span>🔒</span>
-      <div>
+      <div data-en="Scenario: <code>jean.dupont</code> (role CUSTOMER) attempts to access account <code>id=3</code> belonging to another user. Access must be denied by programmatic control.">
         Scénario : <code>jean.dupont</code> (rôle CUSTOMER) tente d'accéder au compte <code>id=3</code>
         qui appartient à un autre utilisateur. L'accès doit être refusé par le contrôle programmatique.
       </div>
@@ -213,7 +219,7 @@
 
         <!-- 2: add security headers -->
         <line x1="168" y1="86" x2="297" y2="86" stroke="#0043ce" stroke-width="1.5" marker-end="url(#a2)"/>
-        <text x="233" y="81" text-anchor="middle" fill="#0043ce" font-size="10">ajoute 7 en-têtes de sécurité HTTP</text>
+        <text x="233" y="81" text-anchor="middle" fill="#0043ce" font-size="10" data-en="add 7 HTTP security headers">ajoute 7 en-têtes de sécurité HTTP</text>
 
         <!-- 3: validateRequest() -->
         <line x1="301" y1="112" x2="301" y2="112" stroke="#0043ce" stroke-width="1.5"/>
@@ -222,7 +228,7 @@
 
         <!-- 4: extract username + roles, validate sig + exp -->
         <rect x="216" y="130" width="170" height="26" rx="2" fill="#edf5ff" stroke="#0043ce" stroke-width="1"/>
-        <text x="301" y="147" text-anchor="middle" fill="#0043ce" font-size="10">extrait username + roles, vérifie sig + exp</text>
+        <text x="301" y="147" text-anchor="middle" fill="#0043ce" font-size="10" data-en="Extract username + roles, verify sig + exp">extrait username + roles, vérifie sig + exp</text>
 
         <!-- 5: set SecurityContext -->
         <line x1="301" y1="166" x2="559" y2="166" stroke="#0043ce" stroke-width="1.5" marker-end="url(#a2)"/>
@@ -243,18 +249,18 @@
 
         <!-- 9: log ACCESS_DENIED -->
         <line x1="437" y1="274" x2="680" y2="274" stroke="#da1e28" stroke-width="1.5" marker-end="url(#a2)"/>
-        <text x="558" y="269" text-anchor="middle" fill="#da1e28" font-size="10">log(ACCESS_DENIED, resource=/api/accounts/3)</text>
+        <text x="558" y="269" text-anchor="middle" fill="#da1e28" font-size="10" data-en="log(ACCESS\_DENIED, resource=&quot;/api/accounts/3&quot;)">log(ACCESS_DENIED, resource=/api/accounts/3)</text>
 
         <!-- 10: 403 Forbidden -->
         <line x1="437" y1="300" x2="54" y2="300" stroke="#da1e28" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#a2e)"/>
-        <text x="243" y="295" text-anchor="middle" fill="#da1e28" font-size="10">403 Forbidden — accès refusé</text>
+        <text x="243" y="295" text-anchor="middle" fill="#da1e28" font-size="10" data-en="403 Forbidden — access denied">403 Forbidden — accès refusé</text>
       </svg>
     </div>
 
     <!-- ══════════════════════════════════════════════════════
          SD3 — Inscription
     ══════════════════════════════════════════════════════ -->
-    <h2>SD3 — Inscription d'un nouvel utilisateur</h2>
+    <h2 data-en="SD3 — Registering a New User">SD3 — Inscription d'un nouvel utilisateur</h2>
     <div class="arch-box">
       <svg viewBox="0 0 860 460" xmlns="http://www.w3.org/2000/svg"
            font-family="IBM Plex Sans,Arial,sans-serif" font-size="11" width="100%">
@@ -311,9 +317,9 @@
 
         <!-- alt weak password -->
         <rect x="90" y="96" width="310" height="36" rx="2" fill="#fff1f1" stroke="#da1e28" stroke-width="1" opacity=".85"/>
-        <text x="96" y="110" fill="#da1e28" font-size="9" font-weight="700">alt [mot de passe faible — &lt; 8 cars, pas de majuscule/chiffre/spécial]</text>
+        <text x="96" y="110" fill="#da1e28" font-size="9" font-weight="700" data-en="alt [password weak — &amp;lt; 8 chars, no uppercase/digit/special]">alt [mot de passe faible — &lt; 8 cars, pas de majuscule/chiffre/spécial]</text>
         <line x1="292" y1="124" x2="54" y2="124" stroke="#da1e28" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#a3e)"/>
-        <text x="173" y="120" text-anchor="middle" fill="#da1e28" font-size="10">400 Bad Request — mot de passe trop faible</text>
+        <text x="173" y="120" text-anchor="middle" fill="#da1e28" font-size="10" data-en="400 Bad Request — password too weak">400 Bad Request — mot de passe trop faible</text>
 
         <!-- 3: UserService.createUser() -->
         <line x1="166" y1="150" x2="412" y2="150" stroke="#0043ce" stroke-width="1.5" marker-end="url(#a3)"/>
@@ -333,11 +339,11 @@
 
         <!-- 7: generateToken -->
         <line x1="166" y1="250" x2="536" y2="250" stroke="#0043ce" stroke-width="1.5" marker-end="url(#a3)"/>
-        <text x="351" y="245" text-anchor="middle" fill="#0043ce" font-size="10">JwtService.generateToken(username, [CUSTOMER])</text>
+        <text x="351" y="245" text-anchor="middle" fill="#0043ce" font-size="10" data-en="JwtService.generateToken(username, [⟦CUSTOMER⟧])">JwtService.generateToken(username, [CUSTOMER])</text>
 
         <!-- 8: token -->
         <line x1="540" y1="270" x2="170" y2="270" stroke="#198038" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#a3r)"/>
-        <text x="355" y="265" text-anchor="middle" fill="#198038" font-size="10">JWT HS256 (24 h)</text>
+        <text x="355" y="265" text-anchor="middle" fill="#198038" font-size="10" data-en="JWT HS256 (24h)">JWT HS256 (24 h)</text>
 
         <!-- 9: log REGISTRATION -->
         <line x1="166" y1="296" x2="660" y2="296" stroke="#0043ce" stroke-width="1.5" marker-end="url(#a3)"/>
@@ -355,5 +361,6 @@
 <footer class="cds--footer">
   Bank Security Application — Lab 09 · Jakarta EE 10 · Open Liberty 24.0.0.1 · © 2025 Olivier Planson
 </footer>
+<script src="assets/lang-toggle.js"></script>
 </body>
 </html>

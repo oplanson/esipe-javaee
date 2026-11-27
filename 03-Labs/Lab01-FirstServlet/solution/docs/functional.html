@@ -4,187 +4,193 @@
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-  <title>Architecture Fonctionnelle — Banking Application Documentation</title>
+  <title data-en="Functional Architecture — Banking Application Documentation">Architecture Fonctionnelle — Banking Application Documentation</title>
   <link rel="stylesheet" href="assets/carbon.css"/>
+  <link rel="stylesheet" href="assets/lang-toggle.css"/>
 </head>
 <body>
 <header class="cds--header">
-  <a class="cds--header__name" href="index.html">Banking Application<span>Documentation Technique</span></a>
+  <a class="cds--header__name" href="index.html" data-en="Banking Application<span>Technical Documentation</span>">Banking Application<span>Documentation Technique</span></a>
+  <div class="lang-toggle" id="lang-toggle" role="group" aria-label="Language / Langue">
+    <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+    <span class="sep">|</span>
+    <button type="button" data-set-lang="fr" aria-pressed="true" class="active">FR</button>
+  </div>
 </header>
 <div class="cds--shell">
   <nav class="cds--side-nav">
     <p class="cds--side-nav__section-title">Documentation</p>
-    <a class="cds--side-nav__link" href="index.html">&#x2299; Vue d'ensemble</a>
-    <a class="cds--side-nav__link active" href="functional.html">&#x229E; Architecture Fonctionnelle</a>
-    <a class="cds--side-nav__link" href="technical.html">&#x229F; Architecture Technique</a>
-    <a class="cds--side-nav__link" href="sequences.html">&#x21C4; Diagrammes de Séquences</a>
-    <a class="cds--side-nav__link" href="rules.html">&#x2261; Règles de Gestion</a>
+    <a class="cds--side-nav__link" href="index.html" data-en="&amp;#x2299; Overview">&#x2299; Vue d'ensemble</a>
+    <a class="cds--side-nav__link active" href="functional.html" data-en="&amp;#x229E; Functional Architecture">&#x229E; Architecture Fonctionnelle</a>
+    <a class="cds--side-nav__link" href="technical.html" data-en="&amp;#x229F; Technical Architecture">&#x229F; Architecture Technique</a>
+    <a class="cds--side-nav__link" href="sequences.html" data-en="&amp;#x21C4; Sequence Diagrams">&#x21C4; Diagrammes de Séquences</a>
+    <a class="cds--side-nav__link" href="rules.html" data-en="&amp;#x2261; Business Rules">&#x2261; Règles de Gestion</a>
   </nav>
   <main class="cds--content">
-    <div class="breadcrumb"><a href="index.html">Accueil</a> <span>/</span> Architecture Fonctionnelle</div>
+    <div class="breadcrumb" data-en="<a href=&quot;index.html&quot;>Home</a> <span>/</span> Functional Architecture"><a href="index.html">Accueil</a> <span>/</span> Architecture Fonctionnelle</div>
 
-    <h1>Architecture Fonctionnelle</h1>
-    <p class="page-lead">Description des fonctionnalités exposées aux utilisateurs, des parcours de navigation et du modèle de données géré par l'application.</p>
+    <h1 data-en="Functional Architecture">Architecture Fonctionnelle</h1>
+    <p class="page-lead" data-en="Description of features exposed to users, navigation paths, and the data model managed by the application.">Description des fonctionnalités exposées aux utilisateurs, des parcours de navigation et du modèle de données géré par l'application.</p>
 
     <!-- ─ Feature Map ─ -->
-    <h2>Carte des fonctionnalités</h2>
+    <h2 data-en="Feature Map">Carte des fonctionnalités</h2>
     <div class="tile-grid">
       <div class="cds--tile">
         <span class="cds--tag cds--tag--blue">F1</span>
-        <h3>Page de bienvenue</h3>
-        <p>Le servlet <code>WelcomeServlet</code> répond aux requêtes <code>GET /welcome</code> en générant dynamiquement une page HTML affichant la date et l'heure courante (Java <code>LocalDateTime</code>, formatée via <code>DateTimeFormatter</code>) ainsi que des liens de navigation vers l'accueil, la liste des clients et le formulaire d'ajout.</p>
+        <h3 data-en="Welcome Page">Page de bienvenue</h3>
+        <p data-en="The servlet <code>WelcomeServlet</code> responds to requests <code>GET /welcome</code> by dynamically generating an HTML page displaying the current date and time (Java <code>LocalDateTime</code>, formatted via <code>DateTimeFormatter</code>) along with navigation links to the home page, the list of clients, and the add form.">Le servlet <code>WelcomeServlet</code> répond aux requêtes <code>GET /welcome</code> en générant dynamiquement une page HTML affichant la date et l'heure courante (Java <code>LocalDateTime</code>, formatée via <code>DateTimeFormatter</code>) ainsi que des liens de navigation vers l'accueil, la liste des clients et le formulaire d'ajout.</p>
       </div>
       <div class="cds--tile">
         <span class="cds--tag cds--tag--green">F2</span>
-        <h3>Liste des clients</h3>
-        <p>Le servlet <code>ClientListServlet</code> répond aux requêtes <code>GET /clients</code> en affichant une table HTML de tous les clients stockés en mémoire. Si le paramètre d'URL <code>?message=success</code> est présent, une bannière de confirmation verte est affichée. Un lien permet d'accéder au formulaire d'ajout.</p>
+        <h3 data-en="List of Clients">Liste des clients</h3>
+        <p data-en="The servlet <code>ClientListServlet</code> responds to requests <code>GET /clients</code> by displaying an HTML table of all stored clients in memory. If the URL parameter <code>?message=success</code> is present, a green confirmation banner is displayed. A link allows access to the add form.">Le servlet <code>ClientListServlet</code> répond aux requêtes <code>GET /clients</code> en affichant une table HTML de tous les clients stockés en mémoire. Si le paramètre d'URL <code>?message=success</code> est présent, une bannière de confirmation verte est affichée. Un lien permet d'accéder au formulaire d'ajout.</p>
       </div>
       <div class="cds--tile">
         <span class="cds--tag cds--tag--purple">F3</span>
-        <h3>Ajout d'un client</h3>
-        <p>La page statique <code>add-client.html</code> propose un formulaire HTML avec validation JavaScript côté client. La soumission effectue un <code>POST /clients</code>. Le servlet valide les champs côté serveur, génère un nouvel ID, ajoute le client en mémoire et redirige (PRG) vers <code>/clients?message=success</code>. En cas d'erreur, il redirige vers <code>/add-client.html?error=missing</code>.</p>
+        <h3 data-en="Adding a Client">Ajout d'un client</h3>
+        <p data-en="The static page <code>add-client.html</code> provides an HTML form with client-side JavaScript validation. Submission performs a <code>POST /clients</code>. The servlet validates fields on the server side, generates a new ID, adds the client to memory, and redirects (PRG) to <code>/clients?message=success</code>. In case of error, it redirects to <code>/add-client.html?error=missing</code>.">La page statique <code>add-client.html</code> propose un formulaire HTML avec validation JavaScript côté client. La soumission effectue un <code>POST /clients</code>. Le servlet valide les champs côté serveur, génère un nouvel ID, ajoute le client en mémoire et redirige (PRG) vers <code>/clients?message=success</code>. En cas d'erreur, il redirige vers <code>/add-client.html?error=missing</code>.</p>
       </div>
     </div>
 
     <!-- ─ User Journey ─ -->
-    <h2>Parcours utilisateur (navigation)</h2>
+    <h2 data-en="User Journey (Navigation)">Parcours utilisateur (navigation)</h2>
     <div class="cds--data-table-container">
       <table class="cds--data-table">
         <thead><tr>
-          <th>Écran / URL</th><th>Action utilisateur</th><th>Destination</th><th>Mécanisme</th>
+          <th data-en="Screen / URL">Écran / URL</th><th data-en="User Action">Action utilisateur</th><th>Destination</th><th data-en="Mechanism">Mécanisme</th>
         </tr></thead>
         <tbody>
           <tr>
-            <td><code>/</code> — Accueil</td>
-            <td>Clic sur "Welcome Page"</td>
+            <td data-en="<code>/</code> — Home"><code>/</code> — Accueil</td>
+            <td data-en="Click on Welcome Page">Clic sur "Welcome Page"</td>
             <td><code>/welcome</code></td>
-            <td>Lien <code>&lt;a href="welcome"&gt;</code> vers servlet</td>
+            <td data-en="Link <code>&amp;lt;a href=&quot;welcome&quot;&amp;gt;</code> to servlet">Lien <code>&lt;a href="welcome"&gt;</code> vers servlet</td>
           </tr>
           <tr>
-            <td><code>/</code> — Accueil</td>
-            <td>Clic sur "View Clients"</td>
+            <td data-en="<code>/</code> — Home"><code>/</code> — Accueil</td>
+            <td data-en="Click on &quot;View Clients&quot;">Clic sur "View Clients"</td>
             <td><code>/clients</code></td>
-            <td>Lien <code>&lt;a href="clients"&gt;</code> vers servlet</td>
+            <td data-en="Link <code>&amp;lt;a href=&quot;clients&quot;&amp;gt;</code> to servlet">Lien <code>&lt;a href="clients"&gt;</code> vers servlet</td>
           </tr>
           <tr>
-            <td><code>/</code> — Accueil</td>
-            <td>Clic sur "Add New Client"</td>
+            <td data-en="<code>/</code> — Home"><code>/</code> — Accueil</td>
+            <td data-en="Click &quot;Add New Client&quot;">Clic sur "Add New Client"</td>
             <td><code>/add-client.html</code></td>
-            <td>Lien vers page HTML statique</td>
+            <td data-en="Link to Static HTML Page">Lien vers page HTML statique</td>
           </tr>
           <tr>
-            <td><code>/welcome</code> — Bienvenue</td>
-            <td>Clic sur "Home Page"</td>
+            <td data-en="<code>/welcome</code> — Welcome"><code>/welcome</code> — Bienvenue</td>
+            <td data-en="Click on &quot;Home Page&quot;">Clic sur "Home Page"</td>
             <td><code>/</code> (<code>index.html</code>)</td>
-            <td>Lien HTML statique</td>
+            <td data-en="Static HTML Link">Lien HTML statique</td>
           </tr>
           <tr>
-            <td><code>/welcome</code> — Bienvenue</td>
-            <td>Clic sur "View All Clients"</td>
+            <td data-en="<code>/welcome</code> — Welcome"><code>/welcome</code> — Bienvenue</td>
+            <td data-en="Click on &quot;View All Clients&quot;">Clic sur "View All Clients"</td>
             <td><code>/clients</code></td>
-            <td>Lien vers servlet</td>
+            <td data-en="Link to Servlet">Lien vers servlet</td>
           </tr>
           <tr>
-            <td><code>/welcome</code> — Bienvenue</td>
-            <td>Clic sur "Add New Client"</td>
+            <td data-en="<code>/welcome</code> — Welcome"><code>/welcome</code> — Bienvenue</td>
+            <td data-en="Click &quot;Add New Client&quot;">Clic sur "Add New Client"</td>
             <td><code>/add-client.html</code></td>
-            <td>Lien vers page HTML statique</td>
+            <td data-en="Link to Static HTML Page">Lien vers page HTML statique</td>
           </tr>
           <tr>
-            <td><code>/add-client.html</code> — Formulaire</td>
-            <td>Soumission du formulaire (valide)</td>
+            <td data-en="<code>/add-client.html</code> — Form"><code>/add-client.html</code> — Formulaire</td>
+            <td data-en="Form Submission (Valid)">Soumission du formulaire (valide)</td>
             <td><code>POST /clients</code> → redirect <code>/clients?message=success</code></td>
-            <td>Servlet POST + <code>sendRedirect()</code> (pattern PRG)</td>
+            <td data-en="Servlet POST + <code>sendRedirect()</code> (PRG pattern)">Servlet POST + <code>sendRedirect()</code> (pattern PRG)</td>
           </tr>
           <tr>
-            <td><code>/add-client.html</code> — Formulaire</td>
-            <td>Soumission avec champ manquant (JS désactivé)</td>
+            <td data-en="<code>/add-client.html</code> — Form"><code>/add-client.html</code> — Formulaire</td>
+            <td data-en="Submission with missing field (JavaScript disabled)">Soumission avec champ manquant (JS désactivé)</td>
             <td><code>/add-client.html?error=missing</code></td>
-            <td>Validation serveur + <code>sendRedirect()</code></td>
+            <td data-en="Server Validation + <code>sendRedirect()</code>">Validation serveur + <code>sendRedirect()</code></td>
           </tr>
           <tr>
-            <td><code>/add-client.html</code> — Formulaire</td>
-            <td>Champ vide ou invalide (JS activé)</td>
-            <td>Même page — alerte navigateur</td>
-            <td>Validation JavaScript <code>validateForm()</code> — retourne <code>false</code></td>
+            <td data-en="<code>/add-client.html</code> — Form"><code>/add-client.html</code> — Formulaire</td>
+            <td data-en="Empty or Invalid Field (JS Enabled)">Champ vide ou invalide (JS activé)</td>
+            <td data-en="Same Page — Browser Alert">Même page — alerte navigateur</td>
+            <td data-en="JavaScript Validation <code>validateForm()</code> — returns <code>false</code>">Validation JavaScript <code>validateForm()</code> — retourne <code>false</code></td>
           </tr>
           <tr>
-            <td><code>/add-client.html</code> — Formulaire</td>
-            <td>Clic sur "Cancel"</td>
+            <td data-en="<code>/add-client.html</code> — Form"><code>/add-client.html</code> — Formulaire</td>
+            <td data-en="Click on &quot;Cancel&quot;">Clic sur "Cancel"</td>
             <td><code>/clients</code></td>
-            <td>Lien <code>&lt;a href="clients"&gt;</code></td>
+            <td data-en="Link <code>&amp;lt;a href=&quot;clients&quot;&amp;gt;</code>">Lien <code>&lt;a href="clients"&gt;</code></td>
           </tr>
           <tr>
-            <td><code>/clients</code> — Liste</td>
-            <td>Clic sur "Add New Client"</td>
+            <td data-en="<code>/clients</code> — List"><code>/clients</code> — Liste</td>
+            <td data-en="Click &quot;Add New Client&quot;">Clic sur "Add New Client"</td>
             <td><code>/add-client.html</code></td>
-            <td>Lien <code>&lt;a href="add-client.html"&gt;</code></td>
+            <td data-en="Link <code>&amp;lt;a href=&quot;add-client.html&quot;&amp;gt;</code>">Lien <code>&lt;a href="add-client.html"&gt;</code></td>
           </tr>
           <tr>
-            <td><code>/clients</code> — Liste</td>
-            <td>Clic sur "Back to Home"</td>
+            <td data-en="<code>/clients</code> — List"><code>/clients</code> — Liste</td>
+            <td data-en="Click &quot;Back to Home&quot;">Clic sur "Back to Home"</td>
             <td><code>/</code> (<code>index.html</code>)</td>
-            <td>Lien HTML statique</td>
+            <td data-en="Static HTML Link">Lien HTML statique</td>
           </tr>
           <tr>
-            <td>Toute URL inconnue</td>
-            <td>Navigation directe</td>
+            <td data-en="Unknown URL">Toute URL inconnue</td>
+            <td data-en="Direct Navigation">Navigation directe</td>
             <td><code>/error-404.html</code></td>
-            <td>Gestionnaire d'erreur déclaré dans <code>web.xml</code></td>
+            <td data-en="Declared Error Handler in <code>web.xml</code>">Gestionnaire d'erreur déclaré dans <code>web.xml</code></td>
           </tr>
         </tbody>
       </table>
     </div>
 
     <!-- ─ Data Model ─ -->
-    <h2>Modèle de données — Entité Client</h2>
+    <h2 data-en="Data Model — Entity Client">Modèle de données — Entité Client</h2>
     <div class="cds--data-table-container">
       <table class="cds--data-table">
         <thead><tr>
-          <th>Attribut</th><th>Type Java</th><th>Contrainte HTML</th><th>Contrainte serveur</th><th>Description</th>
+          <th data-en="Attribute">Attribut</th><th data-en="Java Type">Type Java</th><th data-en="HTML Constraint">Contrainte HTML</th><th data-en="Server Constraint">Contrainte serveur</th><th>Description</th>
         </tr></thead>
         <tbody>
           <tr>
             <td><code>id</code></td>
             <td><code>Long</code></td>
             <td>—</td>
-            <td>Généré automatiquement : <code>max(existants) + 1</code></td>
-            <td>Identifiant unique du client. Non soumis par l'utilisateur.</td>
+            <td data-en="Automatically generated: <code>max(existants) + 1</code>">Généré automatiquement : <code>max(existants) + 1</code></td>
+            <td data-en="Unique client identifier. Not submitted by the user.">Identifiant unique du client. Non soumis par l'utilisateur.</td>
           </tr>
           <tr>
             <td><code>name</code></td>
             <td><code>String</code></td>
             <td><code>required</code>, <code>minlength="2"</code>, <code>maxlength="100"</code></td>
-            <td>Non null, non vide après <code>trim()</code></td>
-            <td>Nom complet du client. Valeur stockée après <code>trim()</code>.</td>
+            <td data-en="Not null, not empty after <code>trim()</code>">Non null, non vide après <code>trim()</code></td>
+            <td data-en="Client's full name. Stored value after <code>trim()</code>.">Nom complet du client. Valeur stockée après <code>trim()</code>.</td>
           </tr>
           <tr>
             <td><code>email</code></td>
             <td><code>String</code></td>
             <td><code>type="email"</code>, <code>required</code>, <code>maxlength="100"</code></td>
-            <td>Non null, non vide après <code>trim()</code></td>
-            <td>Adresse email. Validée par regex JS (<code>/^[^\s@]+@[^\s@]+\.[^\s@]+$/</code>) côté client.</td>
+            <td data-en="Not null, not empty after <code>trim()</code>">Non null, non vide après <code>trim()</code></td>
+            <td data-en="Email. Validated by JS regex (<code>/^[^\s@]+@[^\s@]+\.[^\s@]+$/</code>) on client side.">Adresse email. Validée par regex JS (<code>/^[^\s@]+@[^\s@]+\.[^\s@]+$/</code>) côté client.</td>
           </tr>
           <tr>
             <td><code>phone</code></td>
             <td><code>String</code></td>
             <td><code>type="tel"</code>, <code>required</code>, <code>maxlength="20"</code></td>
-            <td>Non null, non vide après <code>trim()</code></td>
-            <td>Numéro de téléphone. Validé par regex JS (<code>/^[\d\s\-\+\(\)]+$/</code>) côté client.</td>
+            <td data-en="Not null, not empty after <code>trim()</code>">Non null, non vide après <code>trim()</code></td>
+            <td data-en="Phone Number. Validated by JS regex (<code>/^[\d\s\-\+\(\)]+$/</code>) on the client side.">Numéro de téléphone. Validé par regex JS (<code>/^[\d\s\-\+\(\)]+$/</code>) côté client.</td>
           </tr>
         </tbody>
       </table>
     </div>
 
-    <p style="font-size:0.8rem;color:var(--cds-text-secondary)">La classe <code>Client</code> implémente <code>Serializable</code> (serialVersionUID = 1L), redéfinit <code>equals()</code> et <code>hashCode()</code> basés sur le champ <code>id</code>.</p>
+    <p style="font-size:0.8rem;color:var(--cds-text-secondary)" data-en="The class <code>Client</code> implements <code>Serializable</code> (serialVersionUID = 1L), overrides <code>equals()</code> and <code>hashCode()</code> based on field <code>id</code>.">La classe <code>Client</code> implémente <code>Serializable</code> (serialVersionUID = 1L), redéfinit <code>equals()</code> et <code>hashCode()</code> basés sur le champ <code>id</code>.</p>
 
     <!-- ─ Bootstrap Data ─ -->
-    <h2>Données de démarrage (Bootstrap)</h2>
+    <h2 data-en="Startup Data">Données de démarrage (Bootstrap)</h2>
     <div class="cds--tile">
-      <p>Au démarrage du servlet (<code>ClientListServlet.init()</code>), 5 clients sont pré-chargés dans la liste <code>CopyOnWriteArrayList</code> :</p>
+      <p data-en="At servlet startup (<code>ClientListServlet.init()</code>), 5 clients are pre-loaded into the list <code>CopyOnWriteArrayList</code>:">Au démarrage du servlet (<code>ClientListServlet.init()</code>), 5 clients sont pré-chargés dans la liste <code>CopyOnWriteArrayList</code> :</p>
       <div class="cds--data-table-container">
         <table class="cds--data-table">
-          <thead><tr><th>ID</th><th>Nom</th><th>Email</th><th>Téléphone</th></tr></thead>
+          <thead><tr><th>ID</th><th data-en="Name">Nom</th><th>Email</th><th data-en="Phone">Téléphone</th></tr></thead>
           <tbody>
             <tr><td>1</td><td>John Smith</td><td>john.smith@email.com</td><td>+1-555-0101</td></tr>
             <tr><td>2</td><td>Emma Johnson</td><td>emma.j@email.com</td><td>+1-555-0102</td></tr>
@@ -194,15 +200,15 @@
           </tbody>
         </table>
       </div>
-      <p>Ces données sont déclarées dans la méthode <code>init()</code> et ne persistent pas au-delà du cycle de vie du servlet.</p>
+      <p data-en="These data are declared in the method <code>init()</code> and do not persist beyond the lifecycle of the servlet.">Ces données sont déclarées dans la méthode <code>init()</code> et ne persistent pas au-delà du cycle de vie du servlet.</p>
     </div>
 
     <!-- ─ Actors ─ -->
-    <h2>Acteurs du système</h2>
+    <h2 data-en="System Actors">Acteurs du système</h2>
     <div class="tile-grid">
       <div class="cds--tile">
-        <h3>Navigateur utilisateur</h3>
-        <p>Envoie des requêtes HTTP <code>GET</code> et <code>POST</code>. Exécute la validation JavaScript côté client sur le formulaire <code>add-client.html</code>. Affiche les réponses HTML générées par les servlets.</p>
+        <h3 data-en="User Browser">Navigateur utilisateur</h3>
+        <p data-en="Sends HTTP requests <code>GET</code> and <code>POST</code>. Executes client-side JavaScript validation on form <code>add-client.html</code>. Displays the HTML responses generated by servlets.">Envoie des requêtes HTTP <code>GET</code> et <code>POST</code>. Exécute la validation JavaScript côté client sur le formulaire <code>add-client.html</code>. Affiche les réponses HTML générées par les servlets.</p>
         <div class="tag-stack">
           <span class="cds--tag cds--tag--blue">HTML5</span>
           <span class="cds--tag cds--tag--blue">JavaScript (ES6)</span>
@@ -210,8 +216,8 @@
         </div>
       </div>
       <div class="cds--tile">
-        <h3>Serveur Open Liberty</h3>
-        <p>Reçoit les requêtes HTTP, route vers <code>WelcomeServlet</code> ou <code>ClientListServlet</code> selon la configuration <code>@WebServlet</code>. Gère le cycle de vie des servlets, les erreurs HTTP et les sessions.</p>
+        <h3 data-en="Open Liberty Server">Serveur Open Liberty</h3>
+        <p data-en="Receives HTTP requests, routes to <code>WelcomeServlet</code> or <code>ClientListServlet</code> based on configuration <code>@WebServlet</code>. Manages servlet lifecycle, HTTP errors, and sessions.">Reçoit les requêtes HTTP, route vers <code>WelcomeServlet</code> ou <code>ClientListServlet</code> selon la configuration <code>@WebServlet</code>. Gère le cycle de vie des servlets, les erreurs HTTP et les sessions.</p>
         <div class="tag-stack">
           <span class="cds--tag cds--tag--green">Open Liberty</span>
           <span class="cds--tag cds--tag--green">Servlet 6.0</span>
@@ -223,14 +229,15 @@
     <!-- ─ Limitations ─ -->
     <div class="cds--inline-notification warning">
       <span class="notif-icon">&#9888;</span>
-      <p><strong>Pas de persistance :</strong> Les données sont stockées uniquement en mémoire dans l'instance du servlet. Tout redémarrage ou rechargement de l'application efface les clients ajoutés. Aucune base de données n'est utilisée dans ce Lab 01.</p>
+      <p data-en="<strong>No persistence:</strong> The data is stored only in memory within the servlet instance. Any restart or reload of the application will erase the added clients. No database is used in this Lab 01."><strong>Pas de persistance :</strong> Les données sont stockées uniquement en mémoire dans l'instance du servlet. Tout redémarrage ou rechargement de l'application efface les clients ajoutés. Aucune base de données n'est utilisée dans ce Lab 01.</p>
     </div>
     <div class="cds--inline-notification info">
       <span class="notif-icon">ℹ</span>
-      <p><strong>Absence de JSP/Thymeleaf :</strong> Les réponses HTML sont générées directement dans les servlets via <code>PrintWriter</code>. Les pages statiques (<code>index.html</code>, <code>add-client.html</code>) sont des fichiers servis directement par Open Liberty.</p>
+      <p data-en="<strong>No JSP/Thymeleaf:</strong> Responses are generated directly in servlets using <code>PrintWriter</code>. Static pages (<code>index.html</code>, <code>add-client.html</code>) are served directly by Open Liberty."><strong>Absence de JSP/Thymeleaf :</strong> Les réponses HTML sont générées directement dans les servlets via <code>PrintWriter</code>. Les pages statiques (<code>index.html</code>, <code>add-client.html</code>) sont des fichiers servis directement par Open Liberty.</p>
     </div>
   </main>
 </div>
-<footer class="cds--footer">Banking Application &middot; Documentation Technique v1.0 &middot; &copy; 2025 Olivier Planson &middot; Made with IBM Bob</footer>
+<footer class="cds--footer" data-en="Banking Application &amp;middot; Technical Documentation v1.0 &amp;middot; &amp;copy; 2025 Olivier Planson &amp;middot; Made with IBM Bob">Banking Application &middot; Documentation Technique v1.0 &middot; &copy; 2025 Olivier Planson &middot; Made with IBM Bob</footer>
+<script src="assets/lang-toggle.js"></script>
 </body>
 </html>

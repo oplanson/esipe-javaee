@@ -4,46 +4,52 @@
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-  <title>Diagrammes de Séquences — Banking Web App</title>
+  <title data-en="Sequence Diagrams — Banking Web App">Diagrammes de Séquences — Banking Web App</title>
   <link rel="stylesheet" href="assets/carbon.css"/>
   <style>
     .seq-box { background:#f4f4f4; border:1px solid #e0e0e0; padding:1.5rem; margin:1rem 0 2rem; overflow-x:auto; }
     .seq-box svg { display:block; min-width:640px; }
   </style>
+  <link rel="stylesheet" href="assets/lang-toggle.css"/>
 </head>
 <body>
 
 <header class="cds--header">
-  <a class="cds--header__name" href="index.html">Banking Web App<span>Documentation Technique — Lab 02</span></a>
+  <a class="cds--header__name" href="index.html" data-en="Banking Web App<span>Technical Documentation — Lab 02</span>">Banking Web App<span>Documentation Technique — Lab 02</span></a>
+  <div class="lang-toggle" id="lang-toggle" role="group" aria-label="Language / Langue">
+    <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+    <span class="sep">|</span>
+    <button type="button" data-set-lang="fr" aria-pressed="true" class="active">FR</button>
+  </div>
 </header>
 
 <div class="cds--shell">
-  <nav class="cds--side-nav" aria-label="Navigation principale">
+  <nav data-aria-label-en="Main Navigation" class="cds--side-nav" aria-label="Navigation principale">
     <p class="cds--side-nav__section-title">Documentation</p>
-    <a class="cds--side-nav__link" href="index.html"><i class="icon">⊙</i> Vue d'ensemble</a>
-    <a class="cds--side-nav__link" href="functional.html"><i class="icon">⊞</i> Architecture Fonctionnelle</a>
-    <a class="cds--side-nav__link" href="technical.html"><i class="icon">⊟</i> Architecture Technique</a>
-    <a class="cds--side-nav__link active" href="sequences.html"><i class="icon">⇄</i> Diagrammes de Séquences</a>
-    <a class="cds--side-nav__link" href="rules.html"><i class="icon">≡</i> Règles de Gestion</a>
+    <a class="cds--side-nav__link" href="index.html" data-en="<i class=&quot;icon&quot;>⊙</i> Overview"><i class="icon">⊙</i> Vue d'ensemble</a>
+    <a class="cds--side-nav__link" href="functional.html" data-en="<i class=&quot;icon&quot;>⊞</i> Functional Architecture"><i class="icon">⊞</i> Architecture Fonctionnelle</a>
+    <a class="cds--side-nav__link" href="technical.html" data-en="<i class=&quot;icon&quot;>⊟</i> Technical Architecture"><i class="icon">⊟</i> Architecture Technique</a>
+    <a class="cds--side-nav__link active" href="sequences.html" data-en="<i class=&quot;icon&quot;>⇄</i> Sequence Diagrams"><i class="icon">⇄</i> Diagrammes de Séquences</a>
+    <a class="cds--side-nav__link" href="rules.html" data-en="<i class=&quot;icon&quot;>≡</i> Business Rules"><i class="icon">≡</i> Règles de Gestion</a>
   </nav>
 
   <main class="cds--content">
-    <nav class="cds--breadcrumb"><a href="index.html">Accueil</a><span class="sep">/</span><span class="current">Diagrammes de Séquences</span></nav>
+    <nav class="cds--breadcrumb"><a href="index.html" data-en="Home">Accueil</a><span class="sep">/</span><span class="current" data-en="Sequence Diagrams">Diagrammes de Séquences</span></nav>
 
-    <h1>Diagrammes de Séquences</h1>
-    <p class="page-lead">Quatre flux principaux : consultation de la liste, consultation du détail, création et suppression d'un client.</p>
+    <h1 data-en="Sequence Diagrams">Diagrammes de Séquences</h1>
+    <p class="page-lead" data-en="Four main flows: list view, detail view, create, and delete a client.">Quatre flux principaux : consultation de la liste, consultation du détail, création et suppression d'un client.</p>
 
     <!-- ============================================================ -->
     <!-- SD1 — List clients                                           -->
     <!-- ============================================================ -->
-    <h2>SD1 — Consulter la liste des clients</h2>
+    <h2 data-en="SD1 - View List of Clients">SD1 — Consulter la liste des clients</h2>
     <div class="seq-box">
       <svg viewBox="0 0 740 320" xmlns="http://www.w3.org/2000/svg" font-family="IBM Plex Sans,Arial,sans-serif" font-size="12">
         <defs><marker id="a1" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#161616"/></marker>
         <marker id="a2" markerWidth="8" markerHeight="8" refX="2" refY="3" orient="auto"><path d="M8,0 L8,6 L0,3 z" fill="#525252"/></marker></defs>
 
         <!-- Actors -->
-        <rect x="20"  y="10" width="90" height="28" rx="3" fill="#d0e2ff" stroke="#0043ce"/><text x="65"  y="29" text-anchor="middle" fill="#0043ce" font-weight="600">Navigateur</text>
+        <rect x="20"  y="10" width="90" height="28" rx="3" fill="#d0e2ff" stroke="#0043ce"/><text x="65"  y="29" text-anchor="middle" fill="#0043ce" font-weight="600" data-en="Browser">Navigateur</text>
         <rect x="160" y="10" width="110" height="28" rx="3" fill="#e8daff" stroke="#491d8b"/><text x="215" y="29" text-anchor="middle" fill="#491d8b" font-weight="600">Filter Chain</text>
         <rect x="320" y="10" width="130" height="28" rx="3" fill="#defbe6" stroke="#198038"/><text x="385" y="29" text-anchor="middle" fill="#0e6027" font-weight="600">ClientController</text>
         <rect x="500" y="10" width="110" height="28" rx="3" fill="#d9fbfb" stroke="#004144"/><text x="555" y="29" text-anchor="middle" fill="#004144" font-weight="600">ClientService</text>
@@ -94,21 +100,21 @@
 
         <!-- 10. Response -->
         <line x1="215" y1="250" x2="73" y2="250" stroke="#525252" stroke-dasharray="5,3" marker-end="url(#a2)"/>
-        <text x="144" y="245" text-anchor="middle" fill="#525252" font-size="11">200 OK — HTML compressé</text>
+        <text x="144" y="245" text-anchor="middle" fill="#525252" font-size="11" data-en="200 OK — Compressed HTML">200 OK — HTML compressé</text>
       </svg>
     </div>
 
     <!-- ============================================================ -->
     <!-- SD2 — Create client                                          -->
     <!-- ============================================================ -->
-    <h2>SD2 — Créer un client (pattern PRG)</h2>
+    <h2 data-en="SD2 - Creating a Client (PRG Pattern)">SD2 — Créer un client (pattern PRG)</h2>
     <div class="seq-box">
       <svg viewBox="0 0 740 380" xmlns="http://www.w3.org/2000/svg" font-family="IBM Plex Sans,Arial,sans-serif" font-size="12">
         <defs><marker id="b1" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#161616"/></marker>
         <marker id="b2" markerWidth="8" markerHeight="8" refX="2" refY="3" orient="auto"><path d="M8,0 L8,6 L0,3 z" fill="#525252"/></marker></defs>
 
         <!-- Actors -->
-        <rect x="20"  y="10" width="90"  height="28" rx="3" fill="#d0e2ff" stroke="#0043ce"/><text x="65"  y="29" text-anchor="middle" fill="#0043ce" font-weight="600">Navigateur</text>
+        <rect x="20"  y="10" width="90"  height="28" rx="3" fill="#d0e2ff" stroke="#0043ce"/><text x="65"  y="29" text-anchor="middle" fill="#0043ce" font-weight="600" data-en="Browser">Navigateur</text>
         <rect x="160" y="10" width="110" height="28" rx="3" fill="#e8daff" stroke="#491d8b"/><text x="215" y="29" text-anchor="middle" fill="#491d8b" font-weight="600">Filter Chain</text>
         <rect x="320" y="10" width="130" height="28" rx="3" fill="#defbe6" stroke="#198038"/><text x="385" y="29" text-anchor="middle" fill="#0e6027" font-weight="600">ClientController</text>
         <rect x="500" y="10" width="110" height="28" rx="3" fill="#d9fbfb" stroke="#004144"/><text x="555" y="29" text-anchor="middle" fill="#004144" font-weight="600">ClientService</text>
@@ -132,12 +138,12 @@
         <text x="304" y="95" text-anchor="middle" fill="#525252" font-size="11">forward client-form.jsp</text>
 
         <line x1="215" y1="115" x2="73" y2="115" stroke="#525252" stroke-dasharray="5,3" marker-end="url(#b2)"/>
-        <text x="144" y="110" text-anchor="middle" fill="#525252" font-size="11">200 OK — Formulaire HTML</text>
+        <text x="144" y="110" text-anchor="middle" fill="#525252" font-size="11" data-en="200 OK — HTML Form">200 OK — Formulaire HTML</text>
 
         <!-- 2. POST -->
         <line x1="65" y1="145" x2="207" y2="145" stroke="#161616" stroke-width="2" marker-end="url(#b1)"/>
         <text x="135" y="140" text-anchor="middle" fill="#161616" font-weight="600" font-size="11">POST /client action=create</text>
-        <text x="135" y="155" text-anchor="middle" fill="#525252" font-size="10">name=Jean Dupont &amp; email=jean@…</text>
+        <text x="135" y="155" text-anchor="middle" fill="#525252" font-size="10" data-en="name=Jean Dupont &amp;amp; email=jean@...">name=Jean Dupont &amp; email=jean@…</text>
 
         <line x1="215" y1="168" x2="377" y2="168" stroke="#161616" stroke-width="1.5" marker-end="url(#b1)"/>
         <text x="296" y="163" text-anchor="middle" fill="#161616" font-size="11">doFilter() chain</text>
@@ -145,7 +151,7 @@
         <!-- Activation bar -->
         <rect x="375" y="180" width="20" height="110" fill="#defbe6" stroke="#198038"/>
         <text x="404" y="198" text-anchor="start" fill="#0e6027" font-size="10">action=create → createClient()</text>
-        <text x="404" y="212" text-anchor="start" fill="#525252" font-size="10">Validation : name ≠ null, email ≠ null</text>
+        <text x="404" y="212" text-anchor="start" fill="#525252" font-size="10" data-en="Validation: name ≠ null, email ≠ null">Validation : name ≠ null, email ≠ null</text>
 
         <!-- create() -->
         <line x1="395" y1="225" x2="547" y2="225" stroke="#161616" stroke-width="1.5" marker-end="url(#b1)"/>
@@ -156,7 +162,7 @@
 
         <line x1="682" y1="258" x2="563" y2="258" stroke="#525252" stroke-dasharray="5,3" marker-end="url(#b2)"/>
         <line x1="547" y1="272" x2="403" y2="272" stroke="#525252" stroke-dasharray="5,3" marker-end="url(#b2)"/>
-        <text x="475" y="267" text-anchor="middle" fill="#525252" font-size="11">client (id assigné)</text>
+        <text x="475" y="267" text-anchor="middle" fill="#525252" font-size="11" data-en="client (assigned id)">client (id assigné)</text>
 
         <!-- PRG redirect -->
         <line x1="395" y1="295" x2="73" y2="295" stroke="#525252" stroke-dasharray="5,3" marker-end="url(#b2)"/>
@@ -164,21 +170,21 @@
 
         <!-- GET after redirect -->
         <line x1="65" y1="318" x2="73" y2="318" stroke="#161616" stroke-width="1.5"/>
-        <text x="200" y="330" text-anchor="middle" fill="#525252" font-size="10">Le navigateur effectue automatiquement GET /clients</text>
-        <text x="200" y="345" text-anchor="middle" fill="#525252" font-size="10">(pattern PRG — empêche la double soumission)</text>
+        <text x="200" y="330" text-anchor="middle" fill="#525252" font-size="10" data-en="The browser automatically performs GET /clients">Le navigateur effectue automatiquement GET /clients</text>
+        <text x="200" y="345" text-anchor="middle" fill="#525252" font-size="10" data-en="(pattern PRG — prevents double submission)">(pattern PRG — empêche la double soumission)</text>
       </svg>
     </div>
 
     <!-- ============================================================ -->
     <!-- SD3 — Delete client                                          -->
     <!-- ============================================================ -->
-    <h2>SD3 — Supprimer un client</h2>
+    <h2 data-en="SD3 — Delete a Client">SD3 — Supprimer un client</h2>
     <div class="seq-box">
       <svg viewBox="0 0 740 310" xmlns="http://www.w3.org/2000/svg" font-family="IBM Plex Sans,Arial,sans-serif" font-size="12">
         <defs><marker id="c1" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#161616"/></marker>
         <marker id="c2" markerWidth="8" markerHeight="8" refX="2" refY="3" orient="auto"><path d="M8,0 L8,6 L0,3 z" fill="#525252"/></marker></defs>
 
-        <rect x="20"  y="10" width="90"  height="28" rx="3" fill="#d0e2ff" stroke="#0043ce"/><text x="65"  y="29" text-anchor="middle" fill="#0043ce" font-weight="600">Navigateur</text>
+        <rect x="20"  y="10" width="90"  height="28" rx="3" fill="#d0e2ff" stroke="#0043ce"/><text x="65"  y="29" text-anchor="middle" fill="#0043ce" font-weight="600" data-en="Browser">Navigateur</text>
         <rect x="160" y="10" width="110" height="28" rx="3" fill="#e8daff" stroke="#491d8b"/><text x="215" y="29" text-anchor="middle" fill="#491d8b" font-weight="600">Filter Chain</text>
         <rect x="320" y="10" width="130" height="28" rx="3" fill="#defbe6" stroke="#198038"/><text x="385" y="29" text-anchor="middle" fill="#0e6027" font-weight="600">ClientController</text>
         <rect x="500" y="10" width="110" height="28" rx="3" fill="#d9fbfb" stroke="#004144"/><text x="555" y="29" text-anchor="middle" fill="#004144" font-weight="600">ClientService</text>
@@ -191,7 +197,7 @@
         <line x1="690" y1="38" x2="690" y2="300" stroke="#c6c6c6" stroke-dasharray="4,3"/>
 
         <line x1="65" y1="70" x2="207" y2="70" stroke="#161616" stroke-width="2" marker-end="url(#c1)"/>
-        <text x="135" y="65" text-anchor="middle" fill="#161616" font-weight="600" font-size="11">POST /client action=delete id=3</text>
+        <text x="135" y="65" text-anchor="middle" fill="#161616" font-weight="600" font-size="11" data-en="DELETE /client?action=delete&amp;id=3">POST /client action=delete id=3</text>
 
         <line x1="215" y1="88" x2="377" y2="88" stroke="#161616" stroke-width="1.5" marker-end="url(#c1)"/>
         <text x="296" y="83" text-anchor="middle" fill="#161616" font-size="11">doFilter() — log + auth</text>
@@ -210,7 +216,7 @@
         <text x="618" y="177" text-anchor="middle" fill="#161616" font-size="11">remove(3)</text>
 
         <line x1="682" y1="198" x2="563" y2="198" stroke="#525252" stroke-dasharray="5,3" marker-end="url(#c2)"/>
-        <text x="622" y="193" text-anchor="middle" fill="#525252" font-size="11">client supprimé (true)</text>
+        <text x="622" y="193" text-anchor="middle" fill="#525252" font-size="11" data-en="client deleted (true)">client supprimé (true)</text>
 
         <line x1="547" y1="214" x2="403" y2="214" stroke="#525252" stroke-dasharray="5,3" marker-end="url(#c2)"/>
         <text x="475" y="209" text-anchor="middle" fill="#525252" font-size="11">true</text>
@@ -233,7 +239,7 @@
         <defs><marker id="d1" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#161616"/></marker>
         <marker id="d2" markerWidth="8" markerHeight="8" refX="2" refY="3" orient="auto"><path d="M8,0 L8,6 L0,3 z" fill="#525252"/></marker></defs>
 
-        <rect x="20"  y="10" width="100" height="28" rx="3" fill="#d0e2ff" stroke="#0043ce"/><text x="70"  y="29" text-anchor="middle" fill="#0043ce" font-weight="600">Orchestrateur</text>
+        <rect x="20"  y="10" width="100" height="28" rx="3" fill="#d0e2ff" stroke="#0043ce"/><text x="70"  y="29" text-anchor="middle" fill="#0043ce" font-weight="600" data-en="Orchestrator">Orchestrateur</text>
         <rect x="170" y="10" width="130" height="28" rx="3" fill="#fdf6dd" stroke="#8c4f00"/><text x="235" y="29" text-anchor="middle" fill="#8c4f00" font-weight="600">Liberty /health/ready</text>
         <rect x="360" y="10" width="160" height="28" rx="3" fill="#fdf6dd" stroke="#8c4f00"/><text x="440" y="29" text-anchor="middle" fill="#8c4f00" font-weight="600">WebAppReadinessCheck</text>
         <rect x="560" y="10" width="70"  height="28" rx="3" fill="#f5e0c3" stroke="#5d3b1e"/><text x="595" y="29" text-anchor="middle" fill="#5d3b1e" font-weight="600">Memory</text>
@@ -250,7 +256,7 @@
         <text x="333" y="85" text-anchor="middle" fill="#161616" font-size="11">call()</text>
 
         <line x1="440" y1="107" x2="587" y2="107" stroke="#161616" stroke-width="1.5" marker-end="url(#d1)"/>
-        <text x="513" y="102" text-anchor="middle" fill="#161616" font-size="11">check data OK</text>
+        <text x="513" y="102" text-anchor="middle" fill="#161616" font-size="11" data-en="Check data OK">check data OK</text>
 
         <line x1="587" y1="122" x2="448" y2="122" stroke="#525252" stroke-dasharray="5,3" marker-end="url(#d2)"/>
         <text x="517" y="117" text-anchor="middle" fill="#525252" font-size="11">UP</text>
@@ -267,5 +273,6 @@
 </div>
 
 <footer class="cds--footer">Made with IBM Bob &nbsp;|&nbsp; Banking Web Application — Lab 02 &nbsp;|&nbsp; Jakarta EE 10 &amp; MicroProfile 6</footer>
+<script src="assets/lang-toggle.js"></script>
 </body>
 </html>

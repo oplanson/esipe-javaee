@@ -4,143 +4,150 @@
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-  <title>Règles de Gestion — Banking Web App</title>
+  <title data-en="Business Rules — Banking Web App">Règles de Gestion — Banking Web App</title>
   <link rel="stylesheet" href="assets/carbon.css"/>
+  <link rel="stylesheet" href="assets/lang-toggle.css"/>
 </head>
 <body>
 <header class="cds--header">
-  <a class="cds--header__name" href="index.html">Banking Web Application<span>Documentation Technique — Lab 02</span></a>
+  <a class="cds--header__name" href="index.html" data-en="Banking Web Application<span>Technical Documentation — Lab 02</span>">Banking Web Application<span>Documentation Technique — Lab 02</span></a>
+  <div class="lang-toggle" id="lang-toggle" role="group" aria-label="Language / Langue">
+    <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+    <span class="sep">|</span>
+    <button type="button" data-set-lang="fr" aria-pressed="true" class="active">FR</button>
+  </div>
 </header>
 <div class="cds--shell">
-  <nav class="cds--side-nav" aria-label="Navigation principale">
+  <nav data-aria-label-en="Main Navigation" class="cds--side-nav" aria-label="Navigation principale">
     <p class="cds--side-nav__section-title">Documentation</p>
-    <a class="cds--side-nav__link" href="index.html"><i class="icon">⊙</i> Vue d'ensemble</a>
-    <a class="cds--side-nav__link" href="functional.html"><i class="icon">⊞</i> Architecture Fonctionnelle</a>
-    <a class="cds--side-nav__link" href="technical.html"><i class="icon">⊟</i> Architecture Technique</a>
-    <a class="cds--side-nav__link" href="sequences.html"><i class="icon">⇄</i> Diagrammes de Séquences</a>
-    <a class="cds--side-nav__link active" href="rules.html"><i class="icon">≡</i> Règles de Gestion</a>
+    <a class="cds--side-nav__link" href="index.html" data-en="<i class=&quot;icon&quot;>⊙</i> Overview"><i class="icon">⊙</i> Vue d'ensemble</a>
+    <a class="cds--side-nav__link" href="functional.html" data-en="<i class=&quot;icon&quot;>⊞</i> Functional Architecture"><i class="icon">⊞</i> Architecture Fonctionnelle</a>
+    <a class="cds--side-nav__link" href="technical.html" data-en="<i class=&quot;icon&quot;>⊟</i> Technical Architecture"><i class="icon">⊟</i> Architecture Technique</a>
+    <a class="cds--side-nav__link" href="sequences.html" data-en="<i class=&quot;icon&quot;>⇄</i> Sequence Diagrams"><i class="icon">⇄</i> Diagrammes de Séquences</a>
+    <a class="cds--side-nav__link active" href="rules.html" data-en="<i class=&quot;icon&quot;>≡</i> Business Rules"><i class="icon">≡</i> Règles de Gestion</a>
   </nav>
   <main class="cds--content">
-    <nav class="cds--breadcrumb"><a href="index.html">Accueil</a><span class="sep">/</span><span class="current">Règles de Gestion</span></nav>
-    <h1>Règles de Gestion</h1>
-    <p class="page-lead">14 règles extraites du code source, couvrant la validation des entrées, la sécurité, le routage, les patterns d'architecture et la qualité de service.</p>
+    <nav class="cds--breadcrumb"><a href="index.html" data-en="Home">Accueil</a><span class="sep">/</span><span class="current" data-en="Business Rules">Règles de Gestion</span></nav>
+    <h1 data-en="Business Rules">Règles de Gestion</h1>
+    <p class="page-lead" data-en="14 rules extracted from the source code, covering input validation, security, routing, architectural patterns, and service quality.">14 règles extraites du code source, couvrant la validation des entrées, la sécurité, le routage, les patterns d'architecture et la qualité de service.</p>
 
-    <h2>Validation des données client</h2>
-
-    <div class="rule-card critical">
-      <div class="rule-id">R1 &nbsp;—&nbsp; Nom obligatoire</div>
-      <div class="rule-title">Le nom d'un client ne peut pas être vide ou null</div>
-      <div class="rule-desc">Lors de la création (<code>POST action=create</code>) ou de la mise à jour (<code>POST action=update</code>), si le paramètre <code>name</code> est null, vide ou blanc, l'opération est refusée et l'utilisateur est redirigé avec <code>error=name_required</code>. <br/><strong>Source :</strong> <code>ClientController.createClient()</code> / <code>validateUpdateInput()</code></div>
-    </div>
+    <h2 data-en="Client Data Validation">Validation des données client</h2>
 
     <div class="rule-card critical">
-      <div class="rule-id">R2 &nbsp;—&nbsp; Email obligatoire</div>
-      <div class="rule-title">L'email d'un client ne peut pas être vide ou null</div>
-      <div class="rule-desc">Même mécanique que R1 pour le champ <code>email</code>. Redirection avec <code>error=email_required</code>. Le champ est validé par le type HTML <code>input type="email"</code> côté client (premier niveau), puis contrôlé côté serveur (second niveau obligatoire). <br/><strong>Source :</strong> <code>ClientController.createClient()</code> / <code>validateUpdateInput()</code></div>
+      <div class="rule-id" data-en="R1 &amp;nbsp;—&amp;nbsp; Mandatory Name">R1 &nbsp;—&nbsp; Nom obligatoire</div>
+      <div class="rule-title" data-en="A client's name cannot be empty or null">Le nom d'un client ne peut pas être vide ou null</div>
+      <div class="rule-desc" data-en="When creating (<code>POST action=create</code>) or updating (<code>POST action=update</code>), if the parameter <code>name</code> is null, empty, or blank, the operation is refused and the user is redirected with <code>error=name_required</code>. <br/><strong>Source: </strong> <code>ClientController.createClient()</code> / <code>validateUpdateInput()</code>">Lors de la création (<code>POST action=create</code>) ou de la mise à jour (<code>POST action=update</code>), si le paramètre <code>name</code> est null, vide ou blanc, l'opération est refusée et l'utilisateur est redirigé avec <code>error=name_required</code>. <br/><strong>Source :</strong> <code>ClientController.createClient()</code> / <code>validateUpdateInput()</code></div>
+    </div>
+
+    <div class="rule-card critical">
+      <div class="rule-id" data-en="R2 &amp;nbsp;—&amp;nbsp; Email required">R2 &nbsp;—&nbsp; Email obligatoire</div>
+      <div class="rule-title" data-en="A client's email cannot be empty or null">L'email d'un client ne peut pas être vide ou null</div>
+      <div class="rule-desc" data-en="Same mechanics as R1 for field <code>email</code>. Redirect to <code>error=email_required</code>. The field is validated by HTML type <code>input type=&quot;email&quot;</code> client-side (first level), then checked server-side (second level mandatory). <br/><strong>Source: </strong> <code>ClientController.createClient()</code> / <code>validateUpdateInput()</code>">Même mécanique que R1 pour le champ <code>email</code>. Redirection avec <code>error=email_required</code>. Le champ est validé par le type HTML <code>input type="email"</code> côté client (premier niveau), puis contrôlé côté serveur (second niveau obligatoire). <br/><strong>Source :</strong> <code>ClientController.createClient()</code> / <code>validateUpdateInput()</code></div>
     </div>
 
     <div class="rule-card">
-      <div class="rule-id">R3 &nbsp;—&nbsp; ID de client valide pour consultation / édition / suppression</div>
-      <div class="rule-title">Tout accès à un client individuel exige un ID numérique</div>
-      <div class="rule-desc">Si le paramètre <code>id</code> est absent, vide ou non convertible en <code>Long</code>, la requête est rejetée avec <code>400 Bad Request</code>. Si l'ID est valide mais qu'aucun client ne lui correspond, la réponse est <code>404 Not Found</code>. <br/><strong>Source :</strong> <code>ClientController.viewClient()</code>, <code>editClient()</code>, <code>deleteClient()</code></div>
+      <div class="rule-id" data-en="R3 &amp;nbsp;—&amp;nbsp; Valid client ID for view / edit / delete">R3 &nbsp;—&nbsp; ID de client valide pour consultation / édition / suppression</div>
+      <div class="rule-title" data-en="All access to an individual client requires a numeric ID">Tout accès à un client individuel exige un ID numérique</div>
+      <div class="rule-desc" data-en="If the parameter <code>id</code> is missing, empty, or not convertible to <code>Long</code>, the request is rejected with <code>400 Bad Request</code>. If the ID is valid but no client corresponds to it, the response is <code>404 Not Found</code>. <br/><strong>Source: </strong> <code>ClientController.viewClient()</code>, <code>editClient()</code>, <code>deleteClient()</code>">Si le paramètre <code>id</code> est absent, vide ou non convertible en <code>Long</code>, la requête est rejetée avec <code>400 Bad Request</code>. Si l'ID est valide mais qu'aucun client ne lui correspond, la réponse est <code>404 Not Found</code>. <br/><strong>Source :</strong> <code>ClientController.viewClient()</code>, <code>editClient()</code>, <code>deleteClient()</code></div>
     </div>
 
     <div class="rule-card">
-      <div class="rule-id">R4 &nbsp;—&nbsp; Longueur maximale des champs</div>
-      <div class="rule-title">Les champs nom et email sont limités à 100 caractères</div>
-      <div class="rule-desc">Contrainte HTML <code>maxlength="100"</code> appliquée dans <code>client-form.jsp</code> sur les deux champs. La validation est assurée côté client uniquement dans ce lab. <br/><strong>Source :</strong> <code>client-form.jsp</code></div>
+      <div class="rule-id" data-en="R4 &amp;nbsp;—&amp;nbsp; Maximum field length">R4 &nbsp;—&nbsp; Longueur maximale des champs</div>
+      <div class="rule-title" data-en="The name and email fields are limited to 100 characters">Les champs nom et email sont limités à 100 caractères</div>
+      <div class="rule-desc" data-en="HTML Constraint <code>maxlength=&quot;100&quot;</code> applied in <code>client-form.jsp</code> Validation is ensured only on the client side in this lab. <br/><strong>Source:</strong> <code>client-form.jsp</code>">Contrainte HTML <code>maxlength="100"</code> appliquée dans <code>client-form.jsp</code> sur les deux champs. La validation est assurée côté client uniquement dans ce lab. <br/><strong>Source :</strong> <code>client-form.jsp</code></div>
     </div>
 
-    <h2>Gestion des comptes bancaires</h2>
+    <h2 data-en="Bank Account Management">Gestion des comptes bancaires</h2>
 
     <div class="rule-card">
-      <div class="rule-id">R5 &nbsp;—&nbsp; Types de compte autorisés</div>
-      <div class="rule-title">Un compte est de type CHECKING (courant) ou SAVINGS (épargne)</div>
-      <div class="rule-desc">La propriété <code>type</code> de <code>Account</code> est libre en Java mais la vue <code>client-details.jsp</code> n'affiche les labels localisés que pour <code>CHECKING</code> et <code>SAVINGS</code>. Tout autre type est affiché brut. <br/><strong>Source :</strong> <code>Account.java</code>, <code>client-details.jsp</code></div>
+      <div class="rule-id" data-en="R5 &amp;nbsp;—&amp;nbsp; Account Types Allowed">R5 &nbsp;—&nbsp; Types de compte autorisés</div>
+      <div class="rule-title" data-en="A bank account is of type CHECKING (checking) or SAVINGS (savings)">Un compte est de type CHECKING (courant) ou SAVINGS (épargne)</div>
+      <div class="rule-desc" data-en="The property <code>type</code> of <code>Account</code> is free in Java but the view <code>client-details.jsp</code> only shows localized labels for <code>CHECKING</code> and <code>SAVINGS</code>. Any other type is displayed raw. <br/><strong>Source: </strong>, <code>Account.java</code>, <code>client-details.jsp</code>">La propriété <code>type</code> de <code>Account</code> est libre en Java mais la vue <code>client-details.jsp</code> n'affiche les labels localisés que pour <code>CHECKING</code> et <code>SAVINGS</code>. Tout autre type est affiché brut. <br/><strong>Source :</strong> <code>Account.java</code>, <code>client-details.jsp</code></div>
     </div>
 
     <div class="rule-card">
-      <div class="rule-id">R6 &nbsp;—&nbsp; Débit conditionnel</div>
-      <div class="rule-title">Un retrait n'est autorisé que si le solde est suffisant</div>
-      <div class="rule-desc">La méthode <code>Account.withdraw(amount)</code> renvoie <code>false</code> sans modifier le solde si <code>amount &gt; balance</code>. Elle rejette également les montants négatifs ou nuls. <br/><strong>Source :</strong> <code>Account.withdraw()</code></div>
+      <div class="rule-id" data-en="R6 &amp;nbsp;—&amp;nbsp; Conditional Debit">R6 &nbsp;—&nbsp; Débit conditionnel</div>
+      <div class="rule-title" data-en="A withdrawal is allowed only if the balance is sufficient">Un retrait n'est autorisé que si le solde est suffisant</div>
+      <div class="rule-desc" data-en="The method <code>Account.withdraw(amount)</code> Return <code>false</code> without changing the balance if <code>amount &amp;gt; balance</code>. It also rejects negative or zero amounts. <br/><strong>Source:</strong> <code>Account.withdraw()</code>">La méthode <code>Account.withdraw(amount)</code> renvoie <code>false</code> sans modifier le solde si <code>amount &gt; balance</code>. Elle rejette également les montants négatifs ou nuls. <br/><strong>Source :</strong> <code>Account.withdraw()</code></div>
     </div>
 
     <div class="rule-card success">
-      <div class="rule-id">R7 &nbsp;—&nbsp; Dépôt positif uniquement</div>
-      <div class="rule-title">Un dépôt doit être strictement supérieur à zéro</div>
-      <div class="rule-desc">La méthode <code>Account.deposit(amount)</code> ignore les montants ≤ 0 sans lever d'exception. <br/><strong>Source :</strong> <code>Account.deposit()</code></div>
+      <div class="rule-id" data-en="R7 &amp;nbsp;—&amp;nbsp; Positive Deposit Only">R7 &nbsp;—&nbsp; Dépôt positif uniquement</div>
+      <div class="rule-title" data-en="A repository must be strictly greater than zero">Un dépôt doit être strictement supérieur à zéro</div>
+      <div class="rule-desc" data-en="The method <code>Account.deposit(amount)</code> Ignore amounts ≤ 0 without throwing an exception. <br/><strong>Source:</strong> <code>Account.deposit()</code>">La méthode <code>Account.deposit(amount)</code> ignore les montants ≤ 0 sans lever d'exception. <br/><strong>Source :</strong> <code>Account.deposit()</code></div>
     </div>
 
-    <h2>Sécurité et contrôle d'accès</h2>
+    <h2 data-en="Security and Access Control">Sécurité et contrôle d'accès</h2>
 
     <div class="rule-card critical">
-      <div class="rule-id">R8 &nbsp;—&nbsp; Authentification obligatoire pour les ressources protégées</div>
-      <div class="rule-title">Les URLs /clients/* et /admin/* nécessitent une session authentifiée</div>
-      <div class="rule-desc"><code>AuthenticationFilter</code> vérifie la présence de l'attribut <code>user</code> dans la session HTTP. Si absent, l'URL d'origine est sauvegardée en session (<code>originalUrl</code>) et l'utilisateur est redirigé vers <code>/login</code>. <br/><strong>Source :</strong> <code>AuthenticationFilter.doFilter()</code></div>
+      <div class="rule-id" data-en="R8 &amp;nbsp;—&amp;nbsp; Mandatory authentication for protected resources">R8 &nbsp;—&nbsp; Authentification obligatoire pour les ressources protégées</div>
+      <div class="rule-title" data-en="The URLs /clients/* and /admin/* require an authenticated session.">Les URLs /clients/* et /admin/* nécessitent une session authentifiée</div>
+      <div class="rule-desc" data-en="<code>AuthenticationFilter</code> checks for the presence of attribute <code>user</code> in the HTTP session. If absent, the original URL is saved in session (<code>originalUrl</code>) and the user is redirected to <code>/login</code>. <br/><strong>Source:</strong> <code>AuthenticationFilter.doFilter()</code>"><code>AuthenticationFilter</code> vérifie la présence de l'attribut <code>user</code> dans la session HTTP. Si absent, l'URL d'origine est sauvegardée en session (<code>originalUrl</code>) et l'utilisateur est redirigé vers <code>/login</code>. <br/><strong>Source :</strong> <code>AuthenticationFilter.doFilter()</code></div>
     </div>
 
     <div class="rule-card warning">
-      <div class="rule-id">R9 &nbsp;—&nbsp; CORS restreint aux origines autorisées</div>
-      <div class="rule-title">Seules les origines localhost:3000, localhost:4200, localhost:8080 sont autorisées pour les appels cross-origin</div>
-      <div class="rule-desc"><code>CorsFilter</code> (pattern <code>/api/*</code>) compare l'en-tête <code>Origin</code> à une liste blanche statique. Les origines inconnues n'obtiennent pas les en-têtes CORS mais la requête n'est pas bloquée (pas de reject actif côté filtre). Les requêtes preflight OPTIONS reçoivent un <code>200 OK</code> sans progression dans la chaîne. <br/><strong>Source :</strong> <code>CorsFilter.doFilter()</code></div>
+      <div class="rule-id" data-en="R9 &amp;nbsp;—&amp;nbsp; CORS restricted to allowed origins">R9 &nbsp;—&nbsp; CORS restreint aux origines autorisées</div>
+      <div class="rule-title" data-en="Only origins localhost:3000, localhost:4200, localhost:8080 are allowed for cross-origin calls">Seules les origines localhost:3000, localhost:4200, localhost:8080 sont autorisées pour les appels cross-origin</div>
+      <div class="rule-desc" data-en="<code>CorsFilter</code> (pattern <code>/api/*</code>) compares the header <code>Origin</code> to a static whitelist. Unknown origins do not receive CORS headers but the request is not blocked (no active reject in the filter). Preflight OPTIONS requests receive a <code>200 OK</code> without progress in the chain. <br/><strong>Source: </strong> <code>CorsFilter.doFilter()</code>"><code>CorsFilter</code> (pattern <code>/api/*</code>) compare l'en-tête <code>Origin</code> à une liste blanche statique. Les origines inconnues n'obtiennent pas les en-têtes CORS mais la requête n'est pas bloquée (pas de reject actif côté filtre). Les requêtes preflight OPTIONS reçoivent un <code>200 OK</code> sans progression dans la chaîne. <br/><strong>Source :</strong> <code>CorsFilter.doFilter()</code></div>
     </div>
 
     <div class="rule-card critical">
-      <div class="rule-id">R10 &nbsp;—&nbsp; Suppression contrôlée par feature flag</div>
-      <div class="rule-title">La suppression d'un client est désactivable via configuration</div>
-      <div class="rule-desc">Le paramètre de contexte web <code>feature.client.deletion.enabled</code> (défini dans <code>web.xml</code>) contrôle la disponibilité de l'action <code>delete</code>. Si <code>false</code> : le bouton de suppression est masqué dans la JSP et toute tentative de suppression HTTP retourne <code>403 Forbidden</code>. <br/><strong>Source :</strong> <code>ClientController.deleteClient()</code>, <code>client-list.jsp</code>, <code>client-details.jsp</code></div>
+      <div class="rule-id" data-en="R10 &amp;nbsp;—&amp;nbsp; Feature-Flag Controlled Deletion">R10 &nbsp;—&nbsp; Suppression contrôlée par feature flag</div>
+      <div class="rule-title" data-en="The deletion of a client is disableable via configuration">La suppression d'un client est désactivable via configuration</div>
+      <div class="rule-desc" data-en="The web context parameter <code>feature.client.deletion.enabled</code> (defined in <code>web.xml</code>) controls the availability of the action <code>delete</code>. If <code>false</code>: the delete button is hidden in the JSP and any HTTP delete attempt returns <code>403 Forbidden</code>. <br/><strong>Source: </strong> <code>ClientController.deleteClient()</code>, <code>client-list.jsp</code>, <code>client-details.jsp</code>">Le paramètre de contexte web <code>feature.client.deletion.enabled</code> (défini dans <code>web.xml</code>) contrôle la disponibilité de l'action <code>delete</code>. Si <code>false</code> : le bouton de suppression est masqué dans la JSP et toute tentative de suppression HTTP retourne <code>403 Forbidden</code>. <br/><strong>Source :</strong> <code>ClientController.deleteClient()</code>, <code>client-list.jsp</code>, <code>client-details.jsp</code></div>
     </div>
 
-    <h2>Architecture et patterns</h2>
+    <h2 data-en="Architecture and Patterns">Architecture et patterns</h2>
 
     <div class="rule-card">
       <div class="rule-id">R11 &nbsp;—&nbsp; Pattern PRG (Post-Redirect-Get)</div>
-      <div class="rule-title">Toutes les opérations d'écriture redirigent après leur exécution</div>
-      <div class="rule-desc">Les actions <code>create</code>, <code>update</code> et <code>delete</code> redirigent systématiquement (302) vers une URL en GET après succès. Cela prévient la double soumission lors d'un rafraîchissement de page. <br/><strong>Source :</strong> <code>ClientController.createClient()</code>, <code>updateClient()</code>, <code>deleteClient()</code></div>
+      <div class="rule-title" data-en="All write operations redirect after completion">Toutes les opérations d'écriture redirigent après leur exécution</div>
+      <div class="rule-desc" data-en="The actions <code>create</code>, <code>update</code> and <code>delete</code> automatically redirect (302) to a URL in GET after success. This prevents double submission when refreshing the page. <br/><strong>Source: </strong>, <code>ClientController.createClient()</code>, <code>updateClient()</code>, <code>deleteClient()</code>">Les actions <code>create</code>, <code>update</code> et <code>delete</code> redirigent systématiquement (302) vers une URL en GET après succès. Cela prévient la double soumission lors d'un rafraîchissement de page. <br/><strong>Source :</strong> <code>ClientController.createClient()</code>, <code>updateClient()</code>, <code>deleteClient()</code></div>
     </div>
 
     <div class="rule-card">
-      <div class="rule-id">R12 &nbsp;—&nbsp; Thread-safety du service</div>
-      <div class="rule-title">ClientService est partagé entre tous les threads de requêtes et doit être thread-safe</div>
-      <div class="rule-desc">Une seule instance de <code>ClientService</code> est créée dans <code>ClientController.init()</code> (chargée au démarrage via <code>loadOnStartup=1</code>). Le stockage utilise <code>ConcurrentHashMap</code> et la génération d'ID utilise <code>AtomicLong</code>. <br/><strong>Source :</strong> <code>ClientService.java</code></div>
+      <div class="rule-id" data-en="R12 &amp;nbsp;—&amp;nbsp; Service Thread-safety">R12 &nbsp;—&nbsp; Thread-safety du service</div>
+      <div class="rule-title" data-en="ClientService is shared across all request threads and must be thread-safe">ClientService est partagé entre tous les threads de requêtes et doit être thread-safe</div>
+      <div class="rule-desc" data-en="Only one instance of <code>ClientService</code> is created in <code>ClientController.init()</code> (loaded at startup via <code>loadOnStartup=1</code>). The storage uses <code>ConcurrentHashMap</code> and the ID generation uses <code>AtomicLong</code>. <br/><strong>Source: </strong> <code>ClientService.java</code>">Une seule instance de <code>ClientService</code> est créée dans <code>ClientController.init()</code> (chargée au démarrage via <code>loadOnStartup=1</code>). Le stockage utilise <code>ConcurrentHashMap</code> et la génération d'ID utilise <code>AtomicLong</code>. <br/><strong>Source :</strong> <code>ClientService.java</code></div>
     </div>
 
-    <h2>Qualité de service</h2>
+    <h2 data-en="Service Level Agreement">Qualité de service</h2>
 
     <div class="rule-card warning">
-      <div class="rule-id">R13 &nbsp;—&nbsp; Alerte sur les requêtes lentes</div>
-      <div class="rule-title">Toute requête dont le traitement dépasse 1 seconde doit déclencher un avertissement</div>
-      <div class="rule-desc"><code>LoggingFilter</code> mesure le temps de traitement de chaque requête. Si la durée dépasse 1000 ms, un message d'avertissement est ajouté au log de la réponse. <br/><strong>Source :</strong> <code>LoggingFilter.logResponse()</code></div>
+      <div class="rule-id" data-en="R13 &amp;nbsp;—&amp;nbsp; Alert on Slow Queries">R13 &nbsp;—&nbsp; Alerte sur les requêtes lentes</div>
+      <div class="rule-title" data-en="Any request whose processing exceeds 1 second must trigger a warning">Toute requête dont le traitement dépasse 1 seconde doit déclencher un avertissement</div>
+      <div class="rule-desc" data-en="<code>LoggingFilter</code> Measure the time of each request. If the duration exceeds 1000 ms, a warning message is added to the response log. <br/><strong>Source:</strong> <code>LoggingFilter.logResponse()</code>"><code>LoggingFilter</code> mesure le temps de traitement de chaque requête. Si la durée dépasse 1000 ms, un message d'avertissement est ajouté au log de la réponse. <br/><strong>Source :</strong> <code>LoggingFilter.logResponse()</code></div>
     </div>
 
     <div class="rule-card success">
-      <div class="rule-id">R14 &nbsp;—&nbsp; Compression automatique des réponses textuelles</div>
-      <div class="rule-title">Les réponses textuelles de plus de 1 Ko sont compressées en GZIP si le client le supporte</div>
-      <div class="rule-desc"><code>CompressionFilter</code> capture les réponses via un <code>HttpServletResponseWrapper</code>. Si le client envoie <code>Accept-Encoding: gzip</code> et si la réponse est de type textuel (HTML, CSS, JS, JSON, XML…) et de taille supérieure à 1024 octets, le contenu est compressé GZIP avant envoi. L'en-tête <code>Content-Encoding: gzip</code> est positionné. <br/><strong>Source :</strong> <code>CompressionFilter.doFilter()</code></div>
+      <div class="rule-id" data-en="R14 &amp;nbsp;—&amp;nbsp; Automatic Compression of Text Responses">R14 &nbsp;—&nbsp; Compression automatique des réponses textuelles</div>
+      <div class="rule-title" data-en="Text responses larger than 1 KB are compressed with GZIP if the client supports it">Les réponses textuelles de plus de 1 Ko sont compressées en GZIP si le client le supporte</div>
+      <div class="rule-desc" data-en="<code>CompressionFilter</code> capture the responses via a <code>HttpServletResponseWrapper</code>. If the client sends <code>Accept-Encoding: gzip</code> If the response is textual (HTML, CSS, JS, JSON, XML) and larger than 1024 bytes, the content is compressed with GZIP before sending. The header <code>Content-Encoding: gzip</code> is positioned. <br/><strong>Source:</strong> <code>CompressionFilter.doFilter()</code>"><code>CompressionFilter</code> capture les réponses via un <code>HttpServletResponseWrapper</code>. Si le client envoie <code>Accept-Encoding: gzip</code> et si la réponse est de type textuel (HTML, CSS, JS, JSON, XML…) et de taille supérieure à 1024 octets, le contenu est compressé GZIP avant envoi. L'en-tête <code>Content-Encoding: gzip</code> est positionné. <br/><strong>Source :</strong> <code>CompressionFilter.doFilter()</code></div>
     </div>
 
     <hr class="cds--divider"/>
     <div class="cds--data-table-container">
       <table class="cds--data-table">
-        <thead><tr><th>Règle</th><th>Catégorie</th><th>Niveau</th><th>Mécanisme Jakarta EE</th></tr></thead>
+        <thead><tr><th data-en="Rule">Règle</th><th data-en="Category">Catégorie</th><th data-en="Level">Niveau</th><th data-en="Jakarta EE Mechanism">Mécanisme Jakarta EE</th></tr></thead>
         <tbody>
-          <tr><td>R1, R2</td><td>Validation entrées</td><td>Critique</td><td>Vérification manuelle côté Servlet</td></tr>
-          <tr><td>R3</td><td>Validation entrées</td><td>Standard</td><td>Parsing + <code>404/400</code> HTTP</td></tr>
-          <tr><td>R4</td><td>Validation entrées</td><td>Standard</td><td>Contrainte HTML <code>maxlength</code></td></tr>
-          <tr><td>R5</td><td>Métier</td><td>Standard</td><td>Énumération implicite via affichage JSP</td></tr>
-          <tr><td>R6, R7</td><td>Métier</td><td>Standard</td><td>Méthodes métier du modèle <code>Account</code></td></tr>
-          <tr><td>R8</td><td>Sécurité</td><td>Critique</td><td><code>@WebFilter</code> + gestion de session HTTP</td></tr>
-          <tr><td>R9</td><td>Sécurité</td><td>Avertissement</td><td><code>@WebFilter</code> CORS headers</td></tr>
-          <tr><td>R10</td><td>Sécurité</td><td>Critique</td><td>Feature flag <code>context-param</code> + <code>403 Forbidden</code></td></tr>
+          <tr><td>R1, R2</td><td data-en="Input Validation">Validation entrées</td><td data-en="Review">Critique</td><td data-en="Manual Verification on Servlet Side">Vérification manuelle côté Servlet</td></tr>
+          <tr><td>R3</td><td data-en="Input Validation">Validation entrées</td><td>Standard</td><td>Parsing + <code>404/400</code> HTTP</td></tr>
+          <tr><td>R4</td><td data-en="Input Validation">Validation entrées</td><td>Standard</td><td data-en="HTML Constraint <code>maxlength</code>">Contrainte HTML <code>maxlength</code></td></tr>
+          <tr><td>R5</td><td data-en="Business">Métier</td><td>Standard</td><td data-en="Implicit Enumeration via JSP Display">Énumération implicite via affichage JSP</td></tr>
+          <tr><td>R6, R7</td><td data-en="Business">Métier</td><td>Standard</td><td data-en="Business methods of model <code>Account</code>">Méthodes métier du modèle <code>Account</code></td></tr>
+          <tr><td>R8</td><td data-en="Security">Sécurité</td><td data-en="Review">Critique</td><td data-en="<code>@WebFilter</code> + HTTP Session Management"><code>@WebFilter</code> + gestion de session HTTP</td></tr>
+          <tr><td>R9</td><td data-en="Security">Sécurité</td><td data-en="Warning">Avertissement</td><td><code>@WebFilter</code> CORS headers</td></tr>
+          <tr><td>R10</td><td data-en="Security">Sécurité</td><td data-en="Review">Critique</td><td>Feature flag <code>context-param</code> + <code>403 Forbidden</code></td></tr>
           <tr><td>R11</td><td>Architecture</td><td>Standard</td><td>Pattern PRG — <code>sendRedirect()</code></td></tr>
           <tr><td>R12</td><td>Architecture</td><td>Standard</td><td><code>ConcurrentHashMap</code> + <code>AtomicLong</code></td></tr>
-          <tr><td>R13</td><td>Qualité de service</td><td>Avertissement</td><td><code>@WebFilter</code> + mesure <code>System.currentTimeMillis()</code></td></tr>
-          <tr><td>R14</td><td>Qualité de service</td><td>Standard</td><td><code>@WebFilter</code> + <code>GZIPOutputStream</code></td></tr>
+          <tr><td>R13</td><td data-en="Service Level Agreement">Qualité de service</td><td data-en="Warning">Avertissement</td><td data-en="<code>@WebFilter</code> + Measure <code>System.currentTimeMillis()</code>"><code>@WebFilter</code> + mesure <code>System.currentTimeMillis()</code></td></tr>
+          <tr><td>R14</td><td data-en="Service Level Agreement">Qualité de service</td><td>Standard</td><td><code>@WebFilter</code> + <code>GZIPOutputStream</code></td></tr>
         </tbody>
       </table>
     </div>
   </main>
 </div>
 <footer class="cds--footer">Made with IBM Bob</footer>
+<script src="assets/lang-toggle.js"></script>
 </body>
 </html>

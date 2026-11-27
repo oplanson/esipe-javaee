@@ -4,28 +4,34 @@
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-  <title>Architecture Fonctionnelle — Banking JMS App</title>
+  <title data-en="Functional Architecture — Banking JMS App">Architecture Fonctionnelle — Banking JMS App</title>
   <link rel="stylesheet" href="assets/carbon.css"/>
+  <link rel="stylesheet" href="assets/lang-toggle.css"/>
 </head>
 <body>
 <header class="cds--header">
-  <a class="cds--header__name" href="index.html">Banking JMS Application<span>Documentation Technique — Lab 05B</span></a>
+  <a class="cds--header__name" href="index.html" data-en="Banking JMS Application<span>Technical Documentation — Lab 05B</span>">Banking JMS Application<span>Documentation Technique — Lab 05B</span></a>
+  <div class="lang-toggle" id="lang-toggle" role="group" aria-label="Language / Langue">
+    <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+    <span class="sep">|</span>
+    <button type="button" data-set-lang="fr" aria-pressed="true" class="active">FR</button>
+  </div>
 </header>
 <div class="cds--shell">
-  <nav class="cds--side-nav" aria-label="Navigation principale">
+  <nav data-aria-label-en="Main Navigation" class="cds--side-nav" aria-label="Navigation principale">
     <p class="cds--side-nav__section-title">Documentation</p>
-    <a class="cds--side-nav__link" href="index.html"><i class="icon">⊙</i> Vue d'ensemble</a>
-    <a class="cds--side-nav__link active" href="functional.html"><i class="icon">⊞</i> Architecture Fonctionnelle</a>
-    <a class="cds--side-nav__link" href="technical.html"><i class="icon">⊟</i> Architecture Technique</a>
-    <a class="cds--side-nav__link" href="sequences.html"><i class="icon">⇄</i> Diagrammes de Séquences</a>
-    <a class="cds--side-nav__link" href="rules.html"><i class="icon">≡</i> Règles de Gestion</a>
+    <a class="cds--side-nav__link" href="index.html" data-en="<i class=&quot;icon&quot;>⊙</i> Overview"><i class="icon">⊙</i> Vue d'ensemble</a>
+    <a class="cds--side-nav__link active" href="functional.html" data-en="<i class=&quot;icon&quot;>⊞</i> Functional Architecture"><i class="icon">⊞</i> Architecture Fonctionnelle</a>
+    <a class="cds--side-nav__link" href="technical.html" data-en="<i class=&quot;icon&quot;>⊟</i> Technical Architecture"><i class="icon">⊟</i> Architecture Technique</a>
+    <a class="cds--side-nav__link" href="sequences.html" data-en="<i class=&quot;icon&quot;>⇄</i> Sequence Diagrams"><i class="icon">⇄</i> Diagrammes de Séquences</a>
+    <a class="cds--side-nav__link" href="rules.html" data-en="<i class=&quot;icon&quot;>≡</i> Business Rules"><i class="icon">≡</i> Règles de Gestion</a>
   </nav>
   <main class="cds--content">
-    <nav class="cds--breadcrumb"><a href="index.html">Accueil</a><span class="sep">/</span><span class="current">Architecture Fonctionnelle</span></nav>
-    <h1>Architecture Fonctionnelle</h1>
-    <p class="page-lead">L'application est organisée en quatre domaines fonctionnels : production de messages, consommateurs MDB, persistance d'audit et interface de test HTTP. Le diagramme ci-dessous représente le flux complet des messages JMS.</p>
+    <nav class="cds--breadcrumb"><a href="index.html" data-en="Home">Accueil</a><span class="sep">/</span><span class="current" data-en="Functional Architecture">Architecture Fonctionnelle</span></nav>
+    <h1 data-en="Functional Architecture">Architecture Fonctionnelle</h1>
+    <p class="page-lead" data-en="The application is organized into four functional domains: message production, MDB consumers, audit persistence, and HTTP test interface. The diagram below represents the complete JMS message flow.">L'application est organisée en quatre domaines fonctionnels : production de messages, consommateurs MDB, persistance d'audit et interface de test HTTP. Le diagramme ci-dessous représente le flux complet des messages JMS.</p>
 
-    <h2>Diagramme de flux JMS</h2>
+    <h2 data-en="JMS Flowchart">Diagramme de flux JMS</h2>
     <div class="arch-box">
       <svg viewBox="0 0 860 420" xmlns="http://www.w3.org/2000/svg" font-family="IBM Plex Sans,Arial,sans-serif" font-size="11">
         <defs>
@@ -44,7 +50,7 @@
         <rect x="10" y="180" width="130" height="46" rx="4" fill="#d0e2ff" stroke="#0043ce"/>
         <text x="75" y="199" text-anchor="middle" font-weight="700" fill="#0043ce">MessagingTest</text>
         <text x="75" y="214" text-anchor="middle" fill="#0043ce">Servlet</text>
-        <text x="75" y="227" text-anchor="middle" font-size="9" fill="#525252">@WebServlet /test-messaging</text>
+        <text x="75" y="227" text-anchor="middle" font-size="9" fill="#525252" data-en="@ServletMapping /test-messaging">@WebServlet /test-messaging</text>
 
         <!-- Arrow: Servlet → Producer -->
         <line x1="140" y1="203" x2="188" y2="203" stroke="#0f62fe" stroke-width="2" marker-end="url(#arr)"/>
@@ -129,95 +135,96 @@
 
         <!-- Legend -->
         <rect x="10" y="10" width="200" height="80" rx="3" fill="#f4f4f4" stroke="#e0e0e0"/>
-        <text x="20" y="28" font-weight="700" fill="#161616" font-size="10">Légende</text>
+        <text x="20" y="28" font-weight="700" fill="#161616" font-size="10" data-en="Legend">Légende</text>
         <line x1="20" y1="42" x2="60" y2="42" stroke="#0f62fe" stroke-width="2" marker-end="url(#arr)"/>
-        <text x="68" y="46" fill="#525252" font-size="10">Envoi synchrone (Producer)</text>
+        <text x="68" y="46" fill="#525252" font-size="10" data-en="Synchronous Send (Producer)">Envoi synchrone (Producer)</text>
         <line x1="20" y1="58" x2="60" y2="58" stroke="#198038" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#arr-async)"/>
-        <text x="68" y="62" fill="#525252" font-size="10">Consommation async (MDB)</text>
+        <text x="68" y="62" fill="#525252" font-size="10" data-en="Asynchronous Consumption (MDB)">Consommation async (MDB)</text>
         <line x1="20" y1="74" x2="60" y2="74" stroke="#da1e28" stroke-width="1.5" stroke-dasharray="4,2" marker-end="url(#arr-err)"/>
-        <text x="68" y="78" fill="#525252" font-size="10">Erreur → Dead Letter</text>
+        <text x="68" y="78" fill="#525252" font-size="10" data-en="Error → Dead Letter">Erreur → Dead Letter</text>
       </svg>
     </div>
 
-    <h2>Domaine 1 — Production de messages</h2>
+    <h2 data-en="Domain 1 — Message Production">Domaine 1 — Production de messages</h2>
     <div class="cds--data-table-container">
       <table class="cds--data-table">
-        <thead><tr><th>Composant</th><th>Type</th><th>Responsabilité</th></tr></thead>
+        <thead><tr><th data-en="Component">Composant</th><th>Type</th><th data-en="Responsibility">Responsabilité</th></tr></thead>
         <tbody>
           <tr>
             <td><code>TransactionEventProducer</code></td>
             <td><span class="cds--tag cds--tag--purple">@ApplicationScoped</span></td>
-            <td>Produit des <code>TextMessage</code> JSON vers <code>transactionQueue</code> avec priorité différenciée (TRANSFER=7, WITHDRAWAL=6, DEPOSIT=5). Publie les événements d'audit sur <code>auditTopic</code>. Envoie les notifications e-mail vers <code>emailQueue</code> avec la propriété <code>notificationType='EMAIL'</code>. Injecte un <code>JMSContext</code> via <code>@JMSConnectionFactory("jms/connectionFactory")</code>.</td>
+            <td data-en="Product from <code>TextMessage</code> JSON to <code>transactionQueue</code> with differentiated priority (TRANSFER=7, WITHDRAWAL=6, DEPOSIT=5). Publishes audit events to <code>auditTopic</code>. Sends email notifications to <code>emailQueue</code> with property <code>notificationType='EMAIL'</code>. Injects a <code>JMSContext</code> via <code>@JMSConnectionFactory(&quot;jms/connectionFactory&quot;)</code>.">Produit des <code>TextMessage</code> JSON vers <code>transactionQueue</code> avec priorité différenciée (TRANSFER=7, WITHDRAWAL=6, DEPOSIT=5). Publie les événements d'audit sur <code>auditTopic</code>. Envoie les notifications e-mail vers <code>emailQueue</code> avec la propriété <code>notificationType='EMAIL'</code>. Injecte un <code>JMSContext</code> via <code>@JMSConnectionFactory("jms/connectionFactory")</code>.</td>
           </tr>
         </tbody>
       </table>
     </div>
 
-    <h2>Domaine 2 — Consommateurs MDB</h2>
+    <h2 data-en="Domaine 2 — Consumer MDB">Domaine 2 — Consommateurs MDB</h2>
     <div class="cds--data-table-container">
       <table class="cds--data-table">
-        <thead><tr><th>Composant</th><th>Destination</th><th>Responsabilité</th></tr></thead>
+        <thead><tr><th data-en="Component">Composant</th><th>Destination</th><th data-en="Responsibility">Responsabilité</th></tr></thead>
         <tbody>
           <tr>
             <td><code>TransactionEventMDB</code></td>
             <td><span class="cds--tag cds--tag--green">transactionQueue</span></td>
-            <td>Consomme les événements de transaction (DEPOSIT, WITHDRAWAL, TRANSFER). Valide la propriété <code>messageFormat='JSON'</code>, désérialise le payload JSON, simule un traitement de 100 ms puis journalise le résultat. Concurrence : 10 instances.</td>
+            <td data-en="Consume transaction events (DEPOSIT, WITHDRAWAL, TRANSFER). Validate property <code>messageFormat='JSON'</code>, deserialize JSON payload, simulate 100 ms processing, then log result. Concurrency: 10 instances.">Consomme les événements de transaction (DEPOSIT, WITHDRAWAL, TRANSFER). Valide la propriété <code>messageFormat='JSON'</code>, désérialise le payload JSON, simule un traitement de 100 ms puis journalise le résultat. Concurrence : 10 instances.</td>
           </tr>
           <tr>
             <td><code>EmailNotificationMDB</code></td>
             <td><span class="cds--tag cds--tag--warm">emailQueue</span></td>
-            <td>Consomme uniquement les messages dont le sélecteur <code>notificationType='EMAIL'</code> est vrai. Délègue l'envoi à <code>EmailService</code>. Concurrence : 5 instances.</td>
+            <td data-en="Consume only messages where selector <code>notificationType='EMAIL'</code> is true. Delegation to <code>EmailService</code>. Concurrency: 5 instances.">Consomme uniquement les messages dont le sélecteur <code>notificationType='EMAIL'</code> est vrai. Délègue l'envoi à <code>EmailService</code>. Concurrence : 5 instances.</td>
           </tr>
           <tr>
             <td><code>AuditLoggingMDB</code></td>
-            <td><span class="cds--tag cds--tag--teal">auditTopic (durable)</span></td>
-            <td>Abonné durable au topic d'audit (<code>clientId=AuditClient</code>, <code>subscriptionName=AuditSubscription</code>). Crée et persiste une entité <code>AuditLog</code> via JPA à chaque message reçu. Concurrence : 3 instances.</td>
+            <td data-en="<span class=&quot;cds--tag cds--tag--teal&quot;>auditTopic (persistent)</span>"><span class="cds--tag cds--tag--teal">auditTopic (durable)</span></td>
+            <td data-en="Subscribed to the audit topic (<code>clientId=AuditClient</code>, <code>subscriptionName=AuditSubscription</code>). Creates and persists a <code>AuditLog</code> entity via JPA for each received message. Concurrency: 3 instances.">Abonné durable au topic d'audit (<code>clientId=AuditClient</code>, <code>subscriptionName=AuditSubscription</code>). Crée et persiste une entité <code>AuditLog</code> via JPA à chaque message reçu. Concurrence : 3 instances.</td>
           </tr>
           <tr>
             <td><code>DeadLetterQueueMDB</code></td>
             <td><span class="cds--tag cds--tag--red">deadLetterQueue</span></td>
-            <td>Capture les messages non traitables après épuisement des tentatives. Rejette explicitement les <code>ObjectMessage</code> (protection CVE-2015-7501). Persiste une entité <code>FailedMessage</code> en base de données. Concurrence : 2 instances.</td>
+            <td data-en="Capture messages not handled after retry exhaustion. Explicitly rejects <code>ObjectMessage</code> (CVE-2015-7501 protection). Persists entity <code>FailedMessage</code> in database. Concurrency: 2 instances.">Capture les messages non traitables après épuisement des tentatives. Rejette explicitement les <code>ObjectMessage</code> (protection CVE-2015-7501). Persiste une entité <code>FailedMessage</code> en base de données. Concurrence : 2 instances.</td>
           </tr>
         </tbody>
       </table>
     </div>
 
-    <h2>Domaine 3 — Persistance d'audit</h2>
+    <h2 data-en="Domaine 3 — Audit Persistence">Domaine 3 — Persistance d'audit</h2>
     <div class="cds--data-table-container">
       <table class="cds--data-table">
-        <thead><tr><th>Entité JPA</th><th>Table</th><th>Responsabilité</th></tr></thead>
+        <thead><tr><th data-en="JPA Entity">Entité JPA</th><th>Table</th><th data-en="Responsibility">Responsabilité</th></tr></thead>
         <tbody>
           <tr>
             <td><code>AuditLog</code></td>
             <td><code>audit_logs</code></td>
-            <td>Enregistre chaque événement d'audit : type de transaction, identifiant de compte, statut, horodatage. Champ <code>createdAt</code> immutable, défini une seule fois par <code>@PrePersist</code>. Persisté par <code>AuditLoggingMDB</code> via <code>EntityManager</code> (EclipseLink).</td>
+            <td data-en="Record each audit event: transaction type, account ID, status, timestamp. Field <code>createdAt</code> immutable, defined once per <code>@PrePersist</code>. Persisted by <code>AuditLoggingMDB</code> via <code>EntityManager</code> (EclipseLink).">Enregistre chaque événement d'audit : type de transaction, identifiant de compte, statut, horodatage. Champ <code>createdAt</code> immutable, défini une seule fois par <code>@PrePersist</code>. Persisté par <code>AuditLoggingMDB</code> via <code>EntityManager</code> (EclipseLink).</td>
           </tr>
           <tr>
             <td><code>FailedMessage</code></td>
             <td><code>failed_messages</code></td>
-            <td>Capture les messages en erreur : payload original, type de message, cause de l'échec, nombre de tentatives, horodatage. Persisté par <code>DeadLetterQueueMDB</code>.</td>
+            <td data-en="Capture the error messages: original payload, message type, failure cause, number of attempts, timestamp. Persisted by <code>DeadLetterQueueMDB</code>.">Capture les messages en erreur : payload original, type de message, cause de l'échec, nombre de tentatives, horodatage. Persisté par <code>DeadLetterQueueMDB</code>.</td>
           </tr>
         </tbody>
       </table>
     </div>
 
-    <h2>Domaine 4 — Interface de test HTTP</h2>
+    <h2 data-en="Domain 4 — HTTP Test Interface">Domaine 4 — Interface de test HTTP</h2>
     <div class="cds--data-table-container">
       <table class="cds--data-table">
-        <thead><tr><th>Endpoint</th><th>Méthode</th><th>Action déclenchée</th></tr></thead>
+        <thead><tr><th>Endpoint</th><th data-en="Method">Méthode</th><th data-en="Action Triggered">Action déclenchée</th></tr></thead>
         <tbody>
-          <tr><td><code>/test-messaging/deposit</code></td><td>GET</td><td>Envoie un événement DEPOSIT sur <code>transactionQueue</code> (priorité 5)</td></tr>
-          <tr><td><code>/test-messaging/withdrawal</code></td><td>GET</td><td>Envoie un événement WITHDRAWAL sur <code>transactionQueue</code> (priorité 6)</td></tr>
-          <tr><td><code>/test-messaging/transfer</code></td><td>GET</td><td>Envoie un événement TRANSFER sur <code>transactionQueue</code> (priorité 7)</td></tr>
-          <tr><td><code>/test-messaging/email</code></td><td>GET</td><td>Envoie une notification e-mail vers <code>emailQueue</code> avec <code>notificationType='EMAIL'</code></td></tr>
-          <tr><td><code>/test-messaging/audit</code></td><td>GET</td><td>Publie un événement d'audit sur <code>auditTopic</code></td></tr>
-          <tr><td><code>/test-messaging/all</code></td><td>GET</td><td>Déclenche les 5 types de messages en une seule requête</td></tr>
-          <tr><td><code>/test-messaging/batch</code></td><td>GET</td><td>Envoie 10 messages en séquence pour tests de charge</td></tr>
+          <tr><td><code>/test-messaging/deposit</code></td><td>GET</td><td data-en="Send an event DEPOSIT on <code>transactionQueue</code> (priority 5)">Envoie un événement DEPOSIT sur <code>transactionQueue</code> (priorité 5)</td></tr>
+          <tr><td><code>/test-messaging/withdrawal</code></td><td>GET</td><td data-en="Send an event WITHDRAWAL on <code>transactionQueue</code> (priority 6)">Envoie un événement WITHDRAWAL sur <code>transactionQueue</code> (priorité 6)</td></tr>
+          <tr><td><code>/test-messaging/transfer</code></td><td>GET</td><td data-en="Send an event TRANSFER to <code>transactionQueue</code> (priority 7)">Envoie un événement TRANSFER sur <code>transactionQueue</code> (priorité 7)</td></tr>
+          <tr><td><code>/test-messaging/email</code></td><td>GET</td><td data-en="Send an email notification to <code>emailQueue</code> with <code>notificationType='EMAIL'</code>">Envoie une notification e-mail vers <code>emailQueue</code> avec <code>notificationType='EMAIL'</code></td></tr>
+          <tr><td><code>/test-messaging/audit</code></td><td>GET</td><td data-en="Publish an audit event on <code>auditTopic</code>">Publie un événement d'audit sur <code>auditTopic</code></td></tr>
+          <tr><td><code>/test-messaging/all</code></td><td>GET</td><td data-en="Trigger the 5 types of messages in a single request">Déclenche les 5 types de messages en une seule requête</td></tr>
+          <tr><td><code>/test-messaging/batch</code></td><td>GET</td><td data-en="Send 10 messages in sequence for load testing">Envoie 10 messages en séquence pour tests de charge</td></tr>
         </tbody>
       </table>
     </div>
   </main>
 </div>
 <footer class="cds--footer">Made with IBM Bob &nbsp;|&nbsp; Banking JMS Application — Lab 05B &nbsp;|&nbsp; Jakarta EE 10 &amp; JMS 3.1</footer>
+<script src="assets/lang-toggle.js"></script>
 </body>
 </html>

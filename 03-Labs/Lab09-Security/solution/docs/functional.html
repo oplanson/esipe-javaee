@@ -4,10 +4,11 @@
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Bank Security — Lab 09 | Architecture Fonctionnelle</title>
+  <title data-en="Bank Security — Lab 09 | Functional Architecture">Bank Security — Lab 09 | Architecture Fonctionnelle</title>
   <link rel="stylesheet" href="assets/carbon.css"/>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;600&family=IBM+Plex+Mono&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="assets/lang-toggle.css"/>
 </head>
 <body>
 
@@ -19,34 +20,39 @@
   </a>
   <span class="cds--header__divider">|</span>
   <span style="font-size:.75rem;color:#8d8d8d;">Jakarta EE 10 · MicroProfile 6.1 · Open Liberty 24.0.0.1</span>
+  <div class="lang-toggle" id="lang-toggle" role="group" aria-label="Language / Langue">
+    <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+    <span class="sep">|</span>
+    <button type="button" data-set-lang="fr" aria-pressed="true" class="active">FR</button>
+  </div>
 </header>
 
 <div class="cds--shell">
-  <nav class="cds--side-nav" aria-label="Navigation principale">
+  <nav data-aria-label-en="Main Navigation" class="cds--side-nav" aria-label="Navigation principale">
     <p class="cds--side-nav__section-title">Documentation</p>
-    <a class="cds--side-nav__link" href="index.html"><i class="icon">🏠</i> Vue d'ensemble</a>
-    <a class="cds--side-nav__link active" href="functional.html"><i class="icon">⚙️</i> Architecture Fonctionnelle</a>
-    <a class="cds--side-nav__link" href="technical.html"><i class="icon">🏗️</i> Architecture Technique</a>
-    <a class="cds--side-nav__link" href="sequences.html"><i class="icon">🔄</i> Diagrammes de Séquence</a>
-    <a class="cds--side-nav__link" href="rules.html"><i class="icon">📋</i> Règles de Sécurité</a>
+    <a class="cds--side-nav__link" href="index.html" data-en="<i class=&quot;icon&quot;>🏠</i> Overview"><i class="icon">🏠</i> Vue d'ensemble</a>
+    <a class="cds--side-nav__link active" href="functional.html" data-en="<i class=&quot;icon&quot;>⚙️</i> Functional Architecture"><i class="icon">⚙️</i> Architecture Fonctionnelle</a>
+    <a class="cds--side-nav__link" href="technical.html" data-en="<i class=&quot;icon&quot;>🏗️</i> Technical Architecture"><i class="icon">🏗️</i> Architecture Technique</a>
+    <a class="cds--side-nav__link" href="sequences.html" data-en="<i class=&quot;icon&quot;>🔄</i> Sequence Diagrams"><i class="icon">🔄</i> Diagrammes de Séquence</a>
+    <a class="cds--side-nav__link" href="rules.html" data-en="<i class=&quot;icon&quot;>📋</i> Security Rules"><i class="icon">📋</i> Règles de Sécurité</a>
   </nav>
 
   <main class="cds--content">
     <nav class="cds--breadcrumb">
-      <a href="index.html">Vue d'ensemble</a>
+      <a href="index.html" data-en="Overview">Vue d'ensemble</a>
       <span class="sep">/</span>
-      <span class="current">Architecture Fonctionnelle</span>
+      <span class="current" data-en="Functional Architecture">Architecture Fonctionnelle</span>
     </nav>
 
-    <h1>Architecture Fonctionnelle</h1>
-    <p class="page-lead">
+    <h1 data-en="Functional Architecture">Architecture Fonctionnelle</h1>
+    <p class="page-lead" data-en="Five functional domains cover the entire security of the application: JWT authentication, persistent identity store, declarative and programmatic RBAC authorization, comprehensive audit trail, and HTTP security filters.">
       Cinq domaines fonctionnels couvrent l'ensemble de la sécurité de l'application :
       authentification JWT, magasin d'identité persistant, autorisation RBAC déclarative et programmatique,
       piste d'audit complète et filtres de sécurité HTTP.
     </p>
 
     <!-- ── Flux global SVG ── -->
-    <h2>Flux de traitement d'une requête</h2>
+    <h2 data-en="Request Processing Flow">Flux de traitement d'une requête</h2>
     <div class="arch-box">
       <svg viewBox="0 0 860 110" xmlns="http://www.w3.org/2000/svg" font-family="IBM Plex Sans,Arial,sans-serif" font-size="11" width="100%">
         <!-- Boxes -->
@@ -58,7 +64,7 @@
         <rect x="684" y="30" width="86"  height="48" rx="3" fill="#ffd7d9" stroke="#da1e28" stroke-width="1.2"/>
         <rect x="794" y="30" width="60"  height="48" rx="3" fill="#d9fbfb" stroke="#004144" stroke-width="1.2"/>
         <!-- Labels -->
-        <text x="49"  y="51" text-anchor="middle" fill="#0043ce" font-weight="600">Requête</text>
+        <text x="49"  y="51" text-anchor="middle" fill="#0043ce" font-weight="600" data-en="Query">Requête</text>
         <text x="49"  y="66" text-anchor="middle" fill="#0043ce">HTTP</text>
         <text x="183" y="48" text-anchor="middle" fill="#491d8b" font-weight="600">CorsFilter</text>
         <text x="183" y="63" text-anchor="middle" fill="#491d8b">+ SecurityHeaders</text>
@@ -90,20 +96,20 @@
     </div>
 
     <!-- ── Domaine 1 ── -->
-    <h2>Domaine 1 — Authentification</h2>
+    <h2 data-en="Domain 1 — Authentication">Domaine 1 — Authentification</h2>
     <div class="tile-grid">
       <div class="cds--tile">
         <h3>JwtAuthenticationMechanism</h3>
-        <div class="tag-stack" style="margin-top:0;margin-bottom:.75rem;">
+        <div class="tag-stack" style="margin-top:0;margin-bottom:.75rem;" data-en="@ApplicationScoped <span class=&quot;cds--tag cds--tag--purple&quot;>@ApplicationScoped </span> <span class=&quot;cds--tag cds--tag--blue&quot;>HttpAuthenticationMechanism </span>">
           <span class="cds--tag cds--tag--purple">@ApplicationScoped</span>
           <span class="cds--tag cds--tag--blue">HttpAuthenticationMechanism</span>
         </div>
         <ul>
-          <li>Intercepte <strong>toutes</strong> les requêtes entrantes</li>
-          <li>Extrait l'en-tête <code>Authorization: Bearer &lt;token&gt;</code></li>
-          <li>Délègue la validation à <code>JwtService.parseToken()</code></li>
-          <li>Appelle <code>DatabaseIdentityStore.validate()</code> si nécessaire</li>
-          <li>Peuple le <code>SecurityContext</code> (principal + rôles)</li>
+          <li data-en="Intercept <strong> all </strong> incoming requests">Intercepte <strong>toutes</strong> les requêtes entrantes</li>
+          <li data-en="Extract header <code>Authorization: Bearer &amp;lt;token&amp;gt;</code>">Extrait l'en-tête <code>Authorization: Bearer &lt;token&gt;</code></li>
+          <li data-en="Delegate validation to <code>JwtService.parseToken()</code>">Délègue la validation à <code>JwtService.parseToken()</code></li>
+          <li data-en="Call <code>DatabaseIdentityStore.validate()</code> if necessary">Appelle <code>DatabaseIdentityStore.validate()</code> si nécessaire</li>
+          <li data-en="People the <code>SecurityContext</code> (main + roles)">Peuple le <code>SecurityContext</code> (principal + rôles)</li>
         </ul>
       </div>
       <div class="cds--tile">
@@ -113,11 +119,11 @@
           <span class="cds--tag cds--tag--teal">@ApplicationScoped</span>
         </div>
         <ul>
-          <li>Génère des tokens signés HS256 avec secret ≥ 256 bits</li>
-          <li>Claims : <code>sub</code> (username), <code>roles</code>, <code>iss</code>, <code>iat</code>, <code>exp</code></li>
-          <li>Expiration configurable — valeur par défaut : <strong>24 h</strong></li>
-          <li>Méthodes : <code>generateToken()</code>, <code>validateToken()</code>, <code>parseToken()</code></li>
-          <li>Valide simultanément la signature ET l'expiration</li>
+          <li data-en="Generate HS256 signed tokens with secret ≥ 256 bits">Génère des tokens signés HS256 avec secret ≥ 256 bits</li>
+          <li data-en="Claims: <code>sub</code> (username), <code>roles</code>, <code>iss</code>, <code>iat</code>, <code>exp</code>">Claims : <code>sub</code> (username), <code>roles</code>, <code>iss</code>, <code>iat</code>, <code>exp</code></li>
+          <li data-en="Configurable expiration — default value: <strong>24 h</strong>">Expiration configurable — valeur par défaut : <strong>24 h</strong></li>
+          <li data-en="Methods: <code>generateToken()</code>, <code>validateToken()</code>, <code>parseToken()</code>">Méthodes : <code>generateToken()</code>, <code>validateToken()</code>, <code>parseToken()</code></li>
+          <li data-en="Validate signature AND expiration simultaneously">Valide simultanément la signature ET l'expiration</li>
         </ul>
       </div>
       <div class="cds--tile">
@@ -127,16 +133,16 @@
           <span class="cds--tag cds--tag--teal">@ApplicationScoped</span>
         </div>
         <ul>
-          <li>Algorithme : PBKDF2WithHmacSHA512 — <strong>310 000 itérations</strong> (OWASP 2023)</li>
-          <li>Sel aléatoire de <strong>64 octets</strong> par mot de passe</li>
-          <li>Comparaison en <strong>temps constant</strong> (résistance timing)</li>
-          <li><code>isPasswordStrong()</code> : 8+ cars, majuscule, minuscule, chiffre, spécial</li>
+          <li data-en="Algorithm: PBKDF2WithHmacSHA512 — <strong>310,000 iterations</strong> (OWASP 2023)">Algorithme : PBKDF2WithHmacSHA512 — <strong>310 000 itérations</strong> (OWASP 2023)</li>
+          <li data-en="Random Salt <strong>64 bytes</strong> by password">Sel aléatoire de <strong>64 octets</strong> par mot de passe</li>
+          <li data-en="Comparison in constant time <strong></strong> (timing resistance)">Comparaison en <strong>temps constant</strong> (résistance timing)</li>
+          <li data-en="<code>isPasswordStrong()</code>: 8+ characters, case sensitive, digits, special"><code>isPasswordStrong()</code> : 8+ cars, majuscule, minuscule, chiffre, spécial</li>
         </ul>
       </div>
     </div>
 
     <!-- ── Domaine 2 ── -->
-    <h2>Domaine 2 — Magasin d'identité</h2>
+    <h2 data-en="Domaine 2 — Identity Store">Domaine 2 — Magasin d'identité</h2>
     <div class="cds--tile">
       <h3>DatabaseIdentityStore</h3>
       <div class="tag-stack" style="margin-top:0;margin-bottom:.75rem;">
@@ -145,56 +151,56 @@
       </div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;">
         <div>
-          <p><strong>Validation de credentials</strong></p>
+          <p data-en="<strong>Validation of credentials</strong>"><strong>Validation de credentials</strong></p>
           <ul>
-            <li>Accepte <code>UsernamePasswordCredential</code></li>
-            <li>Requête JPA : <code>User.findByUsername</code> ou <code>findByEmail</code></li>
-            <li>Vérifie <code>account_locked</code> avant toute tentative</li>
-            <li>Délègue la vérification du mot de passe à <code>PasswordService.verifyPassword()</code></li>
+            <li data-en="Accept <code>UsernamePasswordCredential</code>">Accepte <code>UsernamePasswordCredential</code></li>
+            <li data-en="JPA Query: <code>User.findByUsername</code> or <code>findByEmail</code>">Requête JPA : <code>User.findByUsername</code> ou <code>findByEmail</code></li>
+            <li data-en="Verify <code>account_locked</code> before any attempt">Vérifie <code>account_locked</code> avant toute tentative</li>
+            <li data-en="Delegate password verification to <code>PasswordService.verifyPassword()</code>">Délègue la vérification du mot de passe à <code>PasswordService.verifyPassword()</code></li>
           </ul>
         </div>
         <div>
-          <p><strong>Verrouillage de compte</strong></p>
+          <p data-en="<strong>Account Locking</strong>"><strong>Verrouillage de compte</strong></p>
           <ul>
-            <li>Compteur <code>failed_login_attempts</code> incrémenté à chaque échec</li>
-            <li>Verrouillage automatique après <strong>5 tentatives</strong> échouées</li>
-            <li>Trace <code>last_login</code> à la connexion réussie</li>
-            <li>Retourne <code>INVALID_RESULT</code> pour comptes verrouillés</li>
+            <li data-en="Counter <code>failed_login_attempts</code> incremented on each failure">Compteur <code>failed_login_attempts</code> incrémenté à chaque échec</li>
+            <li data-en="Automatic lock after <strong>5 failed attempts</strong>">Verrouillage automatique après <strong>5 tentatives</strong> échouées</li>
+            <li data-en="Trace <code>last_login</code> to successful login">Trace <code>last_login</code> à la connexion réussie</li>
+            <li data-en="Returns <code>INVALID_RESULT</code> for locked accounts">Retourne <code>INVALID_RESULT</code> pour comptes verrouillés</li>
           </ul>
         </div>
       </div>
     </div>
 
     <!-- ── Domaine 3 ── -->
-    <h2>Domaine 3 — Autorisation RBAC</h2>
+    <h2 data-en="Domaine 3 — RBAC Authorization">Domaine 3 — Autorisation RBAC</h2>
     <div class="cds--tile">
-      <h3>AccountResource — Matrice d'accès</h3>
+      <h3 data-en="AccountResource — Access Matrix">AccountResource — Matrice d'accès</h3>
       <div class="cds--data-table-container" style="margin-bottom:0;">
         <table class="cds--data-table">
           <thead>
             <tr>
               <th>Endpoint</th>
-              <th>Méthode</th>
-              <th>Rôles autorisés</th>
-              <th>Contrôle supplémentaire</th>
+              <th data-en="Method">Méthode</th>
+              <th data-en="Authorized Roles">Rôles autorisés</th>
+              <th data-en="Additional Control">Contrôle supplémentaire</th>
             </tr>
           </thead>
           <tbody>
             <tr><td><code>GET /api/accounts</code></td><td>listAll</td><td><span class="cds--tag cds--tag--red">ADMIN</span> <span class="cds--tag cds--tag--purple">MANAGER</span></td><td>—</td></tr>
-            <tr><td><code>GET /api/accounts/my</code></td><td>myAccounts</td><td><span class="cds--tag cds--tag--red">ADMIN</span> <span class="cds--tag cds--tag--purple">MANAGER</span> <span class="cds--tag cds--tag--blue">TELLER</span> <span class="cds--tag cds--tag--green">CUSTOMER</span></td><td>—</td></tr>
-            <tr><td><code>GET /api/accounts/{id}</code></td><td>getById</td><td>Tous les rôles</td><td><code>isUserInRole(CUSTOMER)</code> → ownership check</td></tr>
-            <tr><td><code>POST /api/accounts</code></td><td>create</td><td><span class="cds--tag cds--tag--red">ADMIN</span> <span class="cds--tag cds--tag--purple">MANAGER</span> <span class="cds--tag cds--tag--blue">TELLER</span></td><td>—</td></tr>
-            <tr><td><code>POST /{id}/deposit</code></td><td>deposit</td><td><span class="cds--tag cds--tag--red">ADMIN</span> <span class="cds--tag cds--tag--purple">MANAGER</span> <span class="cds--tag cds--tag--blue">TELLER</span></td><td>—</td></tr>
-            <tr><td><code>POST /{id}/withdraw</code></td><td>withdraw</td><td><span class="cds--tag cds--tag--red">ADMIN</span> <span class="cds--tag cds--tag--purple">MANAGER</span> <span class="cds--tag cds--tag--blue">TELLER</span></td><td>—</td></tr>
-            <tr><td><code>POST /transfer</code></td><td>transfer</td><td><span class="cds--tag cds--tag--red">ADMIN</span> <span class="cds--tag cds--tag--purple">MANAGER</span></td><td>—</td></tr>
-            <tr><td><code>DELETE /{id}</code></td><td>delete</td><td><span class="cds--tag cds--tag--red">ADMIN</span></td><td>—</td></tr>
+            <tr><td><code>GET /api/accounts/my</code></td><td>myAccounts</td><td data-en="<span class=&quot;cds--tag cds--tag--red&quot;>ADMIN</span> <span class=&quot;cds--tag cds--tag--purple&quot;>MANAGER</span> <span class=&quot;cds--tag cds--tag--blue&quot;>Teller</span> <span class=&quot;cds--tag cds--tag--green&quot;>CUSTOMER</span>"><span class="cds--tag cds--tag--red">ADMIN</span> <span class="cds--tag cds--tag--purple">MANAGER</span> <span class="cds--tag cds--tag--blue">TELLER</span> <span class="cds--tag cds--tag--green">CUSTOMER</span></td><td>—</td></tr>
+            <tr><td><code>GET /api/accounts/{id}</code></td><td>getById</td><td data-en="All Roles">Tous les rôles</td><td><code>isUserInRole(CUSTOMER)</code> → ownership check</td></tr>
+            <tr><td><code>POST /api/accounts</code></td><td data-en="Create">create</td><td data-en="<span class=&quot;cds--tag cds--tag--red&quot;>ADMIN</span> <span class=&quot;cds--tag cds--tag--purple&quot;>MANAGER</span> <span class=&quot;cds--tag cds--tag--blue&quot;>Teller</span>"><span class="cds--tag cds--tag--red">ADMIN</span> <span class="cds--tag cds--tag--purple">MANAGER</span> <span class="cds--tag cds--tag--blue">TELLER</span></td><td>—</td></tr>
+            <tr><td><code>POST /{id}/deposit</code></td><td data-en="Deposit">deposit</td><td data-en="<span class=&quot;cds--tag cds--tag--red&quot;>ADMIN</span> <span class=&quot;cds--tag cds--tag--purple&quot;>MANAGER</span> <span class=&quot;cds--tag cds--tag--blue&quot;>Teller</span>"><span class="cds--tag cds--tag--red">ADMIN</span> <span class="cds--tag cds--tag--purple">MANAGER</span> <span class="cds--tag cds--tag--blue">TELLER</span></td><td>—</td></tr>
+            <tr><td><code>POST /{id}/withdraw</code></td><td data-en="Withdraw">withdraw</td><td data-en="<span class=&quot;cds--tag cds--tag--red&quot;>ADMIN</span> <span class=&quot;cds--tag cds--tag--purple&quot;>MANAGER</span> <span class=&quot;cds--tag cds--tag--blue&quot;>Teller</span>"><span class="cds--tag cds--tag--red">ADMIN</span> <span class="cds--tag cds--tag--purple">MANAGER</span> <span class="cds--tag cds--tag--blue">TELLER</span></td><td>—</td></tr>
+            <tr><td><code>POST /transfer</code></td><td data-en="Transfer">transfer</td><td><span class="cds--tag cds--tag--red">ADMIN</span> <span class="cds--tag cds--tag--purple">MANAGER</span></td><td>—</td></tr>
+            <tr><td><code>DELETE /{id}</code></td><td data-en="Delete">delete</td><td><span class="cds--tag cds--tag--red">ADMIN</span></td><td>—</td></tr>
           </tbody>
         </table>
       </div>
     </div>
     <div class="cds--inline-notification" role="note">
       <span>🔒</span>
-      <div>
+      <div data-en="<strong>Isolation CUSTOMER: </strong> when the user only has the CUSTOMER role, <code>SecurityContext.isUserInRole(&quot;CUSTOMER&quot;)</code> is true and the system checks that <code>account.ownerUsername == principal.getName()</code>. Any access to a third-party account returns <strong>403 Forbidden</strong>.">
         <strong>Isolation CUSTOMER :</strong> lorsque l'utilisateur possède uniquement le rôle CUSTOMER,
         <code>SecurityContext.isUserInRole("CUSTOMER")</code> est vrai et le système vérifie que
         <code>account.ownerUsername == principal.getName()</code>. Tout accès à un compte tiers retourne <strong>403 Forbidden</strong>.
@@ -202,7 +208,7 @@
     </div>
 
     <!-- ── Domaine 4 ── -->
-    <h2>Domaine 4 — Piste d'audit</h2>
+    <h2 data-en="Domain 4 — Audit Trail">Domaine 4 — Piste d'audit</h2>
     <div class="cds--tile">
       <h3>SecurityAuditService</h3>
       <div class="tag-stack" style="margin-top:0;margin-bottom:.75rem;">
@@ -210,32 +216,32 @@
       </div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;">
         <div>
-          <p><strong>Événements tracés</strong></p>
+          <p data-en="<strong>Tracked Events</strong>"><strong>Événements tracés</strong></p>
           <ul>
-            <li><code>LOGIN</code> — tentative de connexion (SUCCESS/FAILURE)</li>
-            <li><code>LOGOUT</code> — déconnexion</li>
-            <li><code>ACCESS</code> — accès à une ressource protégée</li>
-            <li><code>ACCESS_DENIED</code> — accès refusé (403)</li>
-            <li><code>ACCOUNT_LOCKED</code> — verrouillage de compte</li>
-            <li><code>PASSWORD_CHANGE</code> — changement de mot de passe</li>
-            <li><code>REGISTRATION</code> — inscription d'un nouvel utilisateur</li>
+            <li data-en="<code>LOGIN</code> — connection attempt (SUCCESS/FAILURE)"><code>LOGIN</code> — tentative de connexion (SUCCESS/FAILURE)</li>
+            <li data-en="<code>LOGOUT</code> — logout"><code>LOGOUT</code> — déconnexion</li>
+            <li data-en="<code>ACCESS</code> — access to a protected resource"><code>ACCESS</code> — accès à une ressource protégée</li>
+            <li data-en="<code>ACCESS_DENIED</code> — access denied (403)"><code>ACCESS_DENIED</code> — accès refusé (403)</li>
+            <li data-en="<code>ACCOUNT_LOCKED</code> — account lock"><code>ACCOUNT_LOCKED</code> — verrouillage de compte</li>
+            <li data-en="<code>PASSWORD_CHANGE</code> — Password Change"><code>PASSWORD_CHANGE</code> — changement de mot de passe</li>
+            <li data-en="<code>REGISTRATION</code> — registering a new user"><code>REGISTRATION</code> — inscription d'un nouvel utilisateur</li>
           </ul>
         </div>
         <div>
-          <p><strong>Données capturées</strong></p>
+          <p data-en="<strong>Captured Data</strong>"><strong>Données capturées</strong></p>
           <ul>
-            <li>Adresse IP via <code>X-Forwarded-For</code> → <code>X-Real-IP</code> → <code>getRemoteAddr()</code></li>
-            <li>User-Agent du client</li>
-            <li>Horodatage précis</li>
-            <li>Résultat : <code>SUCCESS</code> / <code>FAILURE</code> / <code>DENIED</code></li>
-            <li>Ressource accédée et détails textuels</li>
+            <li data-en="IP Address via <code>X-Forwarded-For</code> → <code>X-Real-IP</code> → <code>getRemoteAddr()</code>">Adresse IP via <code>X-Forwarded-For</code> → <code>X-Real-IP</code> → <code>getRemoteAddr()</code></li>
+            <li data-en="Client User-Agent">User-Agent du client</li>
+            <li data-en="Precise Timestamp">Horodatage précis</li>
+            <li data-en="Result: <code>SUCCESS</code> / <code>FAILURE</code> / <code>DENIED</code>">Résultat : <code>SUCCESS</code> / <code>FAILURE</code> / <code>DENIED</code></li>
+            <li data-en="Accessed Resource and Textual Details">Ressource accédée et détails textuels</li>
           </ul>
         </div>
       </div>
     </div>
 
     <!-- ── Domaine 5 ── -->
-    <h2>Domaine 5 — Filtres de sécurité</h2>
+    <h2 data-en="Domain 5 - Security Filters">Domaine 5 — Filtres de sécurité</h2>
     <div class="tile-grid">
       <div class="cds--tile">
         <h3>SecurityHeadersFilter</h3>
@@ -244,10 +250,10 @@
           <li><code>X-Frame-Options: DENY</code> — anti-clickjacking</li>
           <li><code>X-Content-Type-Options: nosniff</code> — anti-MIME sniffing</li>
           <li><code>X-XSS-Protection: 1; mode=block</code></li>
-          <li><code>Content-Security-Policy</code> — restriction des sources</li>
+          <li data-en="<code>Content-Security-Policy</code> — restricting sources"><code>Content-Security-Policy</code> — restriction des sources</li>
           <li><code>Referrer-Policy: strict-origin-when-cross-origin</code></li>
-          <li><code>Permissions-Policy</code> — désactivation des API sensibles</li>
-          <li><code>Strict-Transport-Security</code> (HSTS) — HTTPS forcé</li>
+          <li data-en="<code>Permissions-Policy</code> — disabling sensitive APIs"><code>Permissions-Policy</code> — désactivation des API sensibles</li>
+          <li data-en="<code>Strict-Transport-Security</code> (HSTS) — Forced HTTPS"><code>Strict-Transport-Security</code> (HSTS) — HTTPS forcé</li>
         </ul>
       </div>
       <div class="cds--tile">
@@ -255,19 +261,19 @@
         <span class="cds--tag cds--tag--blue">@Provider</span>
         <ul style="margin-top:.75rem;">
           <li><code>Access-Control-Allow-Origin: *</code> (configurable)</li>
-          <li>Méthodes : <code>GET, POST, PUT, DELETE, OPTIONS</code></li>
-          <li>Gestion du preflight <code>OPTIONS</code></li>
-          <li>Applicable sur <code>/api/*</code></li>
+          <li data-en="Methods: <code>GET, POST, PUT, DELETE, OPTIONS</code>">Méthodes : <code>GET, POST, PUT, DELETE, OPTIONS</code></li>
+          <li data-en="Preflight Management <code>OPTIONS</code>">Gestion du preflight <code>OPTIONS</code></li>
+          <li data-en="Applicable to <code>/api/*</code>">Applicable sur <code>/api/*</code></li>
         </ul>
         <div class="cds--inline-notification warning" style="margin-top:.75rem;margin-bottom:0;">
           <span>⚠️</span>
-          <div>L'origine <code>*</code> est trop permissive pour la production ; restreindre aux domaines connus.</div>
+          <div data-en="The origin <code>*</code> is too permissive for production; restrict to known domains.">L'origine <code>*</code> est trop permissive pour la production ; restreindre aux domaines connus.</div>
         </div>
       </div>
     </div>
 
     <hr class="cds--divider"/>
-    <p style="font-size:.75rem;color:#a8a8a8;">
+    <p style="font-size:.75rem;color:#a8a8a8;" data-en="Group: <code>com.bank</code> · Artifact: <code>bank-security</code> · Java 17 · Jakarta EE 10 · Open Liberty 24.0.0.1">
       Groupe : <code>com.bank</code> · Artefact : <code>bank-security</code> · Java 17 · Jakarta EE 10 · Open Liberty 24.0.0.1
     </p>
   </main>
@@ -276,5 +282,6 @@
 <footer class="cds--footer">
   Bank Security Application — Lab 09 · Jakarta EE 10 Security · © 2025 Olivier Planson
 </footer>
+<script src="assets/lang-toggle.js"></script>
 </body>
 </html>

@@ -4,42 +4,48 @@
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Règles Métier — Lab 08</title>
+  <title data-en="Business Rules - Lab 08">Règles Métier — Lab 08</title>
   <link rel="stylesheet" href="assets/carbon.css"/>
+  <link rel="stylesheet" href="assets/lang-toggle.css"/>
 </head>
 <body>
 
 <header class="cds--header">
   <a class="cds--header__name" href="index.html">🏦 Banking Microservices<span>Lab 08</span></a>
   <span class="cds--header__divider">|</span>
-  <span style="font-size:.8125rem;color:#c6c6c6;">Règles Métier</span>
+  <span style="font-size:.8125rem;color:#c6c6c6;" data-en="Business Rules">Règles Métier</span>
+  <div class="lang-toggle" id="lang-toggle" role="group" aria-label="Language / Langue">
+    <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+    <span class="sep">|</span>
+    <button type="button" data-set-lang="fr" aria-pressed="true" class="active">FR</button>
+  </div>
 </header>
 
 <div class="cds--shell">
   <nav class="cds--side-nav">
     <p class="cds--side-nav__section-title">Navigation</p>
-    <a class="cds--side-nav__link" href="index.html"><i class="icon">🏠</i>Vue d'ensemble</a>
-    <a class="cds--side-nav__link" href="functional.html"><i class="icon">⚙️</i>Architecture Fonctionnelle</a>
-    <a class="cds--side-nav__link" href="technical.html"><i class="icon">🔧</i>Architecture Technique</a>
-    <a class="cds--side-nav__link" href="sequences.html"><i class="icon">🔄</i>Diagrammes de séquence</a>
-    <a class="cds--side-nav__link active" href="rules.html"><i class="icon">📋</i>Règles métier</a>
-    <p class="cds--side-nav__section-title" style="margin-top:1.5rem;">Catégories</p>
-    <a class="cds--side-nav__link" href="#rules-critical"><i class="icon">🔴</i>Règles critiques</a>
+    <a class="cds--side-nav__link" href="index.html" data-en="<i class=&quot;icon&quot;>🏠</i>Overview"><i class="icon">🏠</i>Vue d'ensemble</a>
+    <a class="cds--side-nav__link" href="functional.html" data-en="<i class=&quot;icon&quot;>⚙️</i>Functional Architecture"><i class="icon">⚙️</i>Architecture Fonctionnelle</a>
+    <a class="cds--side-nav__link" href="technical.html" data-en="<i class=&quot;icon&quot;>🔧</i>Technical Architecture"><i class="icon">🔧</i>Architecture Technique</a>
+    <a class="cds--side-nav__link" href="sequences.html" data-en="<i class=&quot;icon&quot;>🔄</i>Sequence Diagrams"><i class="icon">🔄</i>Diagrammes de séquence</a>
+    <a class="cds--side-nav__link active" href="rules.html" data-en="<i class=&quot;icon&quot;>📋</i>Business Rules"><i class="icon">📋</i>Règles métier</a>
+    <p class="cds--side-nav__section-title" style="margin-top:1.5rem;" data-en="Categories">Catégories</p>
+    <a class="cds--side-nav__link" href="#rules-critical" data-en="<i class=&quot;icon&quot;>🔴</i>Critical Rules"><i class="icon">🔴</i>Règles critiques</a>
     <a class="cds--side-nav__link" href="#rules-fault-tolerance"><i class="icon">🛡️</i>Fault Tolerance</a>
     <a class="cds--side-nav__link" href="#rules-architecture"><i class="icon">🏛️</i>Architecture</a>
   </nav>
 
   <main class="cds--content">
     <nav class="cds--breadcrumb">
-      <a href="index.html">Vue d'ensemble</a>
+      <a href="index.html" data-en="Overview">Vue d'ensemble</a>
       <span class="sep">/</span>
-      <span class="current">Règles Métier</span>
+      <span class="current" data-en="Business Rules">Règles Métier</span>
     </nav>
 
-    <h1>Règles Métier</h1>
-    <p class="page-lead">12 règles définissent le comportement de l'architecture Banking Microservices : 4 règles critiques de domaine, 5 règles de résilience MicroProfile Fault Tolerance, et 3 règles d'architecture.</p>
+    <h1 data-en="Business Rules">Règles Métier</h1>
+    <p class="page-lead" data-en="12 rules define the behavior of the Banking Microservices architecture: 4 critical domain rules, 5 MicroProfile Fault Tolerance resilience rules, and 3 architecture rules.">12 règles définissent le comportement de l'architecture Banking Microservices : 4 règles critiques de domaine, 5 règles de résilience MicroProfile Fault Tolerance, et 3 règles d'architecture.</p>
 
-    <div class="tag-stack">
+    <div class="tag-stack" data-en="<span class=&quot;cds--tag cds--tag--red&quot;>4 Critical Rules</span> <span class=&quot;cds--tag cds--tag--purple&quot;>5 Fault Tolerance</span> <span class=&quot;cds--tag cds--tag--teal&quot;>3 Architecture</span>">
       <span class="cds--tag cds--tag--red">4 Règles critiques</span>
       <span class="cds--tag cds--tag--purple">5 Fault Tolerance</span>
       <span class="cds--tag cds--tag--teal">3 Architecture</span>
@@ -48,56 +54,56 @@
     <!-- ═══════════════════════════════════════════════
          RÈGLES CRITIQUES
     ═══════════════════════════════════════════════ -->
-    <h2 id="rules-critical">🔴 Règles Métier Critiques</h2>
+    <h2 id="rules-critical" data-en="🔴 Critical Business Rules">🔴 Règles Métier Critiques</h2>
 
     <div class="rule-card critical">
-      <div class="rule-id">🔴 R1 — CRITIQUE &nbsp;<span class="cds--tag cds--tag--red">Inter-service</span></div>
-      <div class="rule-title">Un client doit exister avant la création d'un compte</div>
+      <div class="rule-id" data-en="🔴 R1 - CRITIQUE &amp;nbsp;<span class=&quot;cds--tag cds--tag--red&quot;>Inter-Service</span>">🔴 R1 — CRITIQUE &nbsp;<span class="cds--tag cds--tag--red">Inter-service</span></div>
+      <div class="rule-title" data-en="A client must exist before creating an account">Un client doit exister avant la création d'un compte</div>
       <div class="rule-desc">
-        <p>Lors de la création d'un compte, le <code>AccountService</code> appelle <code>ClientServiceClient</code> pour vérifier que le client référencé (<code>clientId</code>) existe dans le Client Service. Cette validation inter-service garantit l'intégrité référentielle entre les deux domaines.</p>
-        <p>En cas d'indisponibilité du Client Service, le <code>@Fallback</code> retourne un <code>ClientDTO</code> fictif (<code>name="Unknown"</code>) — le compte est tout de même créé (dégradation gracieuse acceptable). En revanche, un <code>clientId</code> connu comme inexistant ne peut pas être utilisé.</p>
-        <p><strong>Source :</strong> <code>AccountService.createAccount()</code> + <code>ClientServiceClient</code> avec <code>@CircuitBreaker</code> + <code>@Fallback</code></p>
+        <p data-en="When creating an account, the <code>AccountService</code> calls <code>ClientServiceClient</code> to verify that the referenced client (<code>clientId</code>) exists in the Client Service. This cross-service validation ensures referential integrity between the two domains.">Lors de la création d'un compte, le <code>AccountService</code> appelle <code>ClientServiceClient</code> pour vérifier que le client référencé (<code>clientId</code>) existe dans le Client Service. Cette validation inter-service garantit l'intégrité référentielle entre les deux domaines.</p>
+        <p data-en="In case the Client Service is unavailable, the <code>@Fallback</code> returns a fictitious <code>ClientDTO</code> (<code>name=&quot;Unknown&quot;</code>) — the account is still created (degraded gracefully acceptable). On the other hand, a known non-existent <code>clientId</code> cannot be used.">En cas d'indisponibilité du Client Service, le <code>@Fallback</code> retourne un <code>ClientDTO</code> fictif (<code>name="Unknown"</code>) — le compte est tout de même créé (dégradation gracieuse acceptable). En revanche, un <code>clientId</code> connu comme inexistant ne peut pas être utilisé.</p>
+        <p data-en="<strong>Source: </strong> <code>AccountService.createAccount()</code> + <code>ClientServiceClient</code> with <code>@CircuitBreaker</code> + <code>@Fallback</code>"><strong>Source :</strong> <code>AccountService.createAccount()</code> + <code>ClientServiceClient</code> avec <code>@CircuitBreaker</code> + <code>@Fallback</code></p>
       </div>
     </div>
 
     <div class="rule-card critical">
-      <div class="rule-id">🔴 R2 — CRITIQUE &nbsp;<span class="cds--tag cds--tag--red">Domaine financier</span></div>
-      <div class="rule-title">Le solde d'un compte ne peut pas être négatif</div>
+      <div class="rule-id" data-en="🔴 R2 — Review &amp;nbsp;<span class=&quot;cds--tag cds--tag--red&quot;>Financial Domain</span>">🔴 R2 — CRITIQUE &nbsp;<span class="cds--tag cds--tag--red">Domaine financier</span></div>
+      <div class="rule-title" data-en="The balance of an account cannot be negative">Le solde d'un compte ne peut pas être négatif</div>
       <div class="rule-desc">
-        <p>Toutes les opérations financières (dépôt, retrait, transfert) vérifient que le solde résultant est supérieur ou égal à zéro.</p>
+        <p data-en="All financial operations (deposit, withdrawal, transfer) verify that the resulting balance is greater than or equal to zero.">Toutes les opérations financières (dépôt, retrait, transfert) vérifient que le solde résultant est supérieur ou égal à zéro.</p>
         <ul>
-          <li><code>Account.deposit(amount)</code> — amount doit être positif</li>
-          <li><code>Account.withdraw(amount)</code> — <code>balance - amount &gt;= 0</code> obligatoire</li>
-          <li><code>Account.transfer(amount, target)</code> — vérification sur le compte source</li>
+          <li data-en="<code>Account.deposit(amount)</code> — amount must be positive"><code>Account.deposit(amount)</code> — amount doit être positif</li>
+          <li data-en="<code>Account.withdraw(amount)</code> — <code>balance - amount &amp;gt;= 0</code> Required"><code>Account.withdraw(amount)</code> — <code>balance - amount &gt;= 0</code> obligatoire</li>
+          <li data-en="<code>Account.transfer(amount, target)</code> — check on source account"><code>Account.transfer(amount, target)</code> — vérification sur le compte source</li>
         </ul>
-        <p>Une <code>IllegalArgumentException</code> ou <code>InsufficientFundsException</code> est levée si la règle est violée.</p>
-        <p><strong>Source :</strong> Modèle de domaine <code>Account</code> — méthodes <code>deposit()</code>, <code>withdraw()</code>, <code>transfer()</code></p>
+        <p data-en="A <code>IllegalArgumentException</code> or <code>InsufficientFundsException</code> is thrown if the rule is violated.">Une <code>IllegalArgumentException</code> ou <code>InsufficientFundsException</code> est levée si la règle est violée.</p>
+        <p data-en="<strong>Source:</strong> Domain Model <code>Account</code> — methods <code>deposit()</code>, <code>withdraw()</code>, <code>transfer()</code>"><strong>Source :</strong> Modèle de domaine <code>Account</code> — méthodes <code>deposit()</code>, <code>withdraw()</code>, <code>transfer()</code></p>
       </div>
     </div>
 
     <div class="rule-card critical">
-      <div class="rule-id">🔴 R3 — CRITIQUE &nbsp;<span class="cds--tag cds--tag--red">Statut</span></div>
-      <div class="rule-title">Aucune opération financière sur un compte SUSPENDED ou CLOSED</div>
+      <div class="rule-id" data-en="🔴 R3 — CRITIQUE &amp;nbsp;<span class=&quot;cds--tag cds--tag--red&quot;>Status</span>">🔴 R3 — CRITIQUE &nbsp;<span class="cds--tag cds--tag--red">Statut</span></div>
+      <div class="rule-title" data-en="No financial operations on a SUSPENDED or CLOSED account">Aucune opération financière sur un compte SUSPENDED ou CLOSED</div>
       <div class="rule-desc">
-        <p>Les méthodes financières du modèle de domaine <code>Account</code> vérifient en premier lieu le statut du compte.</p>
+        <p data-en="The financial methods of the domain model <code>Account</code> first check the account status.">Les méthodes financières du modèle de domaine <code>Account</code> vérifient en premier lieu le statut du compte.</p>
         <ul>
-          <li>Statut <code>ACTIVE</code> → toutes opérations autorisées</li>
-          <li>Statut <code>SUSPENDED</code> → dépôt, retrait, transfert <strong>bloqués</strong></li>
-          <li>Statut <code>CLOSED</code> → toutes opérations <strong>définitivement bloquées</strong></li>
+          <li data-en="Status <code>ACTIVE</code> → all operations allowed">Statut <code>ACTIVE</code> → toutes opérations autorisées</li>
+          <li data-en="Status <code>SUSPENDED</code> → deposit, withdrawal, transfer <strong>blocked</strong>">Statut <code>SUSPENDED</code> → dépôt, retrait, transfert <strong>bloqués</strong></li>
+          <li data-en="Status <code>CLOSED</code> → all operations <strong>definitely blocked</strong>">Statut <code>CLOSED</code> → toutes opérations <strong>définitivement bloquées</strong></li>
         </ul>
-        <p>Un compte suspendu peut être réactivé via <code>AccountResource POST /api/accounts/{id}/activate</code>. Un compte fermé ne peut plus être rouvert.</p>
-        <p><strong>Source :</strong> Guards dans <code>Account.deposit()</code>, <code>Account.withdraw()</code>, <code>Account.transfer()</code> — vérification <code>this.status == ACTIVE</code></p>
+        <p data-en="A suspended account can be reactivated via <code>AccountResource POST /api/accounts/{id}/activate</code>. A closed account cannot be reopened.">Un compte suspendu peut être réactivé via <code>AccountResource POST /api/accounts/{id}/activate</code>. Un compte fermé ne peut plus être rouvert.</p>
+        <p data-en="<strong>Source:</strong> Guards in <code>Account.deposit()</code>, <code>Account.withdraw()</code>, <code>Account.transfer()</code> — validation <code>this.status == ACTIVE</code>"><strong>Source :</strong> Guards dans <code>Account.deposit()</code>, <code>Account.withdraw()</code>, <code>Account.transfer()</code> — vérification <code>this.status == ACTIVE</code></p>
       </div>
     </div>
 
     <div class="rule-card critical">
-      <div class="rule-id">🔴 R4 — CRITIQUE &nbsp;<span class="cds--tag cds--tag--red">Clôture</span></div>
-      <div class="rule-title">Un compte ne peut être clôturé que si son solde est nul</div>
+      <div class="rule-id" data-en="🔴 R4 — CRITIQUE &amp;nbsp;<span class=&quot;cds--tag cds--tag--red&quot;>Closure</span>">🔴 R4 — CRITIQUE &nbsp;<span class="cds--tag cds--tag--red">Clôture</span></div>
+      <div class="rule-title" data-en="A balance can be closed only if its balance is zero">Un compte ne peut être clôturé que si son solde est nul</div>
       <div class="rule-desc">
-        <p>La méthode <code>Account.close()</code> vérifie que <code>balance == 0</code> avant d'autoriser la clôture. Si le solde est positif, une exception métier est levée.</p>
-        <p>Le client doit d'abord retirer ou transférer son solde vers un autre compte avant de pouvoir procéder à la clôture.</p>
-        <p><strong>Endpoint :</strong> <code>POST /api/accounts/{id}/close</code></p>
-        <p><strong>Source :</strong> <code>Account.close()</code> — guard <code>if (this.balance != 0) throw new AccountException("Solde doit être nul")</code></p>
+        <p data-en="The method <code>Account.close()</code> checks that <code>balance == 0</code> before allowing the closure. If the balance is positive, a business exception is thrown.">La méthode <code>Account.close()</code> vérifie que <code>balance == 0</code> avant d'autoriser la clôture. Si le solde est positif, une exception métier est levée.</p>
+        <p data-en="The client must first withdraw or transfer their balance to another account before they can proceed with the closure.">Le client doit d'abord retirer ou transférer son solde vers un autre compte avant de pouvoir procéder à la clôture.</p>
+        <p data-en="<strong>Endpoint: </strong> <code>POST /api/accounts/{id}/close</code>"><strong>Endpoint :</strong> <code>POST /api/accounts/{id}/close</code></p>
+        <p data-en="<strong>Source:</strong> <code>Account.close()</code> — guard <code>if (this.balance != 0) throw new AccountException(&quot;Solde doit être nul&quot;)</code>"><strong>Source :</strong> <code>Account.close()</code> — guard <code>if (this.balance != 0) throw new AccountException("Solde doit être nul")</code></p>
       </div>
     </div>
 
@@ -106,73 +112,73 @@
     <!-- ═══════════════════════════════════════════════
          RÈGLES FAULT TOLERANCE
     ═══════════════════════════════════════════════ -->
-    <h2 id="rules-fault-tolerance">🛡️ Règles Fault Tolerance</h2>
+    <h2 id="rules-fault-tolerance" data-en="🛡️ Fault Tolerance Rules">🛡️ Règles Fault Tolerance</h2>
 
     <div class="rule-card warning">
       <div class="rule-id">⚡ R5 &nbsp;<span class="cds--tag cds--tag--warm">@CircuitBreaker</span></div>
-      <div class="rule-title">Circuit Breaker — s'ouvre après 50% d'échecs sur 4+ requêtes</div>
+      <div class="rule-title" data-en="Circuit Breaker — opens after 50% failures on 4+ requests">Circuit Breaker — s'ouvre après 50% d'échecs sur 4+ requêtes</div>
       <div class="rule-desc">
-        <p>Configuration appliquée sur toutes les méthodes des REST clients inter-services :</p>
+        <p data-en="Configuration applied to all methods of the inter-service REST clients:">Configuration appliquée sur toutes les méthodes des REST clients inter-services :</p>
         <ul>
-          <li><code>requestVolumeThreshold=4</code> — analyse sur les 4 dernières requêtes minimum</li>
-          <li><code>failureRatio=0.5</code> — s'ouvre si ≥ 50% d'échecs</li>
-          <li><code>delay=5000ms</code> — circuit ouvert pendant 5 secondes</li>
-          <li><code>successThreshold=2</code> — referme après 2 succès consécutifs (état half-open)</li>
+          <li data-en="<code>requestVolumeThreshold=4</code> — analyze over the last 4 queries minimum"><code>requestVolumeThreshold=4</code> — analyse sur les 4 dernières requêtes minimum</li>
+          <li data-en="<code>failureRatio=0.5</code> — opens if ≥ 50% of checks"><code>failureRatio=0.5</code> — s'ouvre si ≥ 50% d'échecs</li>
+          <li data-en="<code>delay=5000ms</code> — circuit open for 5 seconds"><code>delay=5000ms</code> — circuit ouvert pendant 5 secondes</li>
+          <li data-en="<code>successThreshold=2</code> — retries after 2 consecutive successes (half-open state)"><code>successThreshold=2</code> — referme après 2 succès consécutifs (état half-open)</li>
         </ul>
-        <p><strong>Source :</strong> <code>@CircuitBreaker</code> sur <code>AccountServiceClient</code>, <code>ClientServiceClient</code> (Account Service et API Gateway)</p>
+        <p data-en="<strong>Source:</strong> <code>@CircuitBreaker</code> on <code>AccountServiceClient</code>, <code>ClientServiceClient</code> (Account Service and API Gateway)"><strong>Source :</strong> <code>@CircuitBreaker</code> sur <code>AccountServiceClient</code>, <code>ClientServiceClient</code> (Account Service et API Gateway)</p>
       </div>
     </div>
 
     <div class="rule-card warning">
       <div class="rule-id">🔄 R6 &nbsp;<span class="cds--tag cds--tag--warm">@Retry</span></div>
-      <div class="rule-title">Retry — 3 tentatives espacées de 1 seconde avant échec</div>
+      <div class="rule-title" data-en="Retry — 3 attempts spaced 1 second apart before failure">Retry — 3 tentatives espacées de 1 seconde avant échec</div>
       <div class="rule-desc">
-        <p>En cas d'exception (timeout, erreur réseau, 5xx), les appels REST sont automatiquement retentés :</p>
+        <p data-en="In case of exception (timeout, network error, 5xx), REST calls are automatically retried:">En cas d'exception (timeout, erreur réseau, 5xx), les appels REST sont automatiquement retentés :</p>
         <ul>
-          <li><code>maxRetries=3</code> — jusqu'à 3 nouvelles tentatives (4 appels au total)</li>
-          <li><code>delay=1000ms</code> — attente entre chaque tentative</li>
+          <li data-en="<code>maxRetries=3</code> — up to 3 new attempts (4 total calls)"><code>maxRetries=3</code> — jusqu'à 3 nouvelles tentatives (4 appels au total)</li>
+          <li data-en="<code>delay=1000ms</code> — waiting between each attempt"><code>delay=1000ms</code> — attente entre chaque tentative</li>
         </ul>
-        <p>Si toutes les tentatives échouent, le <code>@Fallback</code> est invoqué.</p>
-        <p><strong>Source :</strong> <code>@Retry(maxRetries=3, delay=1000)</code> sur toutes les méthodes des REST clients inter-services</p>
+        <p data-en="If all attempts fail, the <code>@Fallback</code> is invoked.">Si toutes les tentatives échouent, le <code>@Fallback</code> est invoqué.</p>
+        <p data-en="<strong>Source:</strong><code>@Retry(maxRetries=3, delay=1000)</code> on all REST client service methods"><strong>Source :</strong> <code>@Retry(maxRetries=3, delay=1000)</code> sur toutes les méthodes des REST clients inter-services</p>
       </div>
     </div>
 
     <div class="rule-card warning">
       <div class="rule-id">⏱ R7 &nbsp;<span class="cds--tag cds--tag--warm">@Timeout</span></div>
-      <div class="rule-title">Timeout — 2s (lectures Client Service), 3–5s (API Gateway)</div>
+      <div class="rule-title" data-en="Timeout — 2s (Client Service Reads), 3-5s (API Gateway)">Timeout — 2s (lectures Client Service), 3–5s (API Gateway)</div>
       <div class="rule-desc">
-        <p>Chaque appel REST distant dispose d'un timeout pour éviter les cascades de latence :</p>
+        <p data-en="Each remote REST call has a timeout to prevent cascading latency:">Chaque appel REST distant dispose d'un timeout pour éviter les cascades de latence :</p>
         <ul>
-          <li>Account Service → Client Service : <code>@Timeout(value=2000)</code> (lectures rapides)</li>
-          <li>API Gateway → services : <code>@Timeout(value=3000)</code> à <code>@Timeout(value=5000)</code> selon l'opération</li>
+          <li data-en="Account Service → Client Service: <code>@Timeout(value=2000)</code> (fast reads)">Account Service → Client Service : <code>@Timeout(value=2000)</code> (lectures rapides)</li>
+          <li data-en="API Gateway → services: <code>@Timeout(value=3000)</code> to <code>@Timeout(value=5000)</code> based on the operation">API Gateway → services : <code>@Timeout(value=3000)</code> à <code>@Timeout(value=5000)</code> selon l'opération</li>
         </ul>
-        <p>Un dépassement de timeout génère une <code>TimeoutException</code> qui déclenche la logique <code>@Retry</code>.</p>
-        <p><strong>Source :</strong> <code>@Timeout</code> sur les méthodes de <code>ClientServiceClient</code> (Account Service) et <code>AccountServiceClient</code> / <code>ClientServiceClient</code> (API Gateway)</p>
+        <p data-en="A timeout breach generates a <code>TimeoutException</code> that triggers the logic <code>@Retry</code>.">Un dépassement de timeout génère une <code>TimeoutException</code> qui déclenche la logique <code>@Retry</code>.</p>
+        <p data-en="<strong>Source:</strong> <code>@Timeout</code> on the methods of <code>ClientServiceClient</code> (Account Service) and <code>AccountServiceClient</code> / <code>ClientServiceClient</code> (API Gateway)"><strong>Source :</strong> <code>@Timeout</code> sur les méthodes de <code>ClientServiceClient</code> (Account Service) et <code>AccountServiceClient</code> / <code>ClientServiceClient</code> (API Gateway)</p>
       </div>
     </div>
 
     <div class="rule-card success">
       <div class="rule-id">🛡️ R8 &nbsp;<span class="cds--tag cds--tag--green">@Fallback</span></div>
-      <div class="rule-title">Fallback — toutes les méthodes REST ont une réponse de secours</div>
+      <div class="rule-title" data-en="Fallback - all REST methods have a fallback response">Fallback — toutes les méthodes REST ont une réponse de secours</div>
       <div class="rule-desc">
-        <p>Chaque méthode des REST clients dispose d'une méthode fallback dédiée qui retourne une valeur sûre :</p>
+        <p data-en="Each REST client method has a dedicated fallback method that returns a safe value:">Chaque méthode des REST clients dispose d'une méthode fallback dédiée qui retourne une valeur sûre :</p>
         <ul>
-          <li><code>getClient(id)</code> → fallback : <code>ClientDTO{id:id, firstName:"Unknown", lastName:"Unknown"}</code></li>
-          <li><code>getAccountsByClient(id)</code> → fallback : <code>new ArrayList&lt;&gt;()</code> (liste vide)</li>
-          <li>Autres méthodes → valeurs nullables, objets vides ou defaults métier sûrs</li>
+          <li data-en="<code>getClient(id)</code> → fallback: <code>ClientDTO{id:id, firstName:&quot;Unknown&quot;, lastName:&quot;Unknown&quot;}</code>"><code>getClient(id)</code> → fallback : <code>ClientDTO{id:id, firstName:"Unknown", lastName:"Unknown"}</code></li>
+          <li data-en="<code>getAccountsByClient(id)</code> → fallback: <code>new ArrayList&amp;lt;&amp;gt;()</code> (Empty List)"><code>getAccountsByClient(id)</code> → fallback : <code>new ArrayList&lt;&gt;()</code> (liste vide)</li>
+          <li data-en="Other methods → nullable values, empty objects, or safe business defaults">Autres méthodes → valeurs nullables, objets vides ou defaults métier sûrs</li>
         </ul>
-        <p>Cette règle garantit que l'application ne retourne jamais d'erreur 500 non maîtrisée due à une panne inter-service.</p>
-        <p><strong>Source :</strong> <code>@Fallback(fallbackMethod="…")</code> sur toutes les méthodes des REST clients</p>
+        <p data-en="This rule ensures the application never returns an unhandled 500 error due to an inter-service failure.">Cette règle garantit que l'application ne retourne jamais d'erreur 500 non maîtrisée due à une panne inter-service.</p>
+        <p data-en="<strong>Source:</strong><code>@Fallback(fallbackMethod=&quot;…&quot;)</code> on all REST client methods"><strong>Source :</strong> <code>@Fallback(fallbackMethod="…")</code> sur toutes les méthodes des REST clients</p>
       </div>
     </div>
 
     <div class="rule-card">
       <div class="rule-id">📦 R9 &nbsp;<span class="cds--tag cds--tag--blue">@Bulkhead</span></div>
-      <div class="rule-title">Bulkhead — maximum 10 appels concurrents vers BankingAggregationService</div>
+      <div class="rule-title" data-en="Bulkhead — maximum 10 concurrent calls to BankingAggregationService">Bulkhead — maximum 10 appels concurrents vers BankingAggregationService</div>
       <div class="rule-desc">
-        <p>L'annotation <code>@Bulkhead(value=10)</code> limite le nombre de threads pouvant exécuter simultanément <code>BankingAggregationService.getClientWithAccounts()</code>.</p>
-        <p>Au-delà de 10 appels concurrents, une <code>BulkheadException</code> est levée — le @Fallback est activé (retour données partielles). Cela protège le système contre les surcharges en cascade.</p>
-        <p><strong>Source :</strong> <code>@Bulkhead(10)</code> sur <code>BankingAggregationService.getClientWithAccounts()</code></p>
+        <p data-en="The annotation <code>@Bulkhead(value=10)</code> limits the number of threads that can execute <code>BankingAggregationService.getClientWithAccounts()</code> simultaneously.">L'annotation <code>@Bulkhead(value=10)</code> limite le nombre de threads pouvant exécuter simultanément <code>BankingAggregationService.getClientWithAccounts()</code>.</p>
+        <p data-en="Beyond 10 concurrent calls, a <code>BulkheadException</code> is thrown — the @Fallback is enabled (partial data returned). This protects the system from cascading overload.">Au-delà de 10 appels concurrents, une <code>BulkheadException</code> est levée — le @Fallback est activé (retour données partielles). Cela protège le système contre les surcharges en cascade.</p>
+        <p data-en="<strong>Source:</strong> <code>@Bulkhead(10)</code> on <code>BankingAggregationService.getClientWithAccounts()</code>"><strong>Source :</strong> <code>@Bulkhead(10)</code> sur <code>BankingAggregationService.getClientWithAccounts()</code></p>
       </div>
     </div>
 
@@ -181,132 +187,132 @@
     <!-- ═══════════════════════════════════════════════
          RÈGLES D'ARCHITECTURE
     ═══════════════════════════════════════════════ -->
-    <h2 id="rules-architecture">🏛️ Règles d'Architecture</h2>
+    <h2 id="rules-architecture" data-en="🏛️ Architecture Rules">🏛️ Règles d'Architecture</h2>
 
     <div class="rule-card">
       <div class="rule-id">🗄️ R10 &nbsp;<span class="cds--tag cds--tag--teal">Database per Service</span></div>
-      <div class="rule-title">Chaque service possède sa propre base de données — aucun accès SQL croisé</div>
+      <div class="rule-title" data-en="Each service has its own database — no cross SQL access">Chaque service possède sa propre base de données — aucun accès SQL croisé</div>
       <div class="rule-desc">
-        <p>Pattern <strong>Database per Service</strong> rigoureusement appliqué :</p>
+        <p data-en="Pattern <strong>Database per Service</strong> strictly applied:">Pattern <strong>Database per Service</strong> rigoureusement appliqué :</p>
         <ul>
           <li><strong>Client Service</strong> → <code>bank_client_db</code> (PostgreSQL port 5433)</li>
-          <li><strong>Account Service</strong> → <code>banking_account_db</code> (PostgreSQL port 5434)</li>
-          <li>L'API Gateway n'a <strong>aucune</strong> base de données</li>
+          <li data-en="<strong>Account Service</strong> → <code>banking_account_db</code> (PostgreSQL port 5432)"><strong>Account Service</strong> → <code>banking_account_db</code> (PostgreSQL port 5434)</li>
+          <li data-en="The API Gateway has <strong>no</strong> databases">L'API Gateway n'a <strong>aucune</strong> base de données</li>
         </ul>
-        <p>Aucune requête SQL cross-service n'est autorisée. Les données partagées (ex: informations client dans Account Service) transitent exclusivement par appels REST inter-services.</p>
-        <p><strong>Source :</strong> Décision d'architecture — configurations <code>server.xml</code> et <code>persistence.xml</code> par service</p>
+        <p data-en="No cross-service SQL queries are allowed. Shared data (e.g., client information in the Account Service) is exclusively accessed via inter-service REST calls.">Aucune requête SQL cross-service n'est autorisée. Les données partagées (ex: informations client dans Account Service) transitent exclusivement par appels REST inter-services.</p>
+        <p data-en="<strong>Source:</strong> Architecture Decision — configurations <code>server.xml</code> and <code>persistence.xml</code> per service"><strong>Source :</strong> Décision d'architecture — configurations <code>server.xml</code> et <code>persistence.xml</code> par service</p>
       </div>
     </div>
 
     <div class="rule-card">
       <div class="rule-id">🔢 R11 &nbsp;<span class="cds--tag cds--tag--blue">Versioning API</span></div>
-      <div class="rule-title">Versionnement des APIs : /api/v1 (deprecated) et /api/v2</div>
+      <div class="rule-title" data-en="API Versioning: /api/v1 (deprecated) and /api/v2">Versionnement des APIs : /api/v1 (deprecated) et /api/v2</div>
       <div class="rule-desc">
-        <p>Les ressources REST exposent deux versions pour assurer la compatibilité ascendante :</p>
+        <p data-en="The REST resources expose two versions to ensure backward compatibility:">Les ressources REST exposent deux versions pour assurer la compatibilité ascendante :</p>
         <ul>
-          <li><code>/api/v1/clients</code>, <code>/api/v1/accounts</code> — version dépréciée (maintenue pour compatibilité)</li>
-          <li><code>/api/v2/clients</code>, <code>/api/v2/accounts</code> — version courante avec fonctionnalités complètes</li>
+          <li data-en="<code>/api/v1/clients</code>, <code>/api/v1/accounts</code> — deprecated (maintained for compatibility)"><code>/api/v1/clients</code>, <code>/api/v1/accounts</code> — version dépréciée (maintenue pour compatibilité)</li>
+          <li data-en="<code>/api/v2/clients</code>, <code>/api/v2/accounts</code> — current version with full features"><code>/api/v2/clients</code>, <code>/api/v2/accounts</code> — version courante avec fonctionnalités complètes</li>
         </ul>
-        <p>Les nouveaux clients doivent utiliser les endpoints v2. Les endpoints v1 sont maintenus mais signalés comme dépréciés dans la documentation OpenAPI (<code>@Deprecated</code>).</p>
-        <p><strong>Source :</strong> <code>ClientResource</code> et <code>AccountResource</code> — adaptateurs REST avec double mapping @Path</p>
+        <p data-en="New clients must use the v2 endpoints. The v1 endpoints are maintained but deprecated in the OpenAPI documentation (<code>@Deprecated</code>).">Les nouveaux clients doivent utiliser les endpoints v2. Les endpoints v1 sont maintenus mais signalés comme dépréciés dans la documentation OpenAPI (<code>@Deprecated</code>).</p>
+        <p data-en="<strong>Source:</strong> <code>ClientResource</code> and <code>AccountResource</code> — REST adapters with double mapping @Path"><strong>Source :</strong> <code>ClientResource</code> et <code>AccountResource</code> — adaptateurs REST avec double mapping @Path</p>
       </div>
     </div>
 
     <div class="rule-card">
       <div class="rule-id">💓 R12 &nbsp;<span class="cds--tag cds--tag--green">Health Checks</span></div>
-      <div class="rule-title">Readiness vérifie la base de données locale ET les services amont (API Gateway)</div>
+      <div class="rule-title" data-en="Readiness checks local database AND upstream services (API Gateway)">Readiness vérifie la base de données locale ET les services amont (API Gateway)</div>
       <div class="rule-desc">
-        <p>Stratégie de health check différenciée par service :</p>
+        <p data-en="Differential Service Health Check Strategy:">Stratégie de health check différenciée par service :</p>
         <ul>
-          <li><strong>Client Service</strong> <code>@Readiness</code> : vérifie la connexion à <code>bank_client_db</code> (PostgreSQL :5433)</li>
-          <li><strong>Account Service</strong> <code>@Readiness</code> : vérifie la connexion à <code>banking_account_db</code> (PostgreSQL :5434)</li>
-          <li><strong>API Gateway</strong> <code>ServicesHealthCheck @Readiness</code> : appelle <code>GET /health/ready</code> des deux services — DOWN si l'un est indisponible</li>
+          <li data-en="<strong>Client Service</strong> <code>@Readiness</code>: checks the connection to <code>bank_client_db</code> (PostgreSQL:5433)"><strong>Client Service</strong> <code>@Readiness</code> : vérifie la connexion à <code>bank_client_db</code> (PostgreSQL :5433)</li>
+          <li data-en="<strong>Account Service</strong> <code>@Readiness</code> : checks connection to <code>banking_account_db</code> (PostgreSQL:5434)"><strong>Account Service</strong> <code>@Readiness</code> : vérifie la connexion à <code>banking_account_db</code> (PostgreSQL :5434)</li>
+          <li data-en="<strong>API Gateway</strong> <code>ServicesHealthCheck @Readiness</code> : invoke <code>GET /health/ready</code> of the two services — DOWN if one is unavailable"><strong>API Gateway</strong> <code>ServicesHealthCheck @Readiness</code> : appelle <code>GET /health/ready</code> des deux services — DOWN si l'un est indisponible</li>
         </ul>
-        <p>Les sondes <code>@Liveness</code> (<code>ClientServiceLivenessCheck</code>, <code>AccountServiceLivenessCheck</code>, <code>GatewayLivenessCheck</code>) vérifient uniquement l'état interne (mémoire, threads) sans dépendances externes.</p>
-        <p><strong>Endpoints exposés :</strong> <code>GET /health/ready</code> et <code>GET /health/live</code> (MicroProfile Health 4.0)</p>
-        <p><strong>Source :</strong> <code>ServicesHealthCheck</code> (API Gateway), <code>ClientServiceHealthCheck</code>, <code>AccountServiceHealthCheck</code></p>
+        <p data-en="The probes <code>@Liveness</code> (<code>ClientServiceLivenessCheck</code>, <code>AccountServiceLivenessCheck</code>, <code>GatewayLivenessCheck</code>) only check the internal state (memory, threads) without external dependencies.">Les sondes <code>@Liveness</code> (<code>ClientServiceLivenessCheck</code>, <code>AccountServiceLivenessCheck</code>, <code>GatewayLivenessCheck</code>) vérifient uniquement l'état interne (mémoire, threads) sans dépendances externes.</p>
+        <p data-en="<strong>Exposed Endpoints:</strong> <code>GET /health/ready</code> and <code>GET /health/live</code> (MicroProfile Health 4.0)"><strong>Endpoints exposés :</strong> <code>GET /health/ready</code> et <code>GET /health/live</code> (MicroProfile Health 4.0)</p>
+        <p data-en="<strong>Source:</strong> <code>ServicesHealthCheck</code> (API Gateway), <code>ClientServiceHealthCheck</code>, <code>AccountServiceHealthCheck</code>"><strong>Source :</strong> <code>ServicesHealthCheck</code> (API Gateway), <code>ClientServiceHealthCheck</code>, <code>AccountServiceHealthCheck</code></p>
       </div>
     </div>
 
     <hr class="cds--divider"/>
 
     <!-- Récapitulatif -->
-    <h2>Récapitulatif des 12 Règles</h2>
+    <h2 data-en="Summary of the 12 Rules">Récapitulatif des 12 Règles</h2>
     <div class="cds--data-table-container">
       <table class="cds--data-table">
         <thead>
-          <tr><th>#</th><th>Règle</th><th>Catégorie</th><th>Source principale</th></tr>
+          <tr><th>#</th><th data-en="Rule">Règle</th><th data-en="Category">Catégorie</th><th data-en="Primary Source">Source principale</th></tr>
         </thead>
         <tbody>
           <tr>
             <td><strong>R1</strong></td>
-            <td>Client doit exister avant création d'un compte</td>
-            <td><span class="cds--tag cds--tag--red">Critique</span></td>
+            <td data-en="Client must exist before creating an account">Client doit exister avant création d'un compte</td>
+            <td data-en="<span class=&quot;cds--tag cds--tag--red&quot;>Review</span>"><span class="cds--tag cds--tag--red">Critique</span></td>
             <td><code>AccountService</code> + <code>ClientServiceClient @Fallback</code></td>
           </tr>
           <tr>
             <td><strong>R2</strong></td>
-            <td>Solde ≥ 0 — dépôt/retrait/transfert validés</td>
-            <td><span class="cds--tag cds--tag--red">Critique</span></td>
-            <td>Modèle de domaine <code>Account</code></td>
+            <td data-en="Balance ≥ 0 — deposits/withdrawals/transfers validated">Solde ≥ 0 — dépôt/retrait/transfert validés</td>
+            <td data-en="<span class=&quot;cds--tag cds--tag--red&quot;>Review</span>"><span class="cds--tag cds--tag--red">Critique</span></td>
+            <td data-en="Domain Model <code>Account</code>">Modèle de domaine <code>Account</code></td>
           </tr>
           <tr>
             <td><strong>R3</strong></td>
-            <td>Compte SUSPENDED ou CLOSED — aucune opération financière</td>
-            <td><span class="cds--tag cds--tag--red">Critique</span></td>
+            <td data-en="Account SUSPENDED or CLOSED — no financial operations">Compte SUSPENDED ou CLOSED — aucune opération financière</td>
+            <td data-en="<span class=&quot;cds--tag cds--tag--red&quot;>Review</span>"><span class="cds--tag cds--tag--red">Critique</span></td>
             <td>Guards <code>Account.status</code></td>
           </tr>
           <tr>
             <td><strong>R4</strong></td>
-            <td>Compte ne peut être CLOSED qu'avec solde = 0</td>
-            <td><span class="cds--tag cds--tag--red">Critique</span></td>
+            <td data-en="Account can be closed only if balance = 0">Compte ne peut être CLOSED qu'avec solde = 0</td>
+            <td data-en="<span class=&quot;cds--tag cds--tag--red&quot;>Review</span>"><span class="cds--tag cds--tag--red">Critique</span></td>
             <td><code>Account.close()</code></td>
           </tr>
           <tr>
             <td><strong>R5</strong></td>
-            <td>Circuit Breaker : 50% échecs / 4 req → ouvert 5s → 2 succès</td>
+            <td data-en="Circuit Breaker: 50% failures / 4 req -> open 5s -> 2 successes">Circuit Breaker : 50% échecs / 4 req → ouvert 5s → 2 succès</td>
             <td><span class="cds--tag cds--tag--warm">Fault Tolerance</span></td>
-            <td><code>@CircuitBreaker</code> sur REST clients</td>
+            <td data-en="<code>@CircuitBreaker</code> on REST clients"><code>@CircuitBreaker</code> sur REST clients</td>
           </tr>
           <tr>
             <td><strong>R6</strong></td>
-            <td>Retry : 3 tentatives + 1s de délai</td>
+            <td data-en="Retry: 3 attempts + 1s delay">Retry : 3 tentatives + 1s de délai</td>
             <td><span class="cds--tag cds--tag--warm">Fault Tolerance</span></td>
             <td><code>@Retry(maxRetries=3, delay=1000)</code></td>
           </tr>
           <tr>
             <td><strong>R7</strong></td>
-            <td>Timeout : 2s (Client Svc) / 3–5s (API Gateway)</td>
+            <td data-en="Timeout: 2s (Client Service) / 3-5s (API Gateway)">Timeout : 2s (Client Svc) / 3–5s (API Gateway)</td>
             <td><span class="cds--tag cds--tag--warm">Fault Tolerance</span></td>
-            <td><code>@Timeout</code> sur méthodes REST clients</td>
+            <td data-en="<code>@Timeout</code> on REST client methods"><code>@Timeout</code> sur méthodes REST clients</td>
           </tr>
           <tr>
             <td><strong>R8</strong></td>
-            <td>Fallback : toutes méthodes REST ont une valeur de secours</td>
+            <td data-en="Fallback: all REST methods have a fallback value">Fallback : toutes méthodes REST ont une valeur de secours</td>
             <td><span class="cds--tag cds--tag--green">Fault Tolerance</span></td>
             <td><code>@Fallback</code> annotations</td>
           </tr>
           <tr>
             <td><strong>R9</strong></td>
-            <td>Bulkhead : max 10 appels concurrents (BankingAggregationService)</td>
+            <td data-en="Bulkhead: max 10 concurrent calls (BankingAggregationService)">Bulkhead : max 10 appels concurrents (BankingAggregationService)</td>
             <td><span class="cds--tag cds--tag--blue">Fault Tolerance</span></td>
             <td><code>@Bulkhead(10)</code></td>
           </tr>
           <tr>
             <td><strong>R10</strong></td>
-            <td>Database per Service — aucun accès SQL cross-service</td>
+            <td data-en="Database per Service — no cross-service SQL access">Database per Service — aucun accès SQL cross-service</td>
             <td><span class="cds--tag cds--tag--teal">Architecture</span></td>
-            <td>Décision d'architecture, persistence.xml</td>
+            <td data-en="Architecture Decision, persistence.xml">Décision d'architecture, persistence.xml</td>
           </tr>
           <tr>
             <td><strong>R11</strong></td>
-            <td>Versioning API : v1 (deprecated) + v2 (courant)</td>
+            <td data-en="Versioning API: v1 (deprecated) + v2 (current)">Versioning API : v1 (deprecated) + v2 (courant)</td>
             <td><span class="cds--tag cds--tag--teal">Architecture</span></td>
             <td><code>ClientResource</code> + <code>AccountResource</code></td>
           </tr>
           <tr>
             <td><strong>R12</strong></td>
-            <td>Readiness vérifie DB locale + services amont (API Gateway)</td>
+            <td data-en="Readiness checks local DB + upstream services (API Gateway)">Readiness vérifie DB locale + services amont (API Gateway)</td>
             <td><span class="cds--tag cds--tag--teal">Architecture</span></td>
             <td><code>ServicesHealthCheck @Readiness</code></td>
           </tr>
@@ -321,5 +327,6 @@
 <footer class="cds--footer">
   Banking Microservices Architecture — Lab 08 · Java 17 / Jakarta EE 10 / MicroProfile 6.0 / Open Liberty · © 2025 Olivier Planson
 </footer>
+<script src="assets/lang-toggle.js"></script>
 </body>
 </html>

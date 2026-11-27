@@ -4,37 +4,43 @@
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Diagrammes de Séquence — Banking Hexagonal App · Lab 07</title>
+  <title data-en="Sequence Diagrams — Banking Hexagonal App · Lab 07">Diagrammes de Séquence — Banking Hexagonal App · Lab 07</title>
   <link rel="stylesheet" href="assets/carbon.css"/>
+  <link rel="stylesheet" href="assets/lang-toggle.css"/>
 </head>
 <body>
 <header class="cds--header">
   <a class="cds--header__name" href="index.html">🏦 Banking App<span>Lab 07 — Hexagonal</span></a>
+  <div class="lang-toggle" id="lang-toggle" role="group" aria-label="Language / Langue">
+    <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+    <span class="sep">|</span>
+    <button type="button" data-set-lang="fr" aria-pressed="true" class="active">FR</button>
+  </div>
 </header>
 <div class="cds--shell">
   <nav class="cds--side-nav">
     <p class="cds--side-nav__section-title">Navigation</p>
-    <a class="cds--side-nav__link" href="index.html"><i class="icon">⊞</i> Vue d'ensemble</a>
-    <a class="cds--side-nav__link" href="functional.html"><i class="icon">⚙</i> Architecture Fonctionnelle</a>
-    <a class="cds--side-nav__link" href="technical.html"><i class="icon">🔧</i> Architecture Technique</a>
-    <a class="cds--side-nav__link" href="hexagonal.html"><i class="icon">⬡</i> Architecture Hexagonale</a>
+    <a class="cds--side-nav__link" href="index.html" data-en="<i class=&quot;icon&quot;>⊞</i> Overview"><i class="icon">⊞</i> Vue d'ensemble</a>
+    <a class="cds--side-nav__link" href="functional.html" data-en="<i class=&quot;icon&quot;>⚙</i> Functional Architecture"><i class="icon">⚙</i> Architecture Fonctionnelle</a>
+    <a class="cds--side-nav__link" href="technical.html" data-en="<i class=&quot;icon&quot;>🔧</i> Technical Architecture"><i class="icon">🔧</i> Architecture Technique</a>
+    <a class="cds--side-nav__link" href="hexagonal.html" data-en="<i class=&quot;icon&quot;>⬡</i> Hexagonal Architecture"><i class="icon">⬡</i> Architecture Hexagonale</a>
     <a class="cds--side-nav__link" href="ddd.html"><i class="icon">◈</i> Bounded Contexts DDD</a>
-    <a class="cds--side-nav__link active" href="sequences.html"><i class="icon">↔</i> Diagrammes de Séquence</a>
-    <a class="cds--side-nav__link" href="rules.html"><i class="icon">📋</i> Règles Métier</a>
+    <a class="cds--side-nav__link active" href="sequences.html" data-en="<i class=&quot;icon&quot;>↔</i> Sequence Diagrams"><i class="icon">↔</i> Diagrammes de Séquence</a>
+    <a class="cds--side-nav__link" href="rules.html" data-en="<i class=&quot;icon&quot;>📋</i> Business Rules"><i class="icon">📋</i> Règles Métier</a>
   </nav>
   <main class="cds--content">
-    <div class="cds--breadcrumb">
+    <div class="cds--breadcrumb" data-en="<a href=&quot;index.html&quot;>Overview</a><span class=&quot;sep&quot;>/</span> <span class=&quot;current&quot;>Sequence Diagrams</span>">
       <a href="index.html">Vue d'ensemble</a><span class="sep">/</span>
       <span class="current">Diagrammes de Séquence</span>
     </div>
-    <h1>Diagrammes de Séquence</h1>
-    <p class="page-lead">Trois scénarios clés illustrant le flux d'appel complet à travers toutes les couches hexagonales : adaptateur primaire → port primaire → service applicatif → domaine → port secondaire → adaptateur secondaire.</p>
+    <h1 data-en="Sequence Diagrams">Diagrammes de Séquence</h1>
+    <p class="page-lead" data-en="Three key scenarios illustrating the complete call flow through all hexagonal layers: primary adapter → primary port → application service → domain → secondary port → secondary adapter.">Trois scénarios clés illustrant le flux d'appel complet à travers toutes les couches hexagonales : adaptateur primaire → port primaire → service applicatif → domaine → port secondaire → adaptateur secondaire.</p>
 
     <!-- ═══════════════════════════════════════════════════════
          SD1 — Dépôt via REST V2
     ═══════════════════════════════════════════════════════ -->
-    <h2>SD1 — Dépôt via REST V2</h2>
-    <p>Séquence complète d'un dépôt monétaire via l'adaptateur primaire REST v2, incluant la validation, la persistance et la publication d'événement.</p>
+    <h2 data-en="SD1 — REST Deposit V2">SD1 — Dépôt via REST V2</h2>
+    <p data-en="Complete Sequence of a Monetary Deposit via the Primary REST v2 Adapter, Including Validation, Persistence, and Event Publication.">Séquence complète d'un dépôt monétaire via l'adaptateur primaire REST v2, incluant la validation, la persistance et la publication d'événement.</p>
 
     <div class="arch-box" style="overflow-x:auto;">
       <svg viewBox="0 0 860 480" width="100%" style="max-width:860px;font-family:'IBM Plex Mono','Courier New',monospace;font-size:10.5px;">
@@ -96,11 +102,11 @@
 
         <!-- 8 guard checks -->
         <rect x="412" y="244" width="78" height="28" rx="2" fill="#fff9c4" stroke="#f1c21b" stroke-width="1"/>
-        <text x="451" y="256" text-anchor="middle" font-size="8" fill="#5d4037">valide: actif?</text>
-        <text x="451" y="267" text-anchor="middle" font-size="8" fill="#5d4037">montant &gt; 0? devise?</text>
+        <text x="451" y="256" text-anchor="middle" font-size="8" fill="#5d4037" data-en="valid: active?">valide: actif?</text>
+        <text x="451" y="267" text-anchor="middle" font-size="8" fill="#5d4037" data-en="Amount &amp;gt; 0? Currency?">montant &gt; 0? devise?</text>
 
         <!-- 9 event -->
-        <text x="451" y="294" text-anchor="middle" font-size="8" fill="#491d8b">⊕ MoneyDepositedEvent ajouté</text>
+        <text x="451" y="294" text-anchor="middle" font-size="8" fill="#491d8b" data-en="⊕ MoneyDepositedEvent added">⊕ MoneyDepositedEvent ajouté</text>
         <line x1="450" y1="298" x2="450" y2="298" stroke="#491d8b" stroke-width="1"/>
 
         <!-- 10 save -->
@@ -123,8 +129,8 @@
     <!-- ═══════════════════════════════════════════════════════
          SD2 — Transfert avec frais
     ═══════════════════════════════════════════════════════ -->
-    <h2>SD2 — Transfert avec Calcul de Frais</h2>
-    <p>Virement entre deux comptes incluant le calcul des frais selon le statut client (premium = gratuit, standard = 1% min 1€ max 50€).</p>
+    <h2 data-en="SD2 — Transfer with Fee Calculation">SD2 — Transfert avec Calcul de Frais</h2>
+    <p data-en="Transfer between two accounts including fee calculation based on client status (premium = free, standard = 1% minimum 1€ maximum 50€).">Virement entre deux comptes incluant le calcul des frais selon le statut client (premium = gratuit, standard = 1% min 1€ max 50€).</p>
 
     <div class="arch-box" style="overflow-x:auto;">
       <svg viewBox="0 0 820 500" width="100%" style="max-width:820px;font-family:'IBM Plex Mono','Courier New',monospace;font-size:10.5px;">
@@ -172,8 +178,8 @@
 
         <!-- 5 fee calculation -->
         <rect x="358" y="184" width="114" height="34" rx="2" fill="#e8daff" stroke="#8a3ffc" stroke-width="1"/>
-        <text x="415" y="198" text-anchor="middle" font-size="8.5" fill="#491d8b" font-weight="700">Calcul frais</text>
-        <text x="415" y="211" text-anchor="middle" font-size="8" fill="#491d8b">premium → 0€</text>
+        <text x="415" y="198" text-anchor="middle" font-size="8.5" fill="#491d8b" font-weight="700" data-en="Calculate Fees">Calcul frais</text>
+        <text x="415" y="211" text-anchor="middle" font-size="8" fill="#491d8b" data-en="premium → €0">premium → 0€</text>
         <text x="415" y="222" text-anchor="middle" font-size="8" fill="#491d8b">standard → max(1, min(50, amt×1%))</text>
 
         <!-- 6 from.withdraw -->
@@ -193,7 +199,7 @@
         <!-- 9 publish events -->
         <line x1="295" y1="326" x2="750" y2="326" stroke="#0f62fe" stroke-width="1.5" marker-end="url(#b1)"/>
         <text x="522" y="321" text-anchor="middle" font-size="8.5" fill="#491d8b">publishEvents(×2 MoneyTransferredEvent)</text>
-        <text x="755" y="342" text-anchor="middle" font-size="8" fill="#004144">CDI Events fired ✓</text>
+        <text x="755" y="342" text-anchor="middle" font-size="8" fill="#004144" data-en="CDI Events fired ✔">CDI Events fired ✓</text>
 
         <!-- 10 return -->
         <line x1="170" y1="380" x2="60" y2="380" stroke="#198038" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#b2)"/>
@@ -204,8 +210,8 @@
     <!-- ═══════════════════════════════════════════════════════
          SD3 — Création client + upgrade premium
     ═══════════════════════════════════════════════════════ -->
-    <h2>SD3 — Création Client et Passage Premium</h2>
-    <p>Deux appels REST successifs : création d'un client puis montée en grade premium.</p>
+    <h2 data-en="SD3 — Client Creation and Premium Upgrade">SD3 — Création Client et Passage Premium</h2>
+    <p data-en="Two consecutive REST calls: creating a client and then upgrading to premium grade.">Deux appels REST successifs : création d'un client puis montée en grade premium.</p>
 
     <div class="arch-box" style="overflow-x:auto;">
       <svg viewBox="0 0 740 480" width="100%" style="max-width:740px;font-family:'IBM Plex Mono','Courier New',monospace;font-size:10.5px;">
@@ -231,7 +237,7 @@
         <line x1="670" y1="46" x2="670" y2="480" stroke="#c6c6c6" stroke-width="1" stroke-dasharray="4,3"/>
 
         <!-- === PHASE 1 : Create client === -->
-        <text x="380" y="68" text-anchor="middle" font-size="9" fill="#525252" font-style="italic">— Phase 1 : Création client —</text>
+        <text x="380" y="68" text-anchor="middle" font-size="9" fill="#525252" font-style="italic" data-en="— Phase 1: Client Creation —">— Phase 1 : Création client —</text>
         <!-- 1 -->
         <line x1="55" y1="82" x2="165" y2="82" stroke="#0f62fe" stroke-width="1.5" marker-end="url(#c1)"/>
         <text x="110" y="77" text-anchor="middle" font-size="8.5" fill="#0f62fe">POST /api/v2/clients {name, email}</text>
@@ -244,7 +250,7 @@
         <line x1="297" y1="124" x2="535" y2="124" stroke="#0f62fe" stroke-width="1.5" marker-end="url(#c1)"/>
         <text x="415" y="119" text-anchor="middle" font-size="8.5" fill="#0f62fe">existsByEmail(email)</text>
         <line x1="535" y1="140" x2="302" y2="140" stroke="#198038" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#c2)"/>
-        <text x="415" y="135" text-anchor="middle" font-size="8.5" fill="#198038">false → email disponible</text>
+        <text x="415" y="135" text-anchor="middle" font-size="8.5" fill="#198038" data-en="false → email available">false → email disponible</text>
 
         <!-- 4 create domain object -->
         <line x1="297" y1="160" x2="415" y2="160" stroke="#0f62fe" stroke-width="1.5" marker-end="url(#c1)"/>
@@ -262,7 +268,7 @@
 
         <!-- === PHASE 2 : upgrade premium === -->
         <line x1="20" y1="244" x2="720" y2="244" stroke="#e0e0e0" stroke-width="1" stroke-dasharray="6,4"/>
-        <text x="380" y="258" text-anchor="middle" font-size="9" fill="#525252" font-style="italic">— Phase 2 : Montée en grade premium —</text>
+        <text x="380" y="258" text-anchor="middle" font-size="9" fill="#525252" font-style="italic" data-en="— Phase 2: Premium Upgrade —">— Phase 2 : Montée en grade premium —</text>
         <!-- 7 -->
         <line x1="55" y1="272" x2="165" y2="272" stroke="#0f62fe" stroke-width="1.5" marker-end="url(#c1)"/>
         <text x="110" y="267" text-anchor="middle" font-size="8.5" fill="#0f62fe">POST /api/v2/clients/{id}/premium</text>
@@ -283,7 +289,7 @@
 
         <!-- 11 guard -->
         <rect x="370" y="358" width="100" height="20" rx="2" fill="#fdf6dd" stroke="#f1c21b" stroke-width="1"/>
-        <text x="420" y="372" text-anchor="middle" font-size="8" fill="#8c4f00">valide: pas déjà premium</text>
+        <text x="420" y="372" text-anchor="middle" font-size="8" fill="#8c4f00" data-en="valid: not already premium">valide: pas déjà premium</text>
 
         <!-- 12 save -->
         <line x1="297" y1="390" x2="535" y2="390" stroke="#0f62fe" stroke-width="1.5" marker-end="url(#c1)"/>
@@ -299,5 +305,6 @@
   </main>
 </div>
 <footer class="cds--footer">Banking Hexagonal Architecture Application — Lab 07 · Jakarta EE 10 · Java 17 · © 2025 Olivier Planson</footer>
+<script src="assets/lang-toggle.js"></script>
 </body>
 </html>

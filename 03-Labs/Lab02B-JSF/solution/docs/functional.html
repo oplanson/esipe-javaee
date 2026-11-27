@@ -4,41 +4,47 @@
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Architecture Fonctionnelle — Banking JSF Application Lab 02B</title>
+  <title data-en="Functional Architecture — Banking JSF Application Lab 02B">Architecture Fonctionnelle — Banking JSF Application Lab 02B</title>
   <link rel="stylesheet" href="assets/carbon.css"/>
+  <link rel="stylesheet" href="assets/lang-toggle.css"/>
 </head>
 <body>
 
 <header class="cds--header">
-  <a class="cds--header__name" href="index.html">Banking JSF Application<span>Documentation Technique — Lab 02B</span></a>
+  <a class="cds--header__name" href="index.html" data-en="Banking JSF Application<span>Technical Documentation — Lab 02B</span>">Banking JSF Application<span>Documentation Technique — Lab 02B</span></a>
+  <div class="lang-toggle" id="lang-toggle" role="group" aria-label="Language / Langue">
+    <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+    <span class="sep">|</span>
+    <button type="button" data-set-lang="fr" aria-pressed="true" class="active">FR</button>
+  </div>
 </header>
 
 <div class="cds--shell">
   <nav class="cds--side-nav">
     <p class="cds--side-nav__section-title">Documentation</p>
-    <a class="cds--side-nav__link" href="index.html"><i class="icon">⊙</i> Vue d'ensemble</a>
-    <a class="cds--side-nav__link active" href="functional.html"><i class="icon">⊞</i> Architecture Fonctionnelle</a>
-    <a class="cds--side-nav__link" href="technical.html"><i class="icon">⊟</i> Architecture Technique</a>
-    <a class="cds--side-nav__link" href="sequences.html"><i class="icon">⇄</i> Diagrammes de Séquences</a>
-    <a class="cds--side-nav__link" href="rules.html"><i class="icon">≡</i> Règles de Gestion</a>
+    <a class="cds--side-nav__link" href="index.html" data-en="<i class=&quot;icon&quot;>⊙</i> Overview"><i class="icon">⊙</i> Vue d'ensemble</a>
+    <a class="cds--side-nav__link active" href="functional.html" data-en="<i class=&quot;icon&quot;>⊞</i> Functional Architecture"><i class="icon">⊞</i> Architecture Fonctionnelle</a>
+    <a class="cds--side-nav__link" href="technical.html" data-en="<i class=&quot;icon&quot;>⊟</i> Technical Architecture"><i class="icon">⊟</i> Architecture Technique</a>
+    <a class="cds--side-nav__link" href="sequences.html" data-en="<i class=&quot;icon&quot;>⇄</i> Sequence Diagrams"><i class="icon">⇄</i> Diagrammes de Séquences</a>
+    <a class="cds--side-nav__link" href="rules.html" data-en="<i class=&quot;icon&quot;>≡</i> Business Rules"><i class="icon">≡</i> Règles de Gestion</a>
   </nav>
 
   <main class="cds--content">
 
     <nav class="cds--breadcrumb">
-      <a href="index.html">Vue d'ensemble</a>
+      <a href="index.html" data-en="Overview">Vue d'ensemble</a>
       <span class="sep">/</span>
-      <span class="current">Architecture Fonctionnelle</span>
+      <span class="current" data-en="Functional Architecture">Architecture Fonctionnelle</span>
     </nav>
 
-    <h1>Architecture Fonctionnelle</h1>
-    <p class="page-lead">
+    <h1 data-en="Functional Architecture">Architecture Fonctionnelle</h1>
+    <p class="page-lead" data-en="Decomposition into functional domains of the Banking JSF application. Each domain groups its CDI beans, models, and associated Facelets views.">
       Décomposition en domaines fonctionnels de l'application Banking JSF.
       Chaque domaine regroupe ses beans CDI, ses modèles et ses vues Facelets associées.
     </p>
 
     <!-- ── Diagramme global ── -->
-    <h2>Diagramme de composants</h2>
+    <h2 data-en="Component Diagram">Diagramme de composants</h2>
     <div class="arch-box">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 340" font-family="IBM Plex Sans,Arial,sans-serif" font-size="12">
 
@@ -49,7 +55,7 @@
 
         <!-- Arrow Browser -> FacesServlet -->
         <line x1="120" y1="155" x2="185" y2="155" stroke="#525252" stroke-width="1.5" marker-end="url(#arr)"/>
-        <text x="152" y="149" text-anchor="middle" fill="#525252" font-size="10">JSF req.</text>
+        <text x="152" y="149" text-anchor="middle" fill="#525252" font-size="10" data-en="JSF requirement">JSF req.</text>
 
         <!-- FacesServlet -->
         <rect x="185" y="115" width="130" height="80" rx="4" fill="#e8daff" stroke="#491d8b" stroke-width="1.5"/>
@@ -94,7 +100,7 @@
         <rect x="385" y="245" width="150" height="55" rx="4" fill="#f4f4f4" stroke="#c6c6c6" stroke-width="1.5"/>
         <text x="460" y="266" text-anchor="middle" font-weight="600" fill="#525252">Address</text>
         <text x="460" y="282" text-anchor="middle" fill="#525252" font-size="10">Value Object</text>
-        <text x="460" y="297" text-anchor="middle" fill="#525252" font-size="10">rue / ville / cp / pays</text>
+        <text x="460" y="297" text-anchor="middle" fill="#525252" font-size="10" data-en="Street / City / ZIP / Country">rue / ville / cp / pays</text>
         <line x1="460" y1="205" x2="460" y2="245" stroke="#8d8d8d" stroke-width="1" stroke-dasharray="4,3"/>
 
         <!-- EmailValidator -->
@@ -112,7 +118,7 @@
         <line x1="685" y1="205" x2="685" y2="245" stroke="#0043ce" stroke-width="1" stroke-dasharray="4,3"/>
 
         <!-- Labels -->
-        <text x="65" y="200" text-anchor="middle" fill="#525252" font-size="10">Navigateur</text>
+        <text x="65" y="200" text-anchor="middle" fill="#525252" font-size="10" data-en="Browser">Navigateur</text>
         <text x="835" y="195" text-anchor="middle" fill="#525252" font-size="9">In-Mem</text>
 
         <!-- Arrow marker -->
@@ -125,118 +131,118 @@
     </div>
 
     <!-- ── Domaine 1 : Gestion des Clients ── -->
-    <h2>Domaine 1 — Gestion des Clients</h2>
-    <p>Ce domaine couvre le cycle de vie complet d'un client bancaire : création, listage, détail et recherche.</p>
+    <h2 data-en="Domain 1 — Customer Management">Domaine 1 — Gestion des Clients</h2>
+    <p data-en="This domain covers the complete lifecycle of a bank customer: creation, listing, detail, and search.">Ce domaine couvre le cycle de vie complet d'un client bancaire : création, listage, détail et recherche.</p>
 
-    <h3>Beans CDI</h3>
+    <h3 data-en="CDI Beans">Beans CDI</h3>
     <div class="cds--data-table-container">
       <table class="cds--data-table">
         <thead>
-          <tr><th>Bean</th><th>Portée CDI</th><th>Responsabilité</th></tr>
+          <tr><th>Bean</th><th data-en="Scope of CDI">Portée CDI</th><th data-en="Responsibility">Responsabilité</th></tr>
         </thead>
         <tbody>
           <tr>
             <td><code>ClientBean</code></td>
             <td><span class="cds--tag cds--tag--green">@Named @SessionScoped</span></td>
-            <td>Contrôleur JSF — maintient l'état de la session (client sélectionné, résultats de recherche). Relaie les actions UI vers <code>ClientService</code>.</td>
+            <td data-en="JSF Controller — maintains session state (selected client, search results). Relays UI actions to <code>ClientService</code>.">Contrôleur JSF — maintient l'état de la session (client sélectionné, résultats de recherche). Relaie les actions UI vers <code>ClientService</code>.</td>
           </tr>
           <tr>
             <td><code>ClientService</code></td>
             <td><span class="cds--tag cds--tag--warm">@ApplicationScoped</span></td>
-            <td>Service métier singleton — stockage en mémoire (<code>ArrayList</code>), CRUD complet, recherche insensible à la casse.</td>
+            <td data-en="Service singleton - in-memory storage (<code>ArrayList</code>), full CRUD, case-insensitive search.">Service métier singleton — stockage en mémoire (<code>ArrayList</code>), CRUD complet, recherche insensible à la casse.</td>
           </tr>
         </tbody>
       </table>
     </div>
 
-    <h3>Modèles</h3>
+    <h3 data-en="Models">Modèles</h3>
     <div class="tile-grid">
       <div class="cds--tile">
         <h3>Client</h3>
-        <p>Entité principale — identifiant auto-incrémenté, nom, prénom, email, objet <code>Address</code> imbriqué.</p>
+        <p data-en="Main Entity — auto-incremental ID, name, surname, email, nested <code>Address</code> object.">Entité principale — identifiant auto-incrémenté, nom, prénom, email, objet <code>Address</code> imbriqué.</p>
       </div>
       <div class="cds--tile">
         <h3>Account</h3>
-        <p>Compte bancaire associé à un client — numéro de compte, solde, type (courant / épargne).</p>
+        <p data-en="Bank account associated with a client — account number, balance, type (current / savings).">Compte bancaire associé à un client — numéro de compte, solde, type (courant / épargne).</p>
       </div>
       <div class="cds--tile">
         <h3>Address</h3>
-        <p>Value object — rue, ville, code postal, pays. Validé dans le formulaire via <code>f:validateLength</code>.</p>
+        <p data-en="Value object — street, city, postal code, country. Validated in the form via <code>f:validateLength</code>.">Value object — rue, ville, code postal, pays. Validé dans le formulaire via <code>f:validateLength</code>.</p>
       </div>
     </div>
 
-    <h3>Vues Facelets (WEB-INF/views/)</h3>
+    <h3 data-en="Facelets Views (WEB-INF/views/)">Vues Facelets (WEB-INF/views/)</h3>
     <div class="cds--data-table-container">
       <table class="cds--data-table">
         <thead>
-          <tr><th>Fichier</th><th>Rôle</th><th>Fonctionnalités clés</th></tr>
+          <tr><th data-en="File">Fichier</th><th data-en="Role">Rôle</th><th data-en="Key Features">Fonctionnalités clés</th></tr>
         </thead>
         <tbody>
           <tr>
             <td><code>client-list.xhtml</code></td>
-            <td>Liste des clients</td>
-            <td>Tableau de données (<code>h:dataTable</code>), barre de recherche AJAX (<code>f:ajax</code>), bouton suppression avec confirmation.</td>
+            <td data-en="List of Clients">Liste des clients</td>
+            <td data-en="Data Table (<code>h:dataTable</code>), AJAX Search Bar (<code>f:ajax</code>), Delete Button with Confirmation.">Tableau de données (<code>h:dataTable</code>), barre de recherche AJAX (<code>f:ajax</code>), bouton suppression avec confirmation.</td>
           </tr>
           <tr>
             <td><code>client-form.xhtml</code></td>
-            <td>Formulaire de création/édition</td>
-            <td>Champs texte, <code>f:validateLength</code>, validateur email personnalisé, messages d'erreur <code>h:message</code>.</td>
+            <td data-en="Create/Edit Form">Formulaire de création/édition</td>
+            <td data-en="Text fields, <code>f:validateLength</code>, custom email validator, error messages <code>h:message</code>.">Champs texte, <code>f:validateLength</code>, validateur email personnalisé, messages d'erreur <code>h:message</code>.</td>
           </tr>
           <tr>
             <td><code>client-details.xhtml</code></td>
-            <td>Détail d'un client</td>
-            <td>Affichage complet : informations personnelles, adresse, liste des comptes associés.</td>
+            <td data-en="Customer Detail">Détail d'un client</td>
+            <td data-en="Full Display: personal information, address, list of associated accounts.">Affichage complet : informations personnelles, adresse, liste des comptes associés.</td>
           </tr>
         </tbody>
       </table>
     </div>
 
     <!-- ── Domaine 2 : Validation ── -->
-    <h2>Domaine 2 — Validation</h2>
+    <h2 data-en="Domain 2 — Validation">Domaine 2 — Validation</h2>
     <div class="cds--data-table-container">
       <table class="cds--data-table">
         <thead>
-          <tr><th>Validateur</th><th>Type</th><th>Règle vérifiée</th></tr>
+          <tr><th data-en="Validator">Validateur</th><th>Type</th><th data-en="Rule Verified">Règle vérifiée</th></tr>
         </thead>
         <tbody>
           <tr>
             <td><code>EmailValidator</code></td>
             <td><span class="cds--tag cds--tag--red">@FacesValidator</span></td>
-            <td>Regex <code>^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$</code> — rejet des adresses malformées avec message localisé.</td>
+            <td data-en="Regex <code>^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$</code> — reject malformed addresses with localized message.">Regex <code>^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$</code> — rejet des adresses malformées avec message localisé.</td>
           </tr>
           <tr>
             <td><code>f:validateLength</code></td>
             <td><span class="cds--tag cds--tag--blue">Built-in JSF</span></td>
-            <td>Longueur min/max sur le nom (2–100), code postal (4–10). Intégré directement dans les vues Facelets.</td>
+            <td data-en="Minimum/Maximum Length for Name (2-100), Postal Code (4-10). Integrated directly into Facelets Views.">Longueur min/max sur le nom (2–100), code postal (4–10). Intégré directement dans les vues Facelets.</td>
           </tr>
           <tr>
             <td><code>required="true"</code></td>
             <td><span class="cds--tag cds--tag--blue">Built-in JSF</span></td>
-            <td>Champs obligatoires : nom, email, rue, ville, code postal, pays.</td>
+            <td data-en="Required fields: name, email, street, city, postal code, country.">Champs obligatoires : nom, email, rue, ville, code postal, pays.</td>
           </tr>
         </tbody>
       </table>
     </div>
 
     <!-- ── Domaine 3 : Supervision ── -->
-    <h2>Domaine 3 — Supervision (MicroProfile)</h2>
+    <h2 data-en="Domaine 3 — Monitoring (MicroProfile)">Domaine 3 — Supervision (MicroProfile)</h2>
     <div class="cds--data-table-container">
       <table class="cds--data-table">
         <thead>
-          <tr><th>Classe</th><th>Annotation</th><th>Endpoint</th><th>Rôle</th></tr>
+          <tr><th data-en="Class">Classe</th><th>Annotation</th><th>Endpoint</th><th data-en="Role">Rôle</th></tr>
         </thead>
         <tbody>
           <tr>
             <td><code>DatabaseHealthCheck</code></td>
             <td><span class="cds--tag cds--tag--green">@Liveness</span></td>
             <td><code>GET /health/live</code></td>
-            <td>Vérifie que le stockage en mémoire est accessible et que l'application est vivante.</td>
+            <td data-en="Verify that in-memory storage is accessible and the application is alive.">Vérifie que le stockage en mémoire est accessible et que l'application est vivante.</td>
           </tr>
           <tr>
             <td><code>WebAppReadinessCheck</code></td>
             <td><span class="cds--tag cds--tag--teal">@Readiness</span></td>
             <td><code>GET /health/ready</code></td>
-            <td>Vérifie que le contexte CDI est initialisé et que l'application est prête à traiter des requêtes.</td>
+            <td data-en="Verify that the CDI context is initialized and the application is ready to process requests.">Vérifie que le contexte CDI est initialisé et que l'application est prête à traiter des requêtes.</td>
           </tr>
         </tbody>
       </table>
@@ -244,7 +250,7 @@
 
     <div class="cds--inline-notification">
       <span>ℹ</span>
-      <div>
+      <div data-en="<strong>MicroProfile Health 4.0</strong> — The probes are automatically discovered by Open Liberty and exposed on <code>http://localhost:9080/health</code>. No additional XML configuration is required.">
         <strong>MicroProfile Health 4.0</strong> — Les sondes sont automatiquement découvertes par Open Liberty
         et exposées sur <code>http://localhost:9080/health</code>. Aucune configuration XML supplémentaire n'est requise.
       </div>
@@ -254,5 +260,6 @@
 </div>
 
 <footer class="cds--footer">Made with IBM Bob — Banking JSF Application Lab 02B · Jakarta EE 10 · Open Liberty 23</footer>
+<script src="assets/lang-toggle.js"></script>
 </body>
 </html>

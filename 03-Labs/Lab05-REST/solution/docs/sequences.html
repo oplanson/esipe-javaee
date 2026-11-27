@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Diagrammes de Séquences — Banking REST App · Lab 05</title>
+  <title data-en="Sequence Diagrams — Banking REST App · Lab 05">Diagrammes de Séquences — Banking REST App · Lab 05</title>
   <link rel="stylesheet" href="assets/carbon.css"/>
   <style>
     /* Local sequence diagram styles */
@@ -23,6 +23,7 @@
       margin-bottom: var(--cds-spacing-04);
     }
   </style>
+  <link rel="stylesheet" href="assets/lang-toggle.css"/>
 </head>
 <body>
 
@@ -30,27 +31,32 @@
   <a class="cds--header__name" href="index.html">🏦 Banking REST Application<span>Lab 05</span></a>
   <span class="cds--header__divider">|</span>
   <span style="font-size:.8125rem;color:#c6c6c6;">Jakarta EE 10 · JAX-RS 3.1 · MicroProfile 6.0 · Open Liberty 23</span>
+  <div class="lang-toggle" id="lang-toggle" role="group" aria-label="Language / Langue">
+    <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+    <span class="sep">|</span>
+    <button type="button" data-set-lang="fr" aria-pressed="true" class="active">FR</button>
+  </div>
 </header>
 
 <div class="cds--shell">
   <nav class="cds--side-nav" aria-label="Navigation">
     <p class="cds--side-nav__section-title">Documentation</p>
-    <a class="cds--side-nav__link" href="index.html"><i class="icon">🏠</i>Vue d'ensemble</a>
-    <a class="cds--side-nav__link" href="functional.html"><i class="icon">⚙️</i>Architecture Fonctionnelle</a>
-    <a class="cds--side-nav__link" href="technical.html"><i class="icon">🔧</i>Architecture Technique</a>
-    <a class="cds--side-nav__link active" href="sequences.html"><i class="icon">🔄</i>Diagrammes de Séquences</a>
-    <a class="cds--side-nav__link" href="rules.html"><i class="icon">📋</i>Règles Métier</a>
+    <a class="cds--side-nav__link" href="index.html" data-en="<i class=&quot;icon&quot;>🏠</i>Overview"><i class="icon">🏠</i>Vue d'ensemble</a>
+    <a class="cds--side-nav__link" href="functional.html" data-en="<i class=&quot;icon&quot;>⚙️</i>Functional Architecture"><i class="icon">⚙️</i>Architecture Fonctionnelle</a>
+    <a class="cds--side-nav__link" href="technical.html" data-en="<i class=&quot;icon&quot;>🔧</i>Technical Architecture"><i class="icon">🔧</i>Architecture Technique</a>
+    <a class="cds--side-nav__link active" href="sequences.html" data-en="<i class=&quot;icon&quot;>🔄</i>Sequence Diagrams"><i class="icon">🔄</i>Diagrammes de Séquences</a>
+    <a class="cds--side-nav__link" href="rules.html" data-en="<i class=&quot;icon&quot;>📋</i>Business Rules"><i class="icon">📋</i>Règles Métier</a>
   </nav>
 
   <main class="cds--content">
     <nav class="cds--breadcrumb">
-      <a href="index.html">Accueil</a>
+      <a href="index.html" data-en="Home">Accueil</a>
       <span class="sep">/</span>
-      <span class="current">Diagrammes de Séquences</span>
+      <span class="current" data-en="Sequence Diagrams">Diagrammes de Séquences</span>
     </nav>
 
-    <h1>Diagrammes de Séquences</h1>
-    <p class="page-lead">
+    <h1 data-en="Sequence Diagrams">Diagrammes de Séquences</h1>
+    <p class="page-lead" data-en="Three scenarios illustrate the complete flow of an HTTP request through JAX-RS, CDI, and JPA layers, including validation, exception handling, and CDI events.">
       Trois scénarios illustrent le flux complet d'une requête HTTP à travers les couches JAX-RS,
       CDI et JPA, incluant la validation, la gestion des exceptions et les événements CDI.
     </p>
@@ -58,10 +64,10 @@
     <!-- ════════════════════════════════════════════
          SD1 — Création d'un client (POST /api/clients)
          ════════════════════════════════════════════ -->
-    <h2>SD1 — Création d'un client — <code>POST /api/clients</code></h2>
+    <h2 data-en="SD1 - Creating a Client - <code>POST /api/clients</code>">SD1 — Création d'un client — <code>POST /api/clients</code></h2>
     <div class="seq-box">
-      <h3>Diagramme de séquence</h3>
-      <svg viewBox="0 0 820 420" width="100%" font-family="'IBM Plex Sans','Helvetica Neue',Arial,sans-serif" font-size="11" role="img" aria-label="SD1 Création client">
+      <h3 data-en="Sequence Diagram">Diagramme de séquence</h3>
+      <svg data-aria-label-en="SD1 Create Client" viewBox="0 0 820 420" width="100%" font-family="'IBM Plex Sans','Helvetica Neue',Arial,sans-serif" font-size="11" role="img" aria-label="SD1 Création client">
         <defs>
           <marker id="s1a" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3z" fill="#0f62fe"/></marker>
           <marker id="s1b" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3z" fill="#525252"/></marker>
@@ -103,7 +109,7 @@
 
         <!-- Alt : Validation KO -->
         <rect x="230" y="126" width="290" height="44" rx="1" fill="#fff1f1" stroke="#da1e28" stroke-width="1"/>
-        <text x="244" y="141" fill="#da1e28" font-size="9" font-weight="700">[alt] Validation échouée</text>
+        <text x="244" y="141" fill="#da1e28" font-size="9" font-weight="700" data-en="[alt] Validation Failed">[alt] Validation échouée</text>
         <line x1="405" y1="155" x2="234" y2="155" stroke="#da1e28" stroke-width="1.5" stroke-dasharray="3,2" marker-end="url(#s1e)"/>
         <text x="316" y="148" text-anchor="middle" fill="#da1e28" font-size="9">ConstraintViolationException</text>
 
@@ -113,7 +119,7 @@
 
         <!-- Alt : Validation OK -->
         <rect x="230" y="200" width="470" height="140" rx="1" fill="#defbe6" stroke="#198038" stroke-width="1"/>
-        <text x="244" y="215" fill="#198038" font-size="9" font-weight="700">[alt] Validation réussie</text>
+        <text x="244" y="215" fill="#198038" font-size="9" font-weight="700" data-en="[alt] Success">[alt] Validation réussie</text>
 
         <!-- Step 3 : ClientService.create() -->
         <line x1="230" y1="230" x2="581" y2="230" stroke="#0f62fe" stroke-width="1.5" marker-end="url(#s1a)"/>
@@ -129,7 +135,7 @@
 
         <!-- Observer handles -->
         <rect x="700" y="282" width="110" height="18" rx="1" fill="#e8daff"/>
-        <text x="755" y="294" text-anchor="middle" fill="#491d8b" font-size="9">notification envoyée</text>
+        <text x="755" y="294" text-anchor="middle" fill="#491d8b" font-size="9" data-en="Notification sent">notification envoyée</text>
 
         <!-- Return 201 -->
         <line x1="581" y1="318" x2="234" y2="318" stroke="#525252" stroke-width="1.5" stroke-dasharray="3,2" marker-end="url(#s1b)"/>
@@ -144,10 +150,10 @@
     <!-- ════════════════════════════════════════════
          SD2 — Retrait de compte
          ════════════════════════════════════════════ -->
-    <h2>SD2 — Retrait de compte — <code>POST /api/accounts/{id}/withdraw?amount=500</code></h2>
+    <h2 data-en="SD2 — Withdrawal — <code>POST /api/accounts/{id}/withdraw?amount=500</code>">SD2 — Retrait de compte — <code>POST /api/accounts/{id}/withdraw?amount=500</code></h2>
     <div class="seq-box">
-      <h3>Diagramme de séquence</h3>
-      <svg viewBox="0 0 820 430" width="100%" font-family="'IBM Plex Sans','Helvetica Neue',Arial,sans-serif" font-size="11" role="img" aria-label="SD2 Retrait de compte">
+      <h3 data-en="Sequence Diagram">Diagramme de séquence</h3>
+      <svg data-aria-label-en="SD2 Account Withdrawal" viewBox="0 0 820 430" width="100%" font-family="'IBM Plex Sans','Helvetica Neue',Arial,sans-serif" font-size="11" role="img" aria-label="SD2 Retrait de compte">
         <defs>
           <marker id="s2a" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3z" fill="#0f62fe"/></marker>
           <marker id="s2b" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3z" fill="#525252"/></marker>
@@ -185,7 +191,7 @@
 
         <!-- Step 2 : validate amount -->
         <rect x="170" y="94" width="130" height="18" rx="1" fill="#d0e2ff" stroke="#0043ce"/>
-        <text x="235" y="106" text-anchor="middle" fill="#0043ce" font-size="9">validate amount &gt; 0</text>
+        <text x="235" y="106" text-anchor="middle" fill="#0043ce" font-size="9" data-en="Validate amount &amp;gt; 0">validate amount &gt; 0</text>
 
         <!-- Step 3 : AccountService.withdraw -->
         <line x1="235" y1="124" x2="411" y2="124" stroke="#0f62fe" stroke-width="1.5" marker-end="url(#s2a)"/>
@@ -201,21 +207,21 @@
 
         <!-- Alt : fonds insuffisants -->
         <rect x="350" y="178" width="360" height="48" rx="1" fill="#fff1f1" stroke="#da1e28" stroke-width="1"/>
-        <text x="364" y="193" fill="#da1e28" font-size="9" font-weight="700">[alt] Solde insuffisant</text>
+        <text x="364" y="193" fill="#da1e28" font-size="9" font-weight="700" data-en="[alt] Insufficient Balance">[alt] Solde insuffisant</text>
         <line x1="595" y1="208" x2="419" y2="208" stroke="#da1e28" stroke-width="1.5" stroke-dasharray="3,2" marker-end="url(#s2e)"/>
-        <text x="507" y="200" text-anchor="middle" fill="#da1e28" font-size="9">throw IllegalArgumentException("Fonds insuffisants")</text>
+        <text x="507" y="200" text-anchor="middle" fill="#da1e28" font-size="9" data-en="throw IllegalArgumentException(&quot;Insufficient Funds&quot;)">throw IllegalArgumentException("Fonds insuffisants")</text>
 
         <!-- 400 response -->
         <line x1="235" y1="238" x2="69" y2="238" stroke="#da1e28" stroke-width="1.5" stroke-dasharray="3,2" marker-end="url(#s2e)"/>
-        <text x="145" y="230" text-anchor="middle" fill="#da1e28" font-size="9">400 Bad Request · "Fonds insuffisants"</text>
+        <text x="145" y="230" text-anchor="middle" fill="#da1e28" font-size="9" data-en="400 Bad Request: &quot;Insufficient Funds&quot;">400 Bad Request · "Fonds insuffisants"</text>
 
         <!-- Alt : fonds OK -->
         <rect x="350" y="256" width="360" height="120" rx="1" fill="#defbe6" stroke="#198038" stroke-width="1"/>
-        <text x="364" y="271" fill="#198038" font-size="9" font-weight="700">[alt] Solde suffisant</text>
+        <text x="364" y="271" fill="#198038" font-size="9" font-weight="700" data-en="[alt] Sufficient Balance">[alt] Solde suffisant</text>
 
         <!-- balance update -->
         <rect x="530" y="280" width="130" height="18" rx="1" fill="#d9fbfb" stroke="#004144"/>
-        <text x="595" y="292" text-anchor="middle" fill="#004144" font-size="9">balance -= 500  (balanceAfter calculé)</text>
+        <text x="595" y="292" text-anchor="middle" fill="#004144" font-size="9" data-en="balance -= 500 (balanceAfter calculated)">balance -= 500  (balanceAfter calculé)</text>
 
         <!-- Transaction record -->
         <rect x="350" y="304" width="130" height="18" rx="1" fill="#e8daff" stroke="#491d8b"/>
@@ -230,17 +236,17 @@
         <text x="327" y="350" text-anchor="middle" fill="#525252" font-size="9">em.merge(account)</text>
 
         <line x1="235" y1="386" x2="69" y2="386" stroke="#198038" stroke-width="1.5" stroke-dasharray="3,2" marker-end="url(#s2g)"/>
-        <text x="145" y="378" text-anchor="middle" fill="#198038" font-size="10">200 OK  {account JSON mis à jour}</text>
+        <text x="145" y="378" text-anchor="middle" fill="#198038" font-size="10" data-en="200 OK {account JSON updated}">200 OK  {account JSON mis à jour}</text>
       </svg>
     </div>
 
     <!-- ════════════════════════════════════════════
          SD3 — Virement entre comptes
          ════════════════════════════════════════════ -->
-    <h2>SD3 — Virement entre comptes — <code>POST /api/accounts/{fromId}/transfer?toId=2&amp;amount=100</code></h2>
+    <h2 data-en="SD3 — Transfer Between Accounts — <code>POST /api/accounts/{fromId}/transfer?toId=2&amp;amp;amount=100</code>">SD3 — Virement entre comptes — <code>POST /api/accounts/{fromId}/transfer?toId=2&amp;amount=100</code></h2>
     <div class="seq-box">
-      <h3>Diagramme de séquence</h3>
-      <svg viewBox="0 0 900 480" width="100%" font-family="'IBM Plex Sans','Helvetica Neue',Arial,sans-serif" font-size="11" role="img" aria-label="SD3 Virement entre comptes">
+      <h3 data-en="Sequence Diagram">Diagramme de séquence</h3>
+      <svg data-aria-label-en="SD3 Transfers Between Accounts" viewBox="0 0 900 480" width="100%" font-family="'IBM Plex Sans','Helvetica Neue',Arial,sans-serif" font-size="11" role="img" aria-label="SD3 Virement entre comptes">
         <defs>
           <marker id="s3a" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3z" fill="#0f62fe"/></marker>
           <marker id="s3b" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3z" fill="#525252"/></marker>
@@ -282,7 +288,7 @@
 
         <!-- Step 2 -->
         <line x1="220" y1="104" x2="396" y2="104" stroke="#0f62fe" stroke-width="1.5" marker-end="url(#s3a)"/>
-        <text x="308" y="96" text-anchor="middle" fill="#0f62fe" font-size="10">AccountService.transfer(fromId, toId=2, 100)</text>
+        <text x="308" y="96" text-anchor="middle" fill="#0f62fe" font-size="10" data-en="AccountService.transfer(fromId, toId, amount)">AccountService.transfer(fromId, toId=2, 100)</text>
 
         <!-- Step 3 : find both accounts -->
         <line x1="400" y1="128" x2="566" y2="128" stroke="#0f62fe" stroke-width="1.5" marker-end="url(#s3a)"/>
@@ -290,19 +296,19 @@
 
         <!-- Alt : compte introuvable -->
         <rect x="220" y="142" width="456" height="44" rx="1" fill="#fff1f1" stroke="#da1e28" stroke-width="1"/>
-        <text x="234" y="157" fill="#da1e28" font-size="9" font-weight="700">[alt] Compte source ou destination non trouvé</text>
+        <text x="234" y="157" fill="#da1e28" font-size="9" font-weight="700" data-en="[alt] Source or destination account not found">[alt] Compte source ou destination non trouvé</text>
         <line x1="400" y1="172" x2="224" y2="172" stroke="#da1e28" stroke-width="1.5" stroke-dasharray="3,2" marker-end="url(#s3e)"/>
         <text x="312" y="164" text-anchor="middle" fill="#da1e28" font-size="9">throw NotFoundException → 404</text>
 
         <!-- Alt : solde insuffisant -->
         <rect x="220" y="196" width="456" height="44" rx="1" fill="#fff1f1" stroke="#da1e28" stroke-width="1"/>
-        <text x="234" y="211" fill="#da1e28" font-size="9" font-weight="700">[alt] Solde source insuffisant</text>
+        <text x="234" y="211" fill="#da1e28" font-size="9" font-weight="700" data-en="[alt] Insufficient source balance">[alt] Solde source insuffisant</text>
         <line x1="400" y1="226" x2="224" y2="226" stroke="#da1e28" stroke-width="1.5" stroke-dasharray="3,2" marker-end="url(#s3e)"/>
         <text x="312" y="218" text-anchor="middle" fill="#da1e28" font-size="9">throw IllegalArgumentException → 400</text>
 
         <!-- Alt : succès -->
         <rect x="220" y="248" width="620" height="170" rx="1" fill="#defbe6" stroke="#198038" stroke-width="1"/>
-        <text x="234" y="263" fill="#198038" font-size="9" font-weight="700">[alt] Les deux comptes existent et solde suffisant</text>
+        <text x="234" y="263" fill="#198038" font-size="9" font-weight="700" data-en="[alt] Both accounts exist and sufficient balance">[alt] Les deux comptes existent et solde suffisant</text>
 
         <!-- from.withdraw -->
         <line x1="400" y1="278" x2="566" y2="278" stroke="#0f62fe" stroke-width="1.5" marker-end="url(#s3a)"/>
@@ -335,10 +341,11 @@
     </div>
 
     <hr class="cds--divider"/>
-    <p>Voir aussi <a href="rules.html">les Règles Métier</a> pour les contraintes de validation détaillées.</p>
+    <p data-en="See also <a href=&quot;rules.html&quot;>Business Rules</a> for detailed validation constraints.">Voir aussi <a href="rules.html">les Règles Métier</a> pour les contraintes de validation détaillées.</p>
   </main>
 </div>
 
-<footer class="cds--footer">Banking REST Application — Lab 05 · Jakarta EE 10 · MicroProfile 6.0 · Open Liberty 23 · © 2025 Olivier Planson</footer>
+<footer class="cds--footer" data-en="Banking REST Application - Lab 05 · Jakarta EE 10 · MicroProfile 6.0 · Open Liberty 23 - © 2025 Olivier Planson">Banking REST Application — Lab 05 · Jakarta EE 10 · MicroProfile 6.0 · Open Liberty 23 · © 2025 Olivier Planson</footer>
+<script src="assets/lang-toggle.js"></script>
 </body>
 </html>

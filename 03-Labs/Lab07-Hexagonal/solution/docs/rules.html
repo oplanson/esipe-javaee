@@ -4,76 +4,82 @@
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Règles Métier — Banking Hexagonal App · Lab 07</title>
+  <title data-en="Business Rules — Banking Hexagonal App · Lab 07">Règles Métier — Banking Hexagonal App · Lab 07</title>
   <link rel="stylesheet" href="assets/carbon.css"/>
+  <link rel="stylesheet" href="assets/lang-toggle.css"/>
 </head>
 <body>
 <header class="cds--header">
   <a class="cds--header__name" href="index.html">🏦 Banking App<span>Lab 07 — Hexagonal</span></a>
+  <div class="lang-toggle" id="lang-toggle" role="group" aria-label="Language / Langue">
+    <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+    <span class="sep">|</span>
+    <button type="button" data-set-lang="fr" aria-pressed="true" class="active">FR</button>
+  </div>
 </header>
 <div class="cds--shell">
   <nav class="cds--side-nav">
     <p class="cds--side-nav__section-title">Navigation</p>
-    <a class="cds--side-nav__link" href="index.html"><i class="icon">⊞</i> Vue d'ensemble</a>
-    <a class="cds--side-nav__link" href="functional.html"><i class="icon">⚙</i> Architecture Fonctionnelle</a>
-    <a class="cds--side-nav__link" href="technical.html"><i class="icon">🔧</i> Architecture Technique</a>
-    <a class="cds--side-nav__link" href="hexagonal.html"><i class="icon">⬡</i> Architecture Hexagonale</a>
+    <a class="cds--side-nav__link" href="index.html" data-en="<i class=&quot;icon&quot;>⊞</i> Overview"><i class="icon">⊞</i> Vue d'ensemble</a>
+    <a class="cds--side-nav__link" href="functional.html" data-en="<i class=&quot;icon&quot;>⚙</i> Functional Architecture"><i class="icon">⚙</i> Architecture Fonctionnelle</a>
+    <a class="cds--side-nav__link" href="technical.html" data-en="<i class=&quot;icon&quot;>🔧</i> Technical Architecture"><i class="icon">🔧</i> Architecture Technique</a>
+    <a class="cds--side-nav__link" href="hexagonal.html" data-en="<i class=&quot;icon&quot;>⬡</i> Hexagonal Architecture"><i class="icon">⬡</i> Architecture Hexagonale</a>
     <a class="cds--side-nav__link" href="ddd.html"><i class="icon">◈</i> Bounded Contexts DDD</a>
-    <a class="cds--side-nav__link" href="sequences.html"><i class="icon">↔</i> Diagrammes de Séquence</a>
-    <a class="cds--side-nav__link active" href="rules.html"><i class="icon">📋</i> Règles Métier</a>
+    <a class="cds--side-nav__link" href="sequences.html" data-en="<i class=&quot;icon&quot;>↔</i> Sequence Diagrams"><i class="icon">↔</i> Diagrammes de Séquence</a>
+    <a class="cds--side-nav__link active" href="rules.html" data-en="<i class=&quot;icon&quot;>📋</i> Business Rules"><i class="icon">📋</i> Règles Métier</a>
   </nav>
   <main class="cds--content">
-    <div class="cds--breadcrumb">
+    <div class="cds--breadcrumb" data-en="<a href=&quot;index.html&quot;>Overview</a><span class=&quot;sep&quot;>/</span> <span class=&quot;current&quot;>Business Rules</span>">
       <a href="index.html">Vue d'ensemble</a><span class="sep">/</span>
       <span class="current">Règles Métier</span>
     </div>
-    <h1>Règles Métier</h1>
-    <p class="page-lead">12 règles métier implémentées directement dans le domaine, les objets-valeurs et les services applicatifs. Elles constituent les invariants inviolables de l'application bancaire.</p>
+    <h1 data-en="Business Rules">Règles Métier</h1>
+    <p class="page-lead" data-en="12 business rules implemented directly in the domain, the value objects, and the application services. They constitute the invariants of the banking application.">12 règles métier implémentées directement dans le domaine, les objets-valeurs et les services applicatifs. Elles constituent les invariants inviolables de l'application bancaire.</p>
 
-    <div class="tag-stack">
+    <div class="tag-stack" data-en="<span class=&quot;cds--tag cds--tag--red&quot;>4 Reviews</span> <span class=&quot;cds--tag cds--tag--warm&quot;>2 warnings</span> <span class=&quot;cds--tag cds--tag--blue&quot;>6 standards</span>">
       <span class="cds--tag cds--tag--red">4 critiques</span>
       <span class="cds--tag cds--tag--warm">2 avertissements</span>
       <span class="cds--tag cds--tag--blue">6 standards</span>
     </div>
 
     <!-- Résumé table -->
-    <h2>Tableau Récapitulatif</h2>
+    <h2 data-en="Summary Table">Tableau Récapitulatif</h2>
     <div class="cds--data-table-container">
       <table class="cds--data-table">
-        <thead><tr><th>Règle</th><th>Titre</th><th>Priorité</th><th>Source</th></tr></thead>
+        <thead><tr><th data-en="Rule">Règle</th><th data-en="Title">Titre</th><th data-en="Priority">Priorité</th><th>Source</th></tr></thead>
         <tbody>
-          <tr><td>R1</td><td>Compte inactif — aucune opération</td><td><span class="cds--tag cds--tag--red">Critique</span></td><td><code>Account.deposit() / withdraw() / close()</code></td></tr>
-          <tr><td>R2</td><td>Solde insuffisant</td><td><span class="cds--tag cds--tag--red">Critique</span></td><td><code>Account.withdraw()</code></td></tr>
-          <tr><td>R3</td><td>Solde non nul — clôture refusée</td><td><span class="cds--tag cds--tag--red">Critique</span></td><td><code>Account.close()</code></td></tr>
-          <tr><td>R4</td><td>Devise incohérente</td><td><span class="cds--tag cds--tag--red">Critique</span></td><td><code>Money.add() / subtract()</code></td></tr>
-          <tr><td>R5</td><td>Frais de transfert</td><td><span class="cds--tag cds--tag--warm">Avertissement</span></td><td><code>TransferService</code></td></tr>
+          <tr><td>R1</td><td data-en="Inactive Account — no operations">Compte inactif — aucune opération</td><td data-en="<span class=&quot;cds--tag cds--tag--red&quot;>Review</span>"><span class="cds--tag cds--tag--red">Critique</span></td><td><code>Account.deposit() / withdraw() / close()</code></td></tr>
+          <tr><td>R2</td><td data-en="Insufficient Balance">Solde insuffisant</td><td data-en="<span class=&quot;cds--tag cds--tag--red&quot;>Review</span>"><span class="cds--tag cds--tag--red">Critique</span></td><td><code>Account.withdraw()</code></td></tr>
+          <tr><td>R3</td><td data-en="Non-zero balance — closure refused">Solde non nul — clôture refusée</td><td data-en="<span class=&quot;cds--tag cds--tag--red&quot;>Review</span>"><span class="cds--tag cds--tag--red">Critique</span></td><td><code>Account.close()</code></td></tr>
+          <tr><td>R4</td><td data-en="Inconsistent Currency">Devise incohérente</td><td data-en="<span class=&quot;cds--tag cds--tag--red&quot;>Review</span>"><span class="cds--tag cds--tag--red">Critique</span></td><td><code>Money.add() / subtract()</code></td></tr>
+          <tr><td>R5</td><td data-en="Transfer Fees">Frais de transfert</td><td data-en="<span class=&quot;cds--tag cds--tag--warm&quot;>Warning</span>"><span class="cds--tag cds--tag--warm">Avertissement</span></td><td><code>TransferService</code></td></tr>
           <tr><td>R6</td><td>Format AccountNumber IBAN-like</td><td><span class="cds--tag cds--tag--blue">Standard</span></td><td><code>AccountNumber</code></td></tr>
           <tr><td>R7</td><td>Format Email RFC 5322</td><td><span class="cds--tag cds--tag--blue">Standard</span></td><td><code>Email</code></td></tr>
           <tr><td>R8</td><td>Money immutable</td><td><span class="cds--tag cds--tag--blue">Standard</span></td><td><code>Money</code></td></tr>
-          <tr><td>R9</td><td>Règles par type de compte</td><td><span class="cds--tag cds--tag--blue">Standard</span></td><td><code>AccountType</code></td></tr>
-          <tr><td>R10</td><td>Versionnement API</td><td><span class="cds--tag cds--tag--warm">Avertissement</span></td><td>REST adapters v1/v2</td></tr>
-          <tr><td>R11</td><td>Événements de domaine — publication différée</td><td><span class="cds--tag cds--tag--blue">Standard</span></td><td><code>Account / Client + services applicatifs</code></td></tr>
-          <tr><td>R12</td><td>Email unique — vérification avant création</td><td><span class="cds--tag cds--tag--blue">Standard</span></td><td><code>ClientManagementService</code></td></tr>
+          <tr><td>R9</td><td data-en="Rules by Account Type">Règles par type de compte</td><td><span class="cds--tag cds--tag--blue">Standard</span></td><td><code>AccountType</code></td></tr>
+          <tr><td>R10</td><td data-en="API Versioning">Versionnement API</td><td data-en="<span class=&quot;cds--tag cds--tag--warm&quot;>Warning</span>"><span class="cds--tag cds--tag--warm">Avertissement</span></td><td data-en="REST Adapters v1/v2">REST adapters v1/v2</td></tr>
+          <tr><td>R11</td><td data-en="Domain Events — Deferred Publication">Événements de domaine — publication différée</td><td><span class="cds--tag cds--tag--blue">Standard</span></td><td><code>Account / Client + services applicatifs</code></td></tr>
+          <tr><td>R12</td><td data-en="Unique Email — verification before creation">Email unique — vérification avant création</td><td><span class="cds--tag cds--tag--blue">Standard</span></td><td><code>ClientManagementService</code></td></tr>
         </tbody>
       </table>
     </div>
 
     <!-- Individual rule cards -->
-    <h2>Détail des Règles</h2>
+    <h2 data-en="Details of Business Rules">Détail des Règles</h2>
 
     <div class="rule-card critical">
-      <div class="rule-id">⛔ R1 — Critique</div>
-      <div class="rule-title">Compte inactif — aucune opération financière permise</div>
-      <div class="rule-desc">
+      <div class="rule-id" data-en="❌ R1 — Review">⛔ R1 — Critique</div>
+      <div class="rule-title" data-en="Inactive Account — no financial operations allowed">Compte inactif — aucune opération financière permise</div>
+      <div class="rule-desc" data-en="All accounts with status <code>active = false</code> absolutely prohibit any financial operation (deposit, withdrawal, closure). The guard is checked in <code>Account.deposit()</code>, <code>Account.withdraw()</code>, and <code>Account.close()</code>. A domain exception is thrown immediately if the account is inactive.">
         Tout compte dont le statut <code>active = false</code> refuse absolument toute opération financière (dépôt, retrait, clôture). La garde est vérifiée en tout premier dans <code>Account.deposit()</code>, <code>Account.withdraw()</code> et <code>Account.close()</code>.
         Une exception de domaine est levée immédiatement si le compte est inactif.
       </div>
     </div>
 
     <div class="rule-card critical">
-      <div class="rule-id">⛔ R2 — Critique</div>
-      <div class="rule-title">Solde insuffisant — retrait et transfert refusés</div>
-      <div class="rule-desc">
+      <div class="rule-id" data-en="❌ R2 — Review">⛔ R2 — Critique</div>
+      <div class="rule-title" data-en="Insufficient balance — withdrawal and transfer denied">Solde insuffisant — retrait et transfert refusés</div>
+      <div class="rule-desc" data-en="A withdrawal cannot be completed if the resulting balance is less than the authorized overdraft according to the account type. <code>CHECKING</code>: minimum balance = -500€. <code>SAVINGS</code>: no overdraft, minimum balance = 0€. Source: <code>Account.withdraw(Money)</code> combined with rules <code>AccountType</code>.">
         Un retrait ne peut aboutir si le solde résultant est inférieur au découvert autorisé selon le type de compte.
         <code>CHECKING</code> : solde minimum = −500€. <code>SAVINGS</code> : pas de découvert, solde minimum = 0€.
         Source : <code>Account.withdraw(Money)</code> combiné aux règles de <code>AccountType</code>.
@@ -81,9 +87,9 @@
     </div>
 
     <div class="rule-card critical">
-      <div class="rule-id">⛔ R3 — Critique</div>
-      <div class="rule-title">Solde non nul — clôture de compte refusée</div>
-      <div class="rule-desc">
+      <div class="rule-id" data-en="❗ R3 — Review">⛔ R3 — Critique</div>
+      <div class="rule-title" data-en="Non-zero Balance — Account Closure Denied">Solde non nul — clôture de compte refusée</div>
+      <div class="rule-desc" data-en="A balance sheet can only be closed if its balance is strictly equal to zero. Attempting to close a balance sheet with a positive or negative balance raises a domain exception. Source: <code>Account.close()</code>.">
         Un compte ne peut être clôturé que si son solde est strictement égal à zéro.
         La tentative de clôture d'un compte avec solde positif ou négatif lève une exception de domaine.
         Source : <code>Account.close()</code>.
@@ -91,32 +97,32 @@
     </div>
 
     <div class="rule-card critical">
-      <div class="rule-id">⛔ R4 — Critique</div>
-      <div class="rule-title">Devise incohérente — impossible d'opérer sur deux devises différentes</div>
-      <div class="rule-desc">
+      <div class="rule-id" data-en="❌ R4 — Review">⛔ R4 — Critique</div>
+      <div class="rule-title" data-en="Inconsistent Currency — impossible to operate on two different currencies">Devise incohérente — impossible d'opérer sur deux devises différentes</div>
+      <div class="rule-desc" data-en="The value object <code>Money</code> refuses any arithmetic operation between two amounts of different currencies. The guard is checked in <code>Money.add()</code> and <code>Money.subtract()</code>. The domain does not perform currency conversion.">
         L'objet-valeur <code>Money</code> refuse toute opération arithmétique entre deux montants de devises différentes.
         La garde est vérifiée dans <code>Money.add()</code> et <code>Money.subtract()</code>. Le domaine n'effectue pas de conversion de change.
       </div>
     </div>
 
     <div class="rule-card warning">
-      <div class="rule-id">⚠ R5 — Avertissement</div>
-      <div class="rule-title">Frais de transfert — différenciés par statut client</div>
+      <div class="rule-id" data-en="⚠ R5 — Warning">⚠ R5 — Avertissement</div>
+      <div class="rule-title" data-en="Transfer Fees — Differed by Customer Status">Frais de transfert — différenciés par statut client</div>
       <div class="rule-desc">
-        Le service de domaine <code>TransferService</code> applique une politique de frais :
+        <span data-en="The domain service <code>TransferService</code> applies a fee policy:">Le service de domaine <code>TransferService</code> applique une politique de frais :</span>
         <ul style="margin-top:.5rem;">
-          <li><strong>Client premium :</strong> frais = 0€ (transfert gratuit)</li>
-          <li><strong>Client standard :</strong> frais = max(1€, min(50€, montant × 1%))</li>
+          <li data-en="<strong>Premium client: </strong> fees = 0€ (free transfer)"><strong>Client premium :</strong> frais = 0€ (transfert gratuit)</li>
+          <li data-en="<strong>Standard Client:</strong> fee = max(1€, min(50€, amount × 1%))"><strong>Client standard :</strong> frais = max(1€, min(50€, montant × 1%))</li>
         </ul>
-        Les frais sont déduits du compte émetteur en plus du montant transféré.
-        Le destinataire reçoit le montant exact sans frais.
+        <span data-en="Fees are deducted from the originating account in addition to the transferred amount. The recipient receives the exact amount without fees.">Les frais sont déduits du compte émetteur en plus du montant transféré.
+        Le destinataire reçoit le montant exact sans frais.</span>
       </div>
     </div>
 
     <div class="rule-card">
       <div class="rule-id">ℹ R6 — Standard</div>
-      <div class="rule-title">Format AccountNumber — IBAN-like FR+27 chiffres</div>
-      <div class="rule-desc">
+      <div class="rule-title" data-en="Format AccountNumber — IBAN-like FR+27 digits">Format AccountNumber — IBAN-like FR+27 chiffres</div>
+      <div class="rule-desc" data-en="All account numbers must follow the format: prefix <code>FR</code> followed by exactly 27 digits (total 29 characters). The method <code>AccountNumber.generate()</code> generates compliant numbers. The method <code>AccountNumber.getMasked()</code> returns a masked version for display. Source: <code>AccountNumber</code> value object.">
         Tout numéro de compte doit respecter le format : préfixe <code>FR</code> suivi de 27 chiffres exactement (total 29 caractères).
         La méthode <code>AccountNumber.generate()</code> produit des numéros conformes.
         La méthode <code>AccountNumber.getMasked()</code> retourne une version masquée pour l'affichage.
@@ -126,8 +132,8 @@
 
     <div class="rule-card">
       <div class="rule-id">ℹ R7 — Standard</div>
-      <div class="rule-title">Format Email — RFC 5322 simplifié, stocké en minuscules</div>
-      <div class="rule-desc">
+      <div class="rule-title" data-en="Email Format — RFC 5322 simplified, stored in lowercase">Format Email — RFC 5322 simplifié, stocké en minuscules</div>
+      <div class="rule-desc" data-en="Any email address must pass the simplified RFC 5322 validation, be converted to lowercase, and not exceed 254 characters. The method <code>Email.of(String)</code> validates and normalizes the email. <code>getMasked()</code> returns the masked local part. Source: <code>Email</code> value object.">
         Toute adresse email doit passer la validation RFC 5322 (simplifiée), être convertie en minuscules et ne pas dépasser 254 caractères.
         La méthode <code>Email.of(String)</code> valide et normalise l'email. <code>getMasked()</code> retourne la partie locale masquée.
         Source : <code>Email</code> value object.
@@ -136,8 +142,8 @@
 
     <div class="rule-card">
       <div class="rule-id">ℹ R8 — Standard</div>
-      <div class="rule-title">Money immutable — toutes les opérations retournent une nouvelle instance</div>
-      <div class="rule-desc">
+      <div class="rule-title" data-en="Money immutable — all operations return a new instance">Money immutable — toutes les opérations retournent une nouvelle instance</div>
+      <div class="rule-desc" data-en="The value object <code>Money</code> is immutable. Any arithmetic operation (<code>add()</code>, <code>subtract()</code>, <code>multiply()</code>) returns a new instance of <strong></strong> of <code>Money</code>. The account state is updated by reassigning the reference to the balance. This pattern ensures thread safety and prevents side effects.">
         L'objet-valeur <code>Money</code> est immuable. Toute opération arithmétique (<code>add()</code>, <code>subtract()</code>, <code>multiply()</code>)
         retourne une <strong>nouvelle instance</strong> de <code>Money</code>. L'état du compte est mis à jour en réaffectant la référence au solde.
         Ce pattern garantit la thread-safety et prévient les effets de bord.
@@ -146,20 +152,20 @@
 
     <div class="rule-card">
       <div class="rule-id">ℹ R9 — Standard</div>
-      <div class="rule-title">Règles différenciées par type de compte</div>
+      <div class="rule-title" data-en="Account-Specific Business Rules">Règles différenciées par type de compte</div>
       <div class="rule-desc">
-        L'enum <code>AccountType</code> définit deux comportements distincts :
+        <span data-en="The enum <code>AccountType</code> defines two distinct behaviors:">L'enum <code>AccountType</code> définit deux comportements distincts :</span>
         <ul style="margin-top:.5rem;">
-          <li><strong>CHECKING (Courant) :</strong> Pas d'intérêts. Découvert autorisé jusqu'à −500€.</li>
-          <li><strong>SAVINGS (Épargne) :</strong> Intérêts quotidiens calculés sur le solde positif. Pas de découvert (solde ≥ 0€).</li>
+          <li data-en="<strong>CHECKING (Live) :</strong> No interest. Overdraft allowed up to −500€."><strong>CHECKING (Courant) :</strong> Pas d'intérêts. Découvert autorisé jusqu'à −500€.</li>
+          <li data-en="<strong>SAVINGS (Savings):</strong> Daily interest calculated on positive balance. No overdraft (balance ≥ 0€)."><strong>SAVINGS (Épargne) :</strong> Intérêts quotidiens calculés sur le solde positif. Pas de découvert (solde ≥ 0€).</li>
         </ul>
       </div>
     </div>
 
     <div class="rule-card warning">
-      <div class="rule-id">⚠ R10 — Avertissement</div>
-      <div class="rule-title">Versionnement API — V1 @Deprecated maintenu pour compatibilité</div>
-      <div class="rule-desc">
+      <div class="rule-id" data-en="⚠ Warning">⚠ R10 — Avertissement</div>
+      <div class="rule-title" data-en="Versioning API — V1 @Deprecated kept for compatibility">Versionnement API — V1 @Deprecated maintenu pour compatibilité</div>
+      <div class="rule-desc" data-en="The REST V1 adapters (<code>AccountRestAdapter</code>, <code>ClientRestAdapter</code>) are annotated <code>@Deprecated</code> but remain deployed and functional to ensure backward compatibility with existing clients. V2 is the current and recommended version. Both versions target the same application ports — only the adapter changes.">
         Les adaptateurs REST V1 (<code>AccountRestAdapter</code>, <code>ClientRestAdapter</code>) sont annotés <code>@Deprecated</code>
         mais restent déployés et fonctionnels pour assurer la rétrocompatibilité des clients existants.
         La V2 est la version courante et recommandée. Les deux versions ciblent les mêmes ports applicatifs — seul l'adaptateur change.
@@ -168,8 +174,8 @@
 
     <div class="rule-card">
       <div class="rule-id">ℹ R11 — Standard</div>
-      <div class="rule-title">Événements de domaine — accumulation dans l'agrégat, publication après persistance</div>
-      <div class="rule-desc">
+      <div class="rule-title" data-en="Domain Events — accumulation in the aggregate, publication after persistence">Événements de domaine — accumulation dans l'agrégat, publication après persistance</div>
+      <div class="rule-desc" data-en="Aggregates (<code>Account</code>, <code>Client</code>) accumulate their domain events in an internal list during the business processing. Application services (<code>AccountManagementService</code>, <code>MoneyOperationsService</code>) publish these events <strong>after</strong> successful persistence via the secondary port <code>EventPublisher</code>. This ensures consistency: events are only published if the transaction is committed.">
         Les agrégats (<code>Account</code>, <code>Client</code>) accumulent leurs événements de domaine dans une liste interne durant le traitement métier.
         Les services applicatifs (<code>AccountManagementService</code>, <code>MoneyOperationsService</code>) publient ces événements
         <strong>après</strong> la persistance réussie via le port secondaire <code>EventPublisher</code>.
@@ -179,8 +185,8 @@
 
     <div class="rule-card">
       <div class="rule-id">ℹ R12 — Standard</div>
-      <div class="rule-title">Email unique — vérification d'unicité avant création et mise à jour</div>
-      <div class="rule-desc">
+      <div class="rule-title" data-en="Unique Email — uniqueness check before creation and update">Email unique — vérification d'unicité avant création et mise à jour</div>
+      <div class="rule-desc" data-en="Before creating a client (<code>createClient</code>) and when updating an email (<code>updateClient</code>), the application service <code>ClientManagementService</code> checks uniqueness via <code>ClientRepository.existsByEmail(email)</code>. A business exception is thrown if the email is already in use by another client.">
         Avant la création d'un client (<code>createClient</code>) et lors d'une mise à jour d'email (<code>updateClient</code>),
         le service applicatif <code>ClientManagementService</code> vérifie l'unicité via <code>ClientRepository.existsByEmail(email)</code>.
         Une exception métier est levée si l'email est déjà utilisé par un autre client.
@@ -191,5 +197,6 @@
   </main>
 </div>
 <footer class="cds--footer">Banking Hexagonal Architecture Application — Lab 07 · Jakarta EE 10 · Java 17 · © 2025 Olivier Planson</footer>
+<script src="assets/lang-toggle.js"></script>
 </body>
 </html>

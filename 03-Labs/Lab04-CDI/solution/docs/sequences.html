@@ -4,26 +4,32 @@
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Diagrammes de Séquence — Banking CDI Lab 04</title>
+  <title data-en="Sequence Diagrams - Banking CDI Lab 04">Diagrammes de Séquence — Banking CDI Lab 04</title>
   <link rel="stylesheet" href="assets/carbon.css"/>
+  <link rel="stylesheet" href="assets/lang-toggle.css"/>
 </head>
 <body>
 
 <header class="cds--header">
-  <a class="cds--header__name" href="index.html">⬡ IBM Carbon <span>/ Banking CDI Application — Lab 04</span></a>
+  <a class="cds--header__name" href="index.html" data-en="IBM Carbon <span>/Banking CDI Application - Lab 04</span>">⬡ IBM Carbon <span>/ Banking CDI Application — Lab 04</span></a>
+  <div class="lang-toggle" id="lang-toggle" role="group" aria-label="Language / Langue">
+    <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+    <span class="sep">|</span>
+    <button type="button" data-set-lang="fr" aria-pressed="true" class="active">FR</button>
+  </div>
 </header>
 
 <div class="cds--shell">
   <nav class="cds--side-nav">
     <p class="cds--side-nav__section-title">Documentation</p>
-    <a class="cds--side-nav__link" href="index.html"><i class="icon">⊞</i> Vue d'ensemble</a>
-    <a class="cds--side-nav__link" href="functional.html"><i class="icon">◈</i> Architecture Fonctionnelle</a>
-    <a class="cds--side-nav__link" href="technical.html"><i class="icon">⚙</i> Architecture Technique</a>
-    <a class="cds--side-nav__link active" href="sequences.html"><i class="icon">↔</i> Diagrammes de Séquence</a>
-    <a class="cds--side-nav__link" href="rules.html"><i class="icon">✓</i> Règles Métier</a>
-    <p class="cds--side-nav__section-title" style="margin-top:1.5rem">Scénarios</p>
-    <a class="cds--side-nav__link" href="#sd1"><i class="icon">1</i> Création Client</a>
-    <a class="cds--side-nav__link" href="#sd2"><i class="icon">2</i> Transaction + Alerte</a>
+    <a class="cds--side-nav__link" href="index.html" data-en="<i class=&quot;icon&quot;>⊞</i> Overview"><i class="icon">⊞</i> Vue d'ensemble</a>
+    <a class="cds--side-nav__link" href="functional.html" data-en="<i class=&quot;icon&quot;>◈</i> Functional Architecture"><i class="icon">◈</i> Architecture Fonctionnelle</a>
+    <a class="cds--side-nav__link" href="technical.html" data-en="<i class=&quot;icon&quot;>⚙</i> Technical Architecture"><i class="icon">⚙</i> Architecture Technique</a>
+    <a class="cds--side-nav__link active" href="sequences.html" data-en="<i class=&quot;icon&quot;>↔</i> Sequence Diagrams"><i class="icon">↔</i> Diagrammes de Séquence</a>
+    <a class="cds--side-nav__link" href="rules.html" data-en="<i class=&quot;icon&quot;>✓</i> Business Rules"><i class="icon">✓</i> Règles Métier</a>
+    <p class="cds--side-nav__section-title" style="margin-top:1.5rem" data-en="Scenarios">Scénarios</p>
+    <a class="cds--side-nav__link" href="#sd1" data-en="<i class=&quot;icon&quot;>1</i> Create Client"><i class="icon">1</i> Création Client</a>
+    <a class="cds--side-nav__link" href="#sd2" data-en="<i class=&quot;icon&quot;>2</i> Transaction + Alert"><i class="icon">2</i> Transaction + Alerte</a>
     <a class="cds--side-nav__link" href="#sd3"><i class="icon">3</i> Batch BMT</a>
   </nav>
 
@@ -31,17 +37,17 @@
     <nav class="cds--breadcrumb">
       <a href="index.html">Lab 04</a>
       <span class="sep">/</span>
-      <span class="current">Diagrammes de Séquence</span>
+      <span class="current" data-en="Sequence Diagrams">Diagrammes de Séquence</span>
     </nav>
 
-    <h1>Diagrammes de Séquence</h1>
-    <p class="page-lead">Trois scénarios clés illustrant les mécanismes CDI en action : événements, intercepteurs, transactions CMT et BMT.</p>
+    <h1 data-en="Sequence Diagrams">Diagrammes de Séquence</h1>
+    <p class="page-lead" data-en="Three key scenarios illustrating CDI mechanisms in action: events, interceptors, CMT and BMT transactions.">Trois scénarios clés illustrant les mécanismes CDI en action : événements, intercepteurs, transactions CMT et BMT.</p>
 
     <!-- ══════════════════════════════════════════════════
          SD1 — Création client + événement CDI
     ══════════════════════════════════════════════════ -->
-    <h2 id="sd1">SD1 — Création d'un client avec événement CDI</h2>
-    <p>
+    <h2 id="sd1" data-en="SD1 - Creating a Client with CDI Event">SD1 — Création d'un client avec événement CDI</h2>
+    <p data-en="This scenario shows the complete flow of a POST request to create a client, from the browser to sending a notification via the CDI event <code>ClientCreatedEvent</code>. The <code>LoggingInterceptor</code> traces each method call marked <code>@Logged</code>.">
       Ce scénario montre le flux complet d'une requête POST de création de client, depuis le navigateur
       jusqu'à l'envoi de notification via l'événement CDI <code>ClientCreatedEvent</code>.
       Le <code>LoggingInterceptor</code> trace chaque appel de méthode marquée <code>@Logged</code>.
@@ -63,7 +69,7 @@
 
         <rect x="130" y="10" width="115" height="36" fill="#0f62fe" rx="2"/>
         <text x="188" y="25" fill="#fff" text-anchor="middle" font-weight="600">ClientController</text>
-        <text x="188" y="40" fill="#d0e2ff" text-anchor="middle" font-size="9">@WebServlet @Inject</text>
+        <text x="188" y="40" fill="#d0e2ff" text-anchor="middle" font-size="9" data-en="@Servlet @Inject">@WebServlet @Inject</text>
 
         <rect x="275" y="10" width="110" height="36" fill="#0f62fe" rx="2"/>
         <text x="330" y="25" fill="#fff" text-anchor="middle" font-weight="600">ClientService</text>
@@ -75,7 +81,7 @@
 
         <rect x="550" y="10" width="120" height="36" fill="#da1e28" rx="2"/>
         <text x="610" y="25" fill="#fff" text-anchor="middle" font-weight="600">BankingEvent</text>
-        <text x="610" y="40" fill="#ffd7d9" text-anchor="middle" font-size="9">Observer @Observes</text>
+        <text x="610" y="40" fill="#ffd7d9" text-anchor="middle" font-size="9" data-en="@Observes">Observer @Observes</text>
 
         <rect x="700" y="10" width="140" height="36" fill="#198038" rx="2"/>
         <text x="770" y="25" fill="#fff" text-anchor="middle" font-weight="600">NotificationService</text>
@@ -99,7 +105,7 @@
 
         <!-- LoggingInterceptor note -->
         <rect x="200" y="112" width="170" height="20" fill="#fdf6dd" rx="2" stroke="#f1c21b" stroke-width="1"/>
-        <text x="285" y="125" fill="#8c4f00" text-anchor="middle" font-size="9">⊛ LoggingInterceptor.before()</text>
+        <text x="285" y="125" fill="#8c4f00" text-anchor="middle" font-size="9" data-en="LoggingInterceptor.before()">⊛ LoggingInterceptor.before()</text>
 
         <!-- Step 3: em.persist(client) -->
         <line x1="330" y1="145" x2="463" y2="145" stroke="#491d8b" stroke-width="1.5" marker-end="url(#a1)"/>
@@ -107,7 +113,7 @@
 
         <!-- Step 4: commit -->
         <rect x="290" y="155" width="220" height="18" fill="#defbe6" rx="2" stroke="#198038" stroke-width="1"/>
-        <text x="400" y="167" fill="#0e6027" text-anchor="middle" font-size="9">@Transactional — commit automatique (CMT)</text>
+        <text x="400" y="167" fill="#0e6027" text-anchor="middle" font-size="9" data-en="@Transactional — automatic commit (CMT)">@Transactional — commit automatique (CMT)</text>
 
         <!-- Step 5: Fire ClientCreatedEvent -->
         <line x1="330" y1="188" x2="605" y2="188" stroke="#8a3ffc" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#a3)"/>
@@ -117,11 +123,11 @@
         <rect x="570" y="195" width="80" height="50" fill="#fff1f1" rx="2" stroke="#da1e28" stroke-width="1"/>
         <text x="610" y="210" fill="#750e13" text-anchor="middle" font-size="9">onClient</text>
         <text x="610" y="223" fill="#750e13" text-anchor="middle" font-size="9">Created()</text>
-        <text x="610" y="236" fill="#750e13" text-anchor="middle" font-size="9">resolve NS</text>
+        <text x="610" y="236" fill="#750e13" text-anchor="middle" font-size="9" data-en="Resolve Namespace">resolve NS</text>
 
         <!-- Step 7: select @Premium or @Standard -->
         <line x1="650" y1="215" x2="765" y2="215" stroke="#198038" stroke-width="1.5" stroke-dasharray="3,2" marker-end="url(#a4)"/>
-        <text x="705" y="209" fill="#198038" text-anchor="middle" font-size="9">@Premium ou @Standard</text>
+        <text x="705" y="209" fill="#198038" text-anchor="middle" font-size="9" data-en="@Premium or @Standard">@Premium ou @Standard</text>
 
         <!-- Step 8: notify() -->
         <rect x="735" y="222" width="70" height="30" fill="#defbe6" rx="2" stroke="#198038" stroke-width="1"/>
@@ -134,30 +140,30 @@
 
         <!-- LoggingInterceptor after note -->
         <rect x="200" y="277" width="165" height="20" fill="#fdf6dd" rx="2" stroke="#f1c21b" stroke-width="1"/>
-        <text x="283" y="290" fill="#8c4f00" text-anchor="middle" font-size="9">⊛ LoggingInterceptor.after() — Xms</text>
+        <text x="283" y="290" fill="#8c4f00" text-anchor="middle" font-size="9" data-en="LoggingInterceptor.after() — Xms">⊛ LoggingInterceptor.after() — Xms</text>
 
         <!-- Step 10: 302 redirect -->
         <line x1="188" y1="315" x2="60" y2="315" stroke="#525252" stroke-width="1" stroke-dasharray="4,2" marker-end="url(#a2)"/>
         <text x="122" y="309" fill="#525252" text-anchor="middle">302 redirect /clients</text>
 
         <!-- Legend -->
-        <text x="10" y="345" fill="#161616" font-weight="600" font-size="10">Légende :</text>
+        <text x="10" y="345" fill="#161616" font-weight="600" font-size="10" data-en="Legend:">Légende :</text>
         <line x1="10" y1="360" x2="50" y2="360" stroke="#161616" stroke-width="1.5" marker-end="url(#a1)"/>
-        <text x="55" y="364" fill="#525252" font-size="9">Appel synchrone</text>
+        <text x="55" y="364" fill="#525252" font-size="9" data-en="Synchronous Call">Appel synchrone</text>
         <line x1="140" y1="360" x2="180" y2="360" stroke="#525252" stroke-width="1" stroke-dasharray="4,2" marker-end="url(#a2)"/>
-        <text x="185" y="364" fill="#525252" font-size="9">Retour</text>
+        <text x="185" y="364" fill="#525252" font-size="9" data-en="Back">Retour</text>
         <line x1="240" y1="360" x2="280" y2="360" stroke="#8a3ffc" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#a3)"/>
-        <text x="285" y="364" fill="#525252" font-size="9">Événement CDI (async)</text>
+        <text x="285" y="364" fill="#525252" font-size="9" data-en="Event CDI (async)">Événement CDI (async)</text>
         <rect x="400" y="352" width="100" height="16" fill="#fdf6dd" rx="2" stroke="#f1c21b" stroke-width="1"/>
-        <text x="450" y="363" fill="#8c4f00" text-anchor="middle" font-size="9">⊛ Intercepteur</text>
+        <text x="450" y="363" fill="#8c4f00" text-anchor="middle" font-size="9" data-en="Interceptor">⊛ Intercepteur</text>
       </svg>
     </div>
 
     <!-- ══════════════════════════════════════════════════
          SD2 — Transaction + alerte montant élevé
     ══════════════════════════════════════════════════ -->
-    <h2 id="sd2">SD2 — Transaction bancaire avec alerte montant élevé</h2>
-    <p>
+    <h2 id="sd2" data-en="SD2 — Banking Transaction with High Alert">SD2 — Transaction bancaire avec alerte montant élevé</h2>
+    <p data-en="Deposit or withdrawal on an account. If the amount exceeds 10,000 €, an additional event <code>onLargeTransaction()</code> is triggered by <code>BankingEventObserver</code> to generate a compliance alert.">
       Dépôt ou retrait sur un compte. Si le montant dépasse 10 000 €, un événement supplémentaire
       <code>onLargeTransaction()</code> est déclenché par <code>BankingEventObserver</code>
       pour générer une alerte de conformité.
@@ -183,7 +189,7 @@
 
         <rect x="275" y="10" width="100" height="36" fill="#491d8b" rx="2"/>
         <text x="325" y="25" fill="#fff" text-anchor="middle" font-weight="600">Account</text>
-        <text x="325" y="40" fill="#e8daff" text-anchor="middle" font-size="9">@Entity (domaine)</text>
+        <text x="325" y="40" fill="#e8daff" text-anchor="middle" font-size="9" data-en="@Entity (domain)">@Entity (domaine)</text>
 
         <rect x="400" y="10" width="100" height="36" fill="#491d8b" rx="2"/>
         <text x="450" y="25" fill="#fff" text-anchor="middle" font-weight="600">EntityManager</text>
@@ -191,7 +197,7 @@
 
         <rect x="525" y="10" width="115" height="36" fill="#da1e28" rx="2"/>
         <text x="583" y="25" fill="#fff" text-anchor="middle" font-weight="600">BankingEvent</text>
-        <text x="583" y="40" fill="#ffd7d9" text-anchor="middle" font-size="9">Observer</text>
+        <text x="583" y="40" fill="#ffd7d9" text-anchor="middle" font-size="9" data-en="Observe">Observer</text>
 
         <rect x="665" y="10" width="130" height="36" fill="#198038" rx="2"/>
         <text x="730" y="25" fill="#fff" text-anchor="middle" font-weight="600">Notification</text>
@@ -211,7 +217,7 @@
 
         <!-- @Logged interceptor -->
         <rect x="118" y="86" width="155" height="18" fill="#fdf6dd" rx="2" stroke="#f1c21b" stroke-width="1"/>
-        <text x="196" y="98" fill="#8c4f00" text-anchor="middle" font-size="9">⊛ LoggingInterceptor — entrée</text>
+        <text x="196" y="98" fill="#8c4f00" text-anchor="middle" font-size="9" data-en="LoggingInterceptor — entry">⊛ LoggingInterceptor — entrée</text>
 
         <!-- account.deposit() -->
         <line x1="195" y1="118" x2="320" y2="118" stroke="#491d8b" stroke-width="1.5" marker-end="url(#b1)"/>
@@ -219,7 +225,7 @@
 
         <!-- validation -->
         <rect x="280" y="124" width="100" height="30" fill="#defbe6" rx="2" stroke="#198038" stroke-width="1"/>
-        <text x="330" y="136" fill="#0e6027" text-anchor="middle" font-size="9">validation</text>
+        <text x="330" y="136" fill="#0e6027" text-anchor="middle" font-size="9" data-en="Validation">validation</text>
         <text x="330" y="148" fill="#0e6027" text-anchor="middle" font-size="9">amount &gt; 0 ✓</text>
 
         <!-- em.persist -->
@@ -228,7 +234,7 @@
 
         <!-- CMT commit -->
         <rect x="160" y="177" width="310" height="18" fill="#defbe6" rx="2" stroke="#198038" stroke-width="1"/>
-        <text x="315" y="189" fill="#0e6027" text-anchor="middle" font-size="9">@Transactional — commit automatique (CMT)</text>
+        <text x="315" y="189" fill="#0e6027" text-anchor="middle" font-size="9" data-en="@Transactional — automatic commit (CMT)">@Transactional — commit automatique (CMT)</text>
 
         <!-- Fire TransactionEvent -->
         <line x1="195" y1="212" x2="578" y2="212" stroke="#8a3ffc" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#b3)"/>
@@ -244,14 +250,14 @@
 
         <!-- IF amount > 10000 box -->
         <rect x="530" y="273" width="270" height="80" fill="#fdf6dd" rx="3" stroke="#f1c21b" stroke-width="1.5"/>
-        <text x="665" y="290" fill="#8c4f00" text-anchor="middle" font-weight="600" font-size="10">[si montant &gt; 10 000 €]</text>
+        <text x="665" y="290" fill="#8c4f00" text-anchor="middle" font-weight="600" font-size="10" data-en="[if amount &amp;gt; > 10,000 €]">[si montant &gt; 10 000 €]</text>
         <text x="665" y="306" fill="#8c4f00" text-anchor="middle" font-size="9">onLargeTransaction(@Observes)</text>
-        <text x="665" y="320" fill="#8c4f00" text-anchor="middle" font-size="9">→ WARNING log (conformité)</text>
-        <text x="665" y="334" fill="#8c4f00" text-anchor="middle" font-size="9">→ alerte compliance générée</text>
+        <text x="665" y="320" fill="#8c4f00" text-anchor="middle" font-size="9" data-en="→ WARNING log (compliance)">→ WARNING log (conformité)</text>
+        <text x="665" y="334" fill="#8c4f00" text-anchor="middle" font-size="9" data-en="→ compliance alert generated">→ alerte compliance générée</text>
 
         <!-- @Logged after -->
         <rect x="118" y="375" width="155" height="18" fill="#fdf6dd" rx="2" stroke="#f1c21b" stroke-width="1"/>
-        <text x="196" y="387" fill="#8c4f00" text-anchor="middle" font-size="9">⊛ LoggingInterceptor — sortie Xms</text>
+        <text x="196" y="387" fill="#8c4f00" text-anchor="middle" font-size="9" data-en="LoggingInterceptor — output Xms">⊛ LoggingInterceptor — sortie Xms</text>
 
         <!-- return -->
         <line x1="190" y1="400" x2="68" y2="400" stroke="#525252" stroke-width="1" stroke-dasharray="4,2" marker-end="url(#b2)"/>
@@ -262,8 +268,8 @@
     <!-- ══════════════════════════════════════════════════
          SD3 — Batch transfer (BMT)
     ══════════════════════════════════════════════════ -->
-    <h2 id="sd3">SD3 — Traitement par lots de virements (BMT)</h2>
-    <p>
+    <h2 id="sd3" data-en="SD3 - Batch Processing of Transfers (BMT)">SD3 — Traitement par lots de virements (BMT)</h2>
+    <p data-en="<code>BatchTransferService</code> uses <code>UserTransaction</code> (Bean-Managed Transaction) for fine-grained control. Each individual transfer operation can use <code>REQUIRES_NEW</code> to isolate. In case of error, <code>utx.rollback()</code> rolls back the entire batch.">
       <code>BatchTransferService</code> utilise <code>UserTransaction</code> (Bean-Managed Transaction) pour un
       contrôle programmatique fin. Chaque opération individuelle de virement peut utiliser
       <code>REQUIRES_NEW</code> pour s'isoler. En cas d'erreur, <code>utx.rollback()</code> annule le lot entier.
@@ -318,11 +324,11 @@
         <line x1="243" y1="120" x2="400" y2="120" stroke="#5d3b1e" stroke-width="1.5" marker-end="url(#c1)"/>
         <text x="322" y="114" fill="#5d3b1e" text-anchor="middle" font-size="10" font-weight="600">utx.begin()</text>
         <rect x="365" y="125" width="80" height="16" fill="#f5e0c3" rx="2" stroke="#8c4f00" stroke-width="1"/>
-        <text x="405" y="136" fill="#5d3b1e" text-anchor="middle" font-size="8">TX démarrée ✓</text>
+        <text x="405" y="136" fill="#5d3b1e" text-anchor="middle" font-size="8" data-en="TX started ✓">TX démarrée ✓</text>
 
         <!-- Loop box -->
         <rect x="180" y="150" width="510" height="150" fill="none" stroke="#0f62fe" stroke-width="1" stroke-dasharray="6,3" rx="3"/>
-        <text x="195" y="165" fill="#0f62fe" font-weight="600" font-size="9">loop [pour chaque transfert]</text>
+        <text x="195" y="165" fill="#0f62fe" font-weight="600" font-size="9" data-en="loop [for each transfer]">loop [pour chaque transfert]</text>
 
         <!-- withdraw -->
         <line x1="243" y1="178" x2="550" y2="178" stroke="#161616" stroke-width="1.5" marker-end="url(#c1)"/>
@@ -339,20 +345,20 @@
         <text x="624" y="224" fill="#491d8b" text-anchor="middle" font-size="9">UPDATE accounts</text>
 
         <!-- transfert OK -->
-        <text x="395" y="283" fill="#198038" text-anchor="middle" font-size="9">✓ Transfert traité — continuer boucle</text>
+        <text x="395" y="283" fill="#198038" text-anchor="middle" font-size="9" data-en="✓ Transfer processed — continue loop">✓ Transfert traité — continuer boucle</text>
 
         <!-- Success / Failure fork -->
         <rect x="180" y="312" width="230" height="60" fill="#defbe6" rx="3" stroke="#198038" stroke-width="1.5"/>
-        <text x="295" y="330" fill="#0e6027" text-anchor="middle" font-weight="600" font-size="9">[Succès complet]</text>
+        <text x="295" y="330" fill="#0e6027" text-anchor="middle" font-weight="600" font-size="9" data-en="[Success Complete]">[Succès complet]</text>
         <line x1="243" y1="340" x2="400" y2="340" stroke="#198038" stroke-width="1.5" marker-end="url(#c4)"/>
         <text x="322" y="334" fill="#198038" text-anchor="middle" font-size="10" font-weight="600">utx.commit()</text>
-        <text x="295" y="360" fill="#0e6027" text-anchor="middle" font-size="9">Tous les virements persistés ✓</text>
+        <text x="295" y="360" fill="#0e6027" text-anchor="middle" font-size="9" data-en="All transactions persisted ✔">Tous les virements persistés ✓</text>
 
         <rect x="430" y="312" width="250" height="60" fill="#fff1f1" rx="3" stroke="#da1e28" stroke-width="1.5"/>
-        <text x="555" y="330" fill="#750e13" text-anchor="middle" font-weight="600" font-size="9">[Erreur sur un transfert]</text>
+        <text x="555" y="330" fill="#750e13" text-anchor="middle" font-weight="600" font-size="9" data-en="[Error on Transfer]">[Erreur sur un transfert]</text>
         <line x1="460" y1="340" x2="400" y2="340" stroke="#da1e28" stroke-width="1.5" marker-end="url(#c3)"/>
         <text x="510" y="334" fill="#da1e28" text-anchor="middle" font-size="10" font-weight="600">utx.rollback()</text>
-        <text x="555" y="360" fill="#750e13" text-anchor="middle" font-size="9">Annulation complète du lot ✗</text>
+        <text x="555" y="360" fill="#750e13" text-anchor="middle" font-size="9" data-en="Complete batch cancellation ✗">Annulation complète du lot ✗</text>
 
         <!-- Return -->
         <line x1="238" y1="390" x2="83" y2="390" stroke="#525252" stroke-width="1" stroke-dasharray="4,2" marker-end="url(#c2)"/>
@@ -362,16 +368,17 @@
 
     <div class="cds--inline-notification warning">
       <span>⚠</span>
-      <div><strong>BMT vs CMT</strong> — Le contrôle BMT via <code>UserTransaction</code> offre une flexibilité maximale mais exige une gestion rigoureuse des cas d'erreur. Pour la majorité des cas, préférer <code>@Transactional</code> (CMT).</div>
+      <div data-en="<strong>BMT vs CMT</strong> — The BMT Control via <code>UserTransaction</code> Offers maximum flexibility but requires strict error handling. For most cases, prefer <code>@Transactional</code> (CMT)."><strong>BMT vs CMT</strong> — Le contrôle BMT via <code>UserTransaction</code> offre une flexibilité maximale mais exige une gestion rigoureuse des cas d'erreur. Pour la majorité des cas, préférer <code>@Transactional</code> (CMT).</div>
     </div>
 
     <hr class="cds--divider"/>
-    <p style="font-size:.75rem;color:var(--cds-text-placeholder)">Diagrammes de séquence — Lab 04 · CDI 4.0 / Jakarta EE 10</p>
+    <p style="font-size:.75rem;color:var(--cds-text-placeholder)" data-en="Sequence Diagrams - Lab 04 · CDI 4.0 / Jakarta EE 10">Diagrammes de séquence — Lab 04 · CDI 4.0 / Jakarta EE 10</p>
   </main>
 </div>
 
-<footer class="cds--footer">
+<footer class="cds--footer" data-en="Banking CDI Application - Lab 04 · Jakarta EE 10 · CDI 4.0 · © 2025 Olivier Planson">
   Banking CDI Application — Lab 04 · Jakarta EE 10 · CDI 4.0 · © 2025 Olivier Planson
 </footer>
+<script src="assets/lang-toggle.js"></script>
 </body>
 </html>

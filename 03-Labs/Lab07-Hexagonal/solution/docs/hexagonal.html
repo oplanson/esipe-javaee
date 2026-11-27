@@ -4,39 +4,45 @@
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Architecture Hexagonale — Banking Hexagonal App · Lab 07</title>
+  <title data-en="Hexagonal Architecture — Banking Hexagonal App · Lab 07">Architecture Hexagonale — Banking Hexagonal App · Lab 07</title>
   <link rel="stylesheet" href="assets/carbon.css"/>
+  <link rel="stylesheet" href="assets/lang-toggle.css"/>
 </head>
 <body>
 <header class="cds--header">
   <a class="cds--header__name" href="index.html">🏦 Banking App<span>Lab 07 — Hexagonal</span></a>
+  <div class="lang-toggle" id="lang-toggle" role="group" aria-label="Language / Langue">
+    <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+    <span class="sep">|</span>
+    <button type="button" data-set-lang="fr" aria-pressed="true" class="active">FR</button>
+  </div>
 </header>
 <div class="cds--shell">
   <nav class="cds--side-nav">
     <p class="cds--side-nav__section-title">Navigation</p>
-    <a class="cds--side-nav__link" href="index.html"><i class="icon">⊞</i> Vue d'ensemble</a>
-    <a class="cds--side-nav__link" href="functional.html"><i class="icon">⚙</i> Architecture Fonctionnelle</a>
-    <a class="cds--side-nav__link" href="technical.html"><i class="icon">🔧</i> Architecture Technique</a>
-    <a class="cds--side-nav__link active" href="hexagonal.html"><i class="icon">⬡</i> Architecture Hexagonale</a>
+    <a class="cds--side-nav__link" href="index.html" data-en="<i class=&quot;icon&quot;>⊞</i> Overview"><i class="icon">⊞</i> Vue d'ensemble</a>
+    <a class="cds--side-nav__link" href="functional.html" data-en="<i class=&quot;icon&quot;>⚙</i> Functional Architecture"><i class="icon">⚙</i> Architecture Fonctionnelle</a>
+    <a class="cds--side-nav__link" href="technical.html" data-en="<i class=&quot;icon&quot;>🔧</i> Technical Architecture"><i class="icon">🔧</i> Architecture Technique</a>
+    <a class="cds--side-nav__link active" href="hexagonal.html" data-en="<i class=&quot;icon&quot;>⬡</i> Hexagonal Architecture"><i class="icon">⬡</i> Architecture Hexagonale</a>
     <a class="cds--side-nav__link" href="ddd.html"><i class="icon">◈</i> Bounded Contexts DDD</a>
-    <a class="cds--side-nav__link" href="sequences.html"><i class="icon">↔</i> Diagrammes de Séquence</a>
-    <a class="cds--side-nav__link" href="rules.html"><i class="icon">📋</i> Règles Métier</a>
+    <a class="cds--side-nav__link" href="sequences.html" data-en="<i class=&quot;icon&quot;>↔</i> Sequence Diagrams"><i class="icon">↔</i> Diagrammes de Séquence</a>
+    <a class="cds--side-nav__link" href="rules.html" data-en="<i class=&quot;icon&quot;>📋</i> Business Rules"><i class="icon">📋</i> Règles Métier</a>
   </nav>
   <main class="cds--content">
-    <div class="cds--breadcrumb">
+    <div class="cds--breadcrumb" data-en="<a href=&quot;index.html&quot;>Overview</a><span class=&quot;sep&quot;>/</span> <span class=&quot;current&quot;>Hexagonal Architecture</span>">
       <a href="index.html">Vue d'ensemble</a><span class="sep">/</span>
       <span class="current">Architecture Hexagonale</span>
     </div>
-    <h1>Architecture Hexagonale</h1>
-    <p class="page-lead">Le pattern Ports &amp; Adapters (Alistair Cockburn, 2005) isole le cœur applicatif de toute technologie externe. Le domaine et les ports définissent les règles — les adaptateurs branchent les technologies.</p>
+    <h1 data-en="Hexagonal Architecture">Architecture Hexagonale</h1>
+    <p class="page-lead" data-en="The Ports &amp;amp; Adapters (Alistair Cockburn, 2005) isolate the core application from any external technology. The domain and ports define the rules - the adapters connect the technologies.">Le pattern Ports &amp; Adapters (Alistair Cockburn, 2005) isole le cœur applicatif de toute technologie externe. Le domaine et les ports définissent les règles — les adaptateurs branchent les technologies.</p>
 
     <div class="cds--inline-notification success">
       <span>✓</span>
-      <div><strong>Bénéfice clé — Indépendance technologique :</strong> On peut remplacer REST→GraphQL, JPA→MongoDB, CDI→Kafka sans toucher à une seule ligne de domaine ou de service applicatif.</div>
+      <div data-en="<strong>Benefit — Technological Independence:</strong> You can replace REST→GraphQL, JPA→MongoDB, CDI→Kafka without touching a single line of domain or application service code."><strong>Bénéfice clé — Indépendance technologique :</strong> On peut remplacer REST→GraphQL, JPA→MongoDB, CDI→Kafka sans toucher à une seule ligne de domaine ou de service applicatif.</div>
     </div>
 
     <!-- ═══════════════════ Hexagon SVG ═══════════════════ -->
-    <h2>Diagramme Hexagonal Complet</h2>
+    <h2 data-en="Complete Hexagonal Diagram">Diagramme Hexagonal Complet</h2>
     <div class="arch-box" style="text-align:center;padding:2rem;">
       <svg viewBox="0 0 760 560" width="100%" style="max-width:760px;font-family:'IBM Plex Sans',sans-serif;">
         <defs>
@@ -54,18 +60,18 @@
         <polygon points="380,160 510,220 510,320 380,380 250,320 250,220" fill="#defbe6" stroke="#198038" stroke-width="2.5"/>
 
         <!-- ── Domain center ── -->
-        <text x="380" y="258" text-anchor="middle" font-size="13" font-weight="700" fill="#0e6027">DOMAINE PUR</text>
-        <text x="380" y="275" text-anchor="middle" font-size="10" fill="#198038">Account · Client</text>
+        <text x="380" y="258" text-anchor="middle" font-size="13" font-weight="700" fill="#0e6027" data-en="PURE DOMAIN">DOMAINE PUR</text>
+        <text x="380" y="275" text-anchor="middle" font-size="10" fill="#198038" data-en="Account · Customer">Account · Client</text>
         <text x="380" y="290" text-anchor="middle" font-size="10" fill="#198038">TransferService</text>
-        <text x="380" y="305" text-anchor="middle" font-size="10" fill="#198038">Money · AccountNumber · Email</text>
+        <text x="380" y="305" text-anchor="middle" font-size="10" fill="#198038" data-en="Money, AccountNumber, Email">Money · AccountNumber · Email</text>
 
         <!-- ── Application ring labels ── -->
         <!-- Top: Ports in label -->
-        <text x="380" y="130" text-anchor="middle" font-size="10" font-weight="600" fill="#0043ce">Ports Primaires (IN)</text>
+        <text x="380" y="130" text-anchor="middle" font-size="10" font-weight="600" fill="#0043ce" data-en="Primary Ports (IN)">Ports Primaires (IN)</text>
         <text x="380" y="144" text-anchor="middle" font-size="9" fill="#0043ce">AccountMgmtUseCase · ClientMgmtUseCase · MoneyOpsUseCase</text>
 
         <!-- Bottom: Ports out label -->
-        <text x="380" y="402" text-anchor="middle" font-size="10" font-weight="600" fill="#6929c4">Ports Secondaires (OUT)</text>
+        <text x="380" y="402" text-anchor="middle" font-size="10" font-weight="600" fill="#6929c4" data-en="Secondary Ports (OUT)">Ports Secondaires (OUT)</text>
         <text x="380" y="416" text-anchor="middle" font-size="9" fill="#6929c4">AccountRepository · ClientRepository · EventPublisher</text>
 
         <!-- Left inside app ring: Services -->
@@ -84,7 +90,7 @@
         <!-- Left top: REST V2 -->
         <rect x="15" y="110" width="82" height="38" rx="3" fill="#ffd7d9" stroke="#da1e28" stroke-width="1.5"/>
         <text x="56" y="126" text-anchor="middle" font-size="9" font-weight="700" fill="#750e13">REST V2</text>
-        <text x="56" y="139" text-anchor="middle" font-size="8" fill="#750e13">Account · Client</text>
+        <text x="56" y="139" text-anchor="middle" font-size="8" fill="#750e13" data-en="Account · Customer">Account · Client</text>
 
         <!-- Left mid: REST V1 -->
         <rect x="15" y="165" width="82" height="38" rx="3" fill="#ffd7d9" stroke="#da1e28" stroke-width="1.5" stroke-dasharray="4,2"/>
@@ -105,16 +111,16 @@
         <!-- Right top: JpaClientAdapter -->
         <rect x="663" y="110" width="88" height="38" rx="3" fill="#d9fbfb" stroke="#004144" stroke-width="1.5"/>
         <text x="707" y="126" text-anchor="middle" font-size="9" font-weight="700" fill="#004144">JpaClient</text>
-        <text x="707" y="139" text-anchor="middle" font-size="8" fill="#004144">Adapter</text>
+        <text x="707" y="139" text-anchor="middle" font-size="8" fill="#004144" data-en="Adapt">Adapter</text>
 
         <!-- Right mid: JpaAccountAdapter -->
         <rect x="663" y="165" width="88" height="38" rx="3" fill="#d9fbfb" stroke="#004144" stroke-width="1.5"/>
         <text x="707" y="181" text-anchor="middle" font-size="9" font-weight="700" fill="#004144">JpaAccount</text>
-        <text x="707" y="194" text-anchor="middle" font-size="8" fill="#004144">Adapter</text>
+        <text x="707" y="194" text-anchor="middle" font-size="8" fill="#004144" data-en="Adapt">Adapter</text>
 
         <!-- Right bot: CDI Events -->
         <rect x="663" y="220" width="88" height="38" rx="3" fill="#e8daff" stroke="#6929c4" stroke-width="1.5"/>
-        <text x="707" y="236" text-anchor="middle" font-size="9" font-weight="700" fill="#491d8b">CDIEvent</text>
+        <text x="707" y="236" text-anchor="middle" font-size="9" font-weight="700" fill="#491d8b" data-en="CDI Event">CDIEvent</text>
         <text x="707" y="249" text-anchor="middle" font-size="8" fill="#491d8b">Publisher</text>
 
         <!-- Arrows port → secondary -->
@@ -134,19 +140,19 @@
 
         <!-- Legend -->
         <rect x="250" y="500" width="260" height="50" rx="3" fill="none" stroke="#c6c6c6" stroke-width="1"/>
-        <rect x="262" y="514" width="12" height="10" rx="1" fill="#defbe6" stroke="#198038" stroke-width="1"/><text x="280" y="523" font-size="9" fill="#525252">Domaine pur</text>
+        <rect x="262" y="514" width="12" height="10" rx="1" fill="#defbe6" stroke="#198038" stroke-width="1"/><text x="280" y="523" font-size="9" fill="#525252" data-en="Pure Domain">Domaine pur</text>
         <rect x="330" y="514" width="12" height="10" rx="1" fill="#edf5ff" stroke="#0f62fe" stroke-width="1"/><text x="348" y="523" font-size="9" fill="#525252">Application</text>
-        <rect x="262" y="532" width="12" height="10" rx="1" fill="#ffd7d9" stroke="#da1e28" stroke-width="1"/><text x="280" y="541" font-size="9" fill="#525252">Adaptateurs primaires</text>
-        <rect x="380" y="532" width="12" height="10" rx="1" fill="#d9fbfb" stroke="#004144" stroke-width="1"/><text x="398" y="541" font-size="9" fill="#525252">Adaptateurs secondaires</text>
+        <rect x="262" y="532" width="12" height="10" rx="1" fill="#ffd7d9" stroke="#da1e28" stroke-width="1"/><text x="280" y="541" font-size="9" fill="#525252" data-en="Primary Adapters">Adaptateurs primaires</text>
+        <rect x="380" y="532" width="12" height="10" rx="1" fill="#d9fbfb" stroke="#004144" stroke-width="1"/><text x="398" y="541" font-size="9" fill="#525252" data-en="Secondary Adapters">Adaptateurs secondaires</text>
       </svg>
     </div>
 
     <!-- ═══════ PRIMARY PORTS TABLE ═══════ -->
-    <h2>Ports Primaires (Entrants — Port IN)</h2>
-    <p>Interfaces définies dans la couche application (<code>com.bank.application.port.in</code>). Les adaptateurs primaires dépendent de ces interfaces — jamais des implémentations.</p>
+    <h2 data-en="Primary Ports (Inbound - Port IN)">Ports Primaires (Entrants — Port IN)</h2>
+    <p data-en="Interfaces defined in the application layer (<code>com.bank.application.port.in</code>). Primary adapters depend on these interfaces — never on implementations.">Interfaces définies dans la couche application (<code>com.bank.application.port.in</code>). Les adaptateurs primaires dépendent de ces interfaces — jamais des implémentations.</p>
     <div class="cds--data-table-container">
       <table class="cds--data-table">
-        <thead><tr><th>Interface (Port)</th><th>Cas d'utilisation principaux</th><th>Adaptateurs qui l'utilisent</th></tr></thead>
+        <thead><tr><th>Interface (Port)</th><th data-en="Main Use Cases">Cas d'utilisation principaux</th><th data-en="Adapters that use">Adaptateurs qui l'utilisent</th></tr></thead>
         <tbody>
           <tr>
             <td><code>AccountManagementUseCase</code></td>
@@ -168,11 +174,11 @@
     </div>
 
     <!-- ═══════ SECONDARY PORTS TABLE ═══════ -->
-    <h2>Ports Secondaires (Sortants — Port OUT)</h2>
-    <p>Interfaces définies dans la couche application (<code>com.bank.application.port.out</code>). Les adaptateurs secondaires <strong>implémentent</strong> ces interfaces — inversion de dépendance (DIP).</p>
+    <h2 data-en="Secondary Ports (Outgoing - Port OUT)">Ports Secondaires (Sortants — Port OUT)</h2>
+    <p data-en="Interfaces defined in the application layer (<code>com.bank.application.port.out</code>). Secondary adapters <strong>implement </strong> these interfaces — dependency inversion (DIP).">Interfaces définies dans la couche application (<code>com.bank.application.port.out</code>). Les adaptateurs secondaires <strong>implémentent</strong> ces interfaces — inversion de dépendance (DIP).</p>
     <div class="cds--data-table-container">
       <table class="cds--data-table">
-        <thead><tr><th>Interface (Port)</th><th>Méthodes clés</th><th>Implémentation(s)</th><th>Technologie</th></tr></thead>
+        <thead><tr><th>Interface (Port)</th><th data-en="Key Methods">Méthodes clés</th><th data-en="Implementation(s)">Implémentation(s)</th><th data-en="Technology">Technologie</th></tr></thead>
         <tbody>
           <tr>
             <td><code>AccountRepository</code></td>
@@ -197,61 +203,61 @@
     </div>
 
     <!-- ═══════ DEPENDENCY DIRECTION ═══════ -->
-    <h2>Direction des Dépendances — Récapitulatif</h2>
+    <h2 data-en="Dependency Injection — Summary">Direction des Dépendances — Récapitulatif</h2>
     <div class="cds--data-table-container">
       <table class="cds--data-table">
-        <thead><tr><th>Couche</th><th>Dépend de</th><th>Ne dépend PAS de</th><th>Mécanisme</th></tr></thead>
+        <thead><tr><th data-en="Layer">Couche</th><th data-en="Depends on">Dépend de</th><th data-en="Does NOT depend on">Ne dépend PAS de</th><th data-en="Mechanism">Mécanisme</th></tr></thead>
         <tbody>
           <tr>
-            <td><strong>Adaptateurs primaires</strong><br/><small>REST v1/v2, Web/Servlet</small></td>
-            <td>Ports primaires (interfaces use case)</td>
-            <td>Services applicatifs, domaine, JPA</td>
-            <td>Injection CDI de l'interface port</td>
+            <td data-en="<strong>Primary Adapters</strong><br/><small>REST v1/v2, Web/Servlet</small>"><strong>Adaptateurs primaires</strong><br/><small>REST v1/v2, Web/Servlet</small></td>
+            <td data-en="Primary Ports (Use Case Interfaces)">Ports primaires (interfaces use case)</td>
+            <td data-en="Application Services, Domain, JPA">Services applicatifs, domaine, JPA</td>
+            <td data-en="CDI Injection of the Port Interface">Injection CDI de l'interface port</td>
           </tr>
           <tr>
-            <td><strong>Services applicatifs</strong><br/><small>AccountMgmt, ClientMgmt, MoneyOps</small></td>
-            <td>Domaine pur + Ports secondaires (interfaces)</td>
+            <td data-en="<strong>Application Services</strong><br/><small>AccountMgmt, ClientMgmt, MoneyOps</small>"><strong>Services applicatifs</strong><br/><small>AccountMgmt, ClientMgmt, MoneyOps</small></td>
+            <td data-en="Pure Domain + Supporting Ports (Interfaces)">Domaine pur + Ports secondaires (interfaces)</td>
             <td>JPA, REST, CDI Event, PostgreSQL</td>
-            <td>Injection CDI du port secondaire</td>
+            <td data-en="CDI Injection of the Secondary Port">Injection CDI du port secondaire</td>
           </tr>
           <tr>
-            <td><strong>Domaine pur</strong><br/><small>Account, Client, TransferService…</small></td>
-            <td>Rien (Java pur)</td>
-            <td>Tout framework et technologie</td>
+            <td data-en="Pure Domain <strong></strong><br/><small>Account, Client, TransferService…</small>"><strong>Domaine pur</strong><br/><small>Account, Client, TransferService…</small></td>
+            <td data-en="Nothing (Pure Java)">Rien (Java pur)</td>
+            <td data-en="All Frameworks and Technologies">Tout framework et technologie</td>
             <td>—</td>
           </tr>
           <tr>
-            <td><strong>Adaptateurs secondaires</strong><br/><small>JpaAccountAdapter, CDIEventPublisher…</small></td>
-            <td>Ports secondaires (implémentent) + JPA / CDI</td>
-            <td>Adaptateurs primaires, REST</td>
-            <td>Inversion de dépendance (DIP)</td>
+            <td data-en="<strong>Secondary Adapters</strong><br/><small>JpaAccountAdapter, CDIEventPublisher...</small>"><strong>Adaptateurs secondaires</strong><br/><small>JpaAccountAdapter, CDIEventPublisher…</small></td>
+            <td data-en="Secondary Ports (Implement) + JPA / CDI">Ports secondaires (implémentent) + JPA / CDI</td>
+            <td data-en="Primary Adapters, REST">Adaptateurs primaires, REST</td>
+            <td data-en="Dependency Inversion (DIP)">Inversion de dépendance (DIP)</td>
           </tr>
         </tbody>
       </table>
     </div>
 
     <!-- Technology swap benefit -->
-    <h2>Exemples d'Indépendance Technologique</h2>
+    <h2 data-en="Examples of Technological Independence">Exemples d'Indépendance Technologique</h2>
     <div class="tile-grid">
       <div class="cds--tile">
         <h3>🔄 REST → GraphQL</h3>
-        <p>Créer un nouvel adaptateur primaire GraphQL implémentant les mêmes ports use case. Zéro modification du domaine ou des services.</p>
+        <p data-en="Create a new primary GraphQL adapter implementing the same use case ports. Zero modification of the domain or services.">Créer un nouvel adaptateur primaire GraphQL implémentant les mêmes ports use case. Zéro modification du domaine ou des services.</p>
         <div class="tag-stack"><span class="cds--tag cds--tag--blue">Port IN</span></div>
       </div>
       <div class="cds--tile">
         <h3>🔄 JPA → MongoDB</h3>
-        <p>Créer <code>MongoAccountAdapter implements AccountRepository</code>. Le domaine et les services n'en savent rien.</p>
+        <p data-en="Create <code>MongoAccountAdapter implements AccountRepository</code>. Domain and services know nothing about it.">Créer <code>MongoAccountAdapter implements AccountRepository</code>. Le domaine et les services n'en savent rien.</p>
         <div class="tag-stack"><span class="cds--tag cds--tag--purple">Port OUT</span></div>
       </div>
       <div class="cds--tile">
         <h3>🔄 CDI Events → Kafka</h3>
-        <p>Créer <code>KafkaEventPublisherAdapter implements EventPublisher</code>. Les agrégats continuent d'émettre des <code>DomainEvent</code> sans changement.</p>
+        <p data-en="Create <code>KafkaEventPublisherAdapter implements EventPublisher</code>. Aggregates continue to emit <code>DomainEvent</code> without change.">Créer <code>KafkaEventPublisherAdapter implements EventPublisher</code>. Les agrégats continuent d'émettre des <code>DomainEvent</code> sans changement.</p>
         <div class="tag-stack"><span class="cds--tag cds--tag--teal">EventPublisher</span></div>
       </div>
       <div class="cds--tile">
-        <h3>🔄 Tests unitaires purs</h3>
-        <p>Les services applicatifs et le domaine se testent avec des ports mockés — aucune base de données, aucun serveur nécessaire.</p>
-        <div class="tag-stack"><span class="cds--tag cds--tag--green">Testabilité</span></div>
+        <h3 data-en="Pure Unit Tests">🔄 Tests unitaires purs</h3>
+        <p data-en="The application services and domain are tested with mocked ports - no database or server required.">Les services applicatifs et le domaine se testent avec des ports mockés — aucune base de données, aucun serveur nécessaire.</p>
+        <div class="tag-stack" data-en="<span class=&quot;cds--tag cds--tag--green&quot;>Testability</span>"><span class="cds--tag cds--tag--green">Testabilité</span></div>
       </div>
     </div>
 
@@ -259,5 +265,6 @@
   </main>
 </div>
 <footer class="cds--footer">Banking Hexagonal Architecture Application — Lab 07 · Jakarta EE 10 · Java 17 · © 2025 Olivier Planson</footer>
+<script src="assets/lang-toggle.js"></script>
 </body>
 </html>

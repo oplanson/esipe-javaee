@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Diagrammes de Séquences — Banking JSF Application Lab 02B</title>
+  <title data-en="Sequence Diagrams - Banking JSF Application Lab 02B">Diagrammes de Séquences — Banking JSF Application Lab 02B</title>
   <link rel="stylesheet" href="assets/carbon.css"/>
   <style>
     .seq-label { font-size: .75rem; fill: #525252; }
@@ -17,33 +17,39 @@
     .seq-ret { stroke: #8d8d8d; stroke-width: 1; stroke-dasharray: 4,3; fill: none; }
     .seq-ret-text { font-size: 10px; fill: #8d8d8d; }
   </style>
+  <link rel="stylesheet" href="assets/lang-toggle.css"/>
 </head>
 <body>
 
 <header class="cds--header">
-  <a class="cds--header__name" href="index.html">Banking JSF Application<span>Documentation Technique — Lab 02B</span></a>
+  <a class="cds--header__name" href="index.html" data-en="Banking JSF Application<span>Technical Documentation — Lab 02B</span>">Banking JSF Application<span>Documentation Technique — Lab 02B</span></a>
+  <div class="lang-toggle" id="lang-toggle" role="group" aria-label="Language / Langue">
+    <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+    <span class="sep">|</span>
+    <button type="button" data-set-lang="fr" aria-pressed="true" class="active">FR</button>
+  </div>
 </header>
 
 <div class="cds--shell">
   <nav class="cds--side-nav">
     <p class="cds--side-nav__section-title">Documentation</p>
-    <a class="cds--side-nav__link" href="index.html"><i class="icon">⊙</i> Vue d'ensemble</a>
-    <a class="cds--side-nav__link" href="functional.html"><i class="icon">⊞</i> Architecture Fonctionnelle</a>
-    <a class="cds--side-nav__link" href="technical.html"><i class="icon">⊟</i> Architecture Technique</a>
-    <a class="cds--side-nav__link active" href="sequences.html"><i class="icon">⇄</i> Diagrammes de Séquences</a>
-    <a class="cds--side-nav__link" href="rules.html"><i class="icon">≡</i> Règles de Gestion</a>
+    <a class="cds--side-nav__link" href="index.html" data-en="<i class=&quot;icon&quot;>⊙</i> Overview"><i class="icon">⊙</i> Vue d'ensemble</a>
+    <a class="cds--side-nav__link" href="functional.html" data-en="<i class=&quot;icon&quot;>⊞</i> Functional Architecture"><i class="icon">⊞</i> Architecture Fonctionnelle</a>
+    <a class="cds--side-nav__link" href="technical.html" data-en="<i class=&quot;icon&quot;>⊟</i> Technical Architecture"><i class="icon">⊟</i> Architecture Technique</a>
+    <a class="cds--side-nav__link active" href="sequences.html" data-en="<i class=&quot;icon&quot;>⇄</i> Sequence Diagrams"><i class="icon">⇄</i> Diagrammes de Séquences</a>
+    <a class="cds--side-nav__link" href="rules.html" data-en="<i class=&quot;icon&quot;>≡</i> Business Rules"><i class="icon">≡</i> Règles de Gestion</a>
   </nav>
 
   <main class="cds--content">
 
     <nav class="cds--breadcrumb">
-      <a href="index.html">Vue d'ensemble</a>
+      <a href="index.html" data-en="Overview">Vue d'ensemble</a>
       <span class="sep">/</span>
-      <span class="current">Diagrammes de Séquences</span>
+      <span class="current" data-en="Sequence Diagrams">Diagrammes de Séquences</span>
     </nav>
 
-    <h1>Diagrammes de Séquences</h1>
-    <p class="page-lead">
+    <h1 data-en="Sequence Diagrams">Diagrammes de Séquences</h1>
+    <p class="page-lead" data-en="Three main flows illustrating the interactions between the browser, the JSF lifecycle, CDI beans, and the application service.">
       Trois flux principaux illustrant les interactions entre le navigateur, le cycle de vie JSF,
       les beans CDI et le service applicatif.
     </p>
@@ -51,7 +57,7 @@
     <!-- ══════════════════════════════════════════
          SD1 — Listage des clients
     ══════════════════════════════════════════ -->
-    <h2>SD1 — Listage des clients (GET)</h2>
+    <h2 data-en="SD1 - List of Clients (GET)">SD1 — Listage des clients (GET)</h2>
     <div class="arch-box">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 300" font-family="IBM Plex Sans,Arial,sans-serif">
         <defs>
@@ -101,7 +107,7 @@
 
         <!-- 2: Restore View + Render -->
         <line x1="210" y1="100" x2="358" y2="100" stroke="#161616" stroke-width="1.5" marker-end="url(#arr-s1)"/>
-        <text x="284" y="95" text-anchor="middle" class="seq-msg-text">Render View (EL eval)</text>
+        <text x="284" y="95" text-anchor="middle" class="seq-msg-text" data-en="Render View (EL Eval)">Render View (EL eval)</text>
 
         <!-- 3: #{clientBean.clients} -->
         <line x1="365" y1="130" x2="503" y2="130" stroke="#161616" stroke-width="1.5" marker-end="url(#arr-s1)"/>
@@ -125,14 +131,14 @@
 
         <!-- 8: HTML response -->
         <line x1="210" y1="260" x2="72" y2="260" stroke="#8d8d8d" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arr-r1)"/>
-        <text x="141" y="255" text-anchor="middle" class="seq-ret-text">HTML response (tableau)</text>
+        <text x="141" y="255" text-anchor="middle" class="seq-ret-text" data-en="HTML Response (Table)">HTML response (tableau)</text>
       </svg>
     </div>
 
     <!-- ══════════════════════════════════════════
          SD2 — Création d'un client (POST + validation)
     ══════════════════════════════════════════ -->
-    <h2>SD2 — Création d'un client (POST avec validation)</h2>
+    <h2 data-en="SD2 — Creating a Client (POST with Validation)">SD2 — Création d'un client (POST avec validation)</h2>
     <div class="arch-box">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 360" font-family="IBM Plex Sans,Arial,sans-serif">
         <defs>
@@ -179,11 +185,11 @@
 
         <!-- 4: regex check OK -->
         <line x1="338" y1="145" x2="207" y2="145" stroke="#8d8d8d" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arr-r2)"/>
-        <text x="273" y="140" text-anchor="middle" font-size="10" fill="#198038">✔ validation OK</text>
+        <text x="273" y="140" text-anchor="middle" font-size="10" fill="#198038" data-en="✔ Validation OK">✔ validation OK</text>
 
         <!-- 5: f:validateLength OK -->
         <line x1="200" y1="168" x2="193" y2="168" stroke="#161616" stroke-width="1"/>
-        <text x="200" y="164" text-anchor="start" font-size="9" fill="#8d8d8d">f:validateLength(nom, cp)</text>
+        <text x="200" y="164" text-anchor="start" font-size="9" fill="#8d8d8d" data-en="f:validateLength(name, cp)">f:validateLength(nom, cp)</text>
 
         <!-- 6: Update Model Values -->
         <line x1="200" y1="193" x2="483" y2="193" stroke="#161616" stroke-width="1.5" marker-end="url(#arr-s2)"/>
@@ -214,7 +220,7 @@
     <!-- ══════════════════════════════════════════
          SD3 — Recherche AJAX
     ══════════════════════════════════════════ -->
-    <h2>SD3 — Recherche AJAX (keyup partiel)</h2>
+    <h2 data-en="SD3 — AJAX Search (keyup partial)">SD3 — Recherche AJAX (keyup partiel)</h2>
     <div class="arch-box">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 300" font-family="IBM Plex Sans,Arial,sans-serif">
         <defs>
@@ -269,7 +275,7 @@
 
         <!-- 6: return filtered list -->
         <line x1="523" y1="203" x2="372" y2="203" stroke="#8d8d8d" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arr-r3)"/>
-        <text x="447" y="198" text-anchor="middle" font-size="10" fill="#8d8d8d">List&lt;Client&gt; (filtrée)</text>
+        <text x="447" y="198" text-anchor="middle" font-size="10" fill="#8d8d8d" data-en="List&amp;lt;Clients&amp;gt; (filtered)">List&lt;Client&gt; (filtrée)</text>
 
         <!-- 7: partial render datatable -->
         <line x1="210" y1="232" x2="688" y2="232" stroke="#161616" stroke-width="1.5" marker-end="url(#arr-s3)"/>
@@ -277,13 +283,13 @@
 
         <!-- 8: DOM update -->
         <line x1="688" y1="258" x2="72" y2="258" stroke="#8d8d8d" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arr-r3)"/>
-        <text x="380" y="253" text-anchor="middle" font-size="10" fill="#8d8d8d">DOM update — tableau mis à jour</text>
+        <text x="380" y="253" text-anchor="middle" font-size="10" fill="#8d8d8d" data-en="DOM update — table updated">DOM update — tableau mis à jour</text>
       </svg>
     </div>
 
     <div class="cds--inline-notification">
       <span>ℹ</span>
-      <div>
+      <div data-en="<strong>AJAX JSF</strong> — The <code>&amp;lt;f:ajax&amp;gt;</code> tag from Jakarta Faces 4.0 allows to re-render only the portion <code>render=&quot;clientTable&quot;</code> of the DOM, without a full page reload. The <code>execute</code> attribute limits submission to the search field only.">
         <strong>AJAX JSF</strong> — Le tag <code>&lt;f:ajax&gt;</code> de Jakarta Faces 4.0 permet de ne
         re-rendre que la portion <code>render="clientTable"</code> du DOM, sans rechargement complet de la page.
         L'attribut <code>execute</code> limite la soumission au champ de recherche uniquement.
@@ -294,5 +300,6 @@
 </div>
 
 <footer class="cds--footer">Made with IBM Bob — Banking JSF Application Lab 02B · Jakarta EE 10 · Open Liberty 23</footer>
+<script src="assets/lang-toggle.js"></script>
 </body>
 </html>

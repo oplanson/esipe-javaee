@@ -6,29 +6,35 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Bounded Contexts DDD — Banking Hexagonal App · Lab 07</title>
   <link rel="stylesheet" href="assets/carbon.css"/>
+  <link rel="stylesheet" href="assets/lang-toggle.css"/>
 </head>
 <body>
 <header class="cds--header">
   <a class="cds--header__name" href="index.html">🏦 Banking App<span>Lab 07 — Hexagonal</span></a>
+  <div class="lang-toggle" id="lang-toggle" role="group" aria-label="Language / Langue">
+    <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+    <span class="sep">|</span>
+    <button type="button" data-set-lang="fr" aria-pressed="true" class="active">FR</button>
+  </div>
 </header>
 <div class="cds--shell">
   <nav class="cds--side-nav">
     <p class="cds--side-nav__section-title">Navigation</p>
-    <a class="cds--side-nav__link" href="index.html"><i class="icon">⊞</i> Vue d'ensemble</a>
-    <a class="cds--side-nav__link" href="functional.html"><i class="icon">⚙</i> Architecture Fonctionnelle</a>
-    <a class="cds--side-nav__link" href="technical.html"><i class="icon">🔧</i> Architecture Technique</a>
-    <a class="cds--side-nav__link" href="hexagonal.html"><i class="icon">⬡</i> Architecture Hexagonale</a>
+    <a class="cds--side-nav__link" href="index.html" data-en="<i class=&quot;icon&quot;>⊞</i> Overview"><i class="icon">⊞</i> Vue d'ensemble</a>
+    <a class="cds--side-nav__link" href="functional.html" data-en="<i class=&quot;icon&quot;>⚙</i> Functional Architecture"><i class="icon">⚙</i> Architecture Fonctionnelle</a>
+    <a class="cds--side-nav__link" href="technical.html" data-en="<i class=&quot;icon&quot;>🔧</i> Technical Architecture"><i class="icon">🔧</i> Architecture Technique</a>
+    <a class="cds--side-nav__link" href="hexagonal.html" data-en="<i class=&quot;icon&quot;>⬡</i> Hexagonal Architecture"><i class="icon">⬡</i> Architecture Hexagonale</a>
     <a class="cds--side-nav__link active" href="ddd.html"><i class="icon">◈</i> Bounded Contexts DDD</a>
-    <a class="cds--side-nav__link" href="sequences.html"><i class="icon">↔</i> Diagrammes de Séquence</a>
-    <a class="cds--side-nav__link" href="rules.html"><i class="icon">📋</i> Règles Métier</a>
+    <a class="cds--side-nav__link" href="sequences.html" data-en="<i class=&quot;icon&quot;>↔</i> Sequence Diagrams"><i class="icon">↔</i> Diagrammes de Séquence</a>
+    <a class="cds--side-nav__link" href="rules.html" data-en="<i class=&quot;icon&quot;>📋</i> Business Rules"><i class="icon">📋</i> Règles Métier</a>
   </nav>
   <main class="cds--content">
-    <div class="cds--breadcrumb">
+    <div class="cds--breadcrumb" data-en="<a href=&quot;index.html&quot;>Overview</a><span class=&quot;sep&quot;>/</span> <span class=&quot;current&quot;>Bounded Contexts DDD</span>">
       <a href="index.html">Vue d'ensemble</a><span class="sep">/</span>
       <span class="current">Bounded Contexts DDD</span>
     </div>
     <h1>Bounded Contexts — Domain-Driven Design</h1>
-    <p class="page-lead">Application du Domain-Driven Design (Eric Evans) dans l'architecture bancaire : agrégats, objets-valeurs, services de domaine, événements de domaine, repositories comme ports, et langage ubiquitaire.</p>
+    <p class="page-lead" data-en="Application of Domain-Driven Design (Eric Evans) in Banking Architecture: Aggregates, Value Objects, Domain Services, Domain Events, Repositories as Ports, and Ubiquitous Language.">Application du Domain-Driven Design (Eric Evans) dans l'architecture bancaire : agrégats, objets-valeurs, services de domaine, événements de domaine, repositories comme ports, et langage ubiquitaire.</p>
 
     <div class="tag-stack">
       <span class="cds--tag cds--tag--purple">Aggregate Root</span>
@@ -41,66 +47,66 @@
     </div>
 
     <!-- ═══════════════════ 1. AGGREGATES ═══════════════════ -->
-    <h2>1 · Agrégats (Aggregate Roots)</h2>
-    <p>Un agrégat est une grappe d'entités et d'objets-valeurs traitée comme une unité de cohérence transactionnelle. La racine d'agrégat est le seul point d'entrée pour modifier l'état.</p>
+    <h2 data-en="1. Aggregates (Aggregate Roots)">1 · Agrégats (Aggregate Roots)</h2>
+    <p data-en="An aggregate is a cluster of entities and value objects treated as a single unit of transactional consistency. The root of the aggregate is the only entry point for modifying its state.">Un agrégat est une grappe d'entités et d'objets-valeurs traitée comme une unité de cohérence transactionnelle. La racine d'agrégat est le seul point d'entrée pour modifier l'état.</p>
 
     <div class="tile-grid" style="margin-bottom:1.5rem;">
 
       <!-- Account aggregate -->
       <div class="cds--tile" style="border-top:3px solid #198038;">
-        <h3>Account — Agrégat Compte</h3>
+        <h3 data-en="Account - Aggregate Account">Account — Agrégat Compte</h3>
         <div class="tag-stack"><span class="cds--tag cds--tag--green">Aggregate Root</span><span class="cds--tag cds--tag--teal">com.bank.domain.model</span></div>
-        <p style="margin-top:.75rem;"><strong>État principal :</strong></p>
+        <p style="margin-top:.75rem;" data-en="<strong>Main State:</strong>"><strong>État principal :</strong></p>
         <ul>
-          <li><code>accountNumber : AccountNumber</code> — identifiant métier IBAN-like</li>
-          <li><code>balance : Money</code> — solde courant (immutable value object)</li>
-          <li><code>accountType : AccountType</code> — CHECKING ou SAVINGS</li>
-          <li><code>active : boolean</code> — invariant central de toutes les opérations</li>
-          <li><code>clientId : UUID</code> — référence au client propriétaire</li>
+          <li data-en="<code>accountNumber : AccountNumber</code> — IBAN-like business identifier"><code>accountNumber : AccountNumber</code> — identifiant métier IBAN-like</li>
+          <li data-en="<code>balance : Money</code> — current balance (immutable value object)"><code>balance : Money</code> — solde courant (immutable value object)</li>
+          <li data-en="<code>accountType : AccountType</code> — CHECKING or SAVINGS"><code>accountType : AccountType</code> — CHECKING ou SAVINGS</li>
+          <li data-en="<code>active : boolean</code> — central invariant of all operations"><code>active : boolean</code> — invariant central de toutes les opérations</li>
+          <li data-en="<code>clientId : UUID</code> — reference to owner client"><code>clientId : UUID</code> — référence au client propriétaire</li>
         </ul>
-        <p style="margin-top:.75rem;"><strong>Comportements :</strong></p>
+        <p style="margin-top:.75rem;" data-en="<strong>Behaviors:</strong>"><strong>Comportements :</strong></p>
         <ul>
-          <li><code>deposit(Money)</code> — vérifie actif + devise, crédite, émet MoneyDepositedEvent</li>
-          <li><code>withdraw(Money)</code> — vérifie actif + solde + devise, débite, émet MoneyWithdrawnEvent</li>
-          <li><code>close()</code> — vérifie actif + solde=0, désactive</li>
-          <li><code>reactivate()</code> — réactive le compte</li>
-          <li><code>getDomainEvents()</code> — retourne les événements accumulés</li>
+          <li data-en="<code>deposit(Money)</code> — verify active + currency, credits, emits MoneyDepositedEvent"><code>deposit(Money)</code> — vérifie actif + devise, crédite, émet MoneyDepositedEvent</li>
+          <li data-en="<code>withdraw(Money)</code> — verify active + balance + currency, debit, emit MoneyWithdrawnEvent"><code>withdraw(Money)</code> — vérifie actif + solde + devise, débite, émet MoneyWithdrawnEvent</li>
+          <li data-en="<code>close()</code> — check active + balance=0, disable"><code>close()</code> — vérifie actif + solde=0, désactive</li>
+          <li data-en="<code>reactivate()</code> — Reactivate the account"><code>reactivate()</code> — réactive le compte</li>
+          <li data-en="<code>getDomainEvents()</code> — returns accumulated events"><code>getDomainEvents()</code> — retourne les événements accumulés</li>
         </ul>
       </div>
 
       <!-- Client aggregate -->
       <div class="cds--tile" style="border-top:3px solid #0f62fe;">
-        <h3>Client — Agrégat Client</h3>
+        <h3 data-en="Client - Aggregate Client">Client — Agrégat Client</h3>
         <div class="tag-stack"><span class="cds--tag cds--tag--blue">Aggregate Root</span><span class="cds--tag cds--tag--teal">com.bank.domain.model</span></div>
-        <p style="margin-top:.75rem;"><strong>État principal :</strong></p>
+        <p style="margin-top:.75rem;" data-en="<strong>Main State:</strong>"><strong>État principal :</strong></p>
         <ul>
-          <li><code>firstName, lastName : String</code> — identité civile</li>
-          <li><code>email : Email</code> — identifiant unique (value object)</li>
-          <li><code>premium : boolean</code> — statut influençant les frais de transfert</li>
-          <li><code>accountIds : List&lt;UUID&gt;</code> — références aux comptes</li>
+          <li data-en="<code>firstName, lastName : String</code> — Civil ID"><code>firstName, lastName : String</code> — identité civile</li>
+          <li data-en="<code>email : Email</code> — unique identifier (value object)"><code>email : Email</code> — identifiant unique (value object)</li>
+          <li data-en="<code>premium : boolean</code> — status affecting transfer fees"><code>premium : boolean</code> — statut influençant les frais de transfert</li>
+          <li data-en="<code>accountIds : List&amp;lt;UUID&amp;gt;</code> — references to accounts"><code>accountIds : List&lt;UUID&gt;</code> — références aux comptes</li>
         </ul>
-        <p style="margin-top:.75rem;"><strong>Comportements :</strong></p>
+        <p style="margin-top:.75rem;" data-en="<strong>Behaviors:</strong>"><strong>Comportements :</strong></p>
         <ul>
-          <li><code>updateInfo(firstName, lastName, Email)</code> — mise à jour informations</li>
-          <li><code>upgradeToPremium()</code> — passage premium (valide pas déjà premium)</li>
-          <li><code>downgradeFromPremium()</code> — rétrogradation (valide est bien premium)</li>
-          <li><code>addAccount(accountId)</code> — association d'un compte</li>
+          <li data-en="<code>updateInfo(firstName, lastName, Email)</code> — update information"><code>updateInfo(firstName, lastName, Email)</code> — mise à jour informations</li>
+          <li data-en="<code>upgradeToPremium()</code> — upgrade to premium (already not premium)"><code>upgradeToPremium()</code> — passage premium (valide pas déjà premium)</li>
+          <li data-en="<code>downgradeFromPremium()</code> — demotion (valid is indeed premium)"><code>downgradeFromPremium()</code> — rétrogradation (valide est bien premium)</li>
+          <li data-en="<code>addAccount(accountId)</code> — association of an account"><code>addAccount(accountId)</code> — association d'un compte</li>
         </ul>
       </div>
     </div>
 
     <!-- ═══════════════════ 2. VALUE OBJECTS ═══════════════════ -->
-    <h2>2 · Objets-Valeurs (Value Objects)</h2>
-    <p>Immuables, sans identité propre, définis uniquement par leurs attributs. Deux instances avec les mêmes attributs sont identiques. Encapsulent les invariants de format et de règles métier.</p>
+    <h2 data-en="2 · Value Objects">2 · Objets-Valeurs (Value Objects)</h2>
+    <p data-en="Immutable, without their own identity, defined solely by their attributes. Two instances with the same attributes are identical. Encapsulate format invariants and business rules.">Immuables, sans identité propre, définis uniquement par leurs attributs. Deux instances avec les mêmes attributs sont identiques. Encapsulent les invariants de format et de règles métier.</p>
 
     <div class="cds--data-table-container">
       <table class="cds--data-table">
-        <thead><tr><th>Value Object</th><th>Attributs</th><th>Invariants &amp; Contraintes</th><th>Méthodes notables</th></tr></thead>
+        <thead><tr><th>Value Object</th><th data-en="Attributes">Attributs</th><th data-en="Invariants &amp;amp; Constraints">Invariants &amp; Contraintes</th><th data-en="Notable Methods">Méthodes notables</th></tr></thead>
         <tbody>
           <tr>
             <td><strong><code>Money</code></strong></td>
             <td><code>amount : BigDecimal</code><br/><code>currency : String</code></td>
-            <td>
+            <td data-en="Immutable (R8). <code>amount ≥ 0</code> at construction.<br/> No cross-dealing operations (R4).">
               Immuable (R8). <code>amount ≥ 0</code> à la construction.<br/>
               Opérations inter-devises interdites (R4).
             </td>
@@ -109,25 +115,25 @@
           <tr>
             <td><strong><code>AccountNumber</code></strong></td>
             <td><code>value : String</code></td>
-            <td>
+            <td data-en="Format: <code>FR</code> + 27 digits exactly (R6).<br/> Regex validation at construction.">
               Format : <code>FR</code> + 27 chiffres exactement (R6).<br/>
               Validation regex à la construction.
             </td>
-            <td><code>generate()</code> — génère un numéro valide<br/><code>getMasked()</code> — affichage masqué</td>
+            <td data-en="<code>generate()</code> — generates a valid number<br/><code>getMasked()</code> — hidden display"><code>generate()</code> — génère un numéro valide<br/><code>getMasked()</code> — affichage masqué</td>
           </tr>
           <tr>
             <td><strong><code>Email</code></strong></td>
             <td><code>value : String</code></td>
-            <td>
+            <td data-en="Simplified RFC 5322. Max 254 chars. Stored in lowercase (R7).<br/> Unique in the system (R12 — verified by service).">
               RFC 5322 simplifié. Max 254 chars. Stocké en minuscules (R7).<br/>
               Unique dans le système (R12 — vérifié par service).
             </td>
-            <td><code>of(String)</code> — factory + validation<br/><code>getMasked()</code>, <code>getDomain()</code></td>
+            <td data-en="<code>of(String)</code> - factory + validation<br/><code>getMasked()</code>, <code>getDomain()</code>"><code>of(String)</code> — factory + validation<br/><code>getMasked()</code>, <code>getDomain()</code></td>
           </tr>
           <tr>
             <td><strong><code>AccountType</code></strong></td>
             <td><code>CHECKING</code><br/><code>SAVINGS</code></td>
-            <td>
+            <td data-en="CHECKING : overdraft ≤ -500€, no interest (R9).<br/> SAVINGS: no overdraft, daily interest (R9).">
               CHECKING : overdraft ≤ −500€, pas d'intérêts (R9).<br/>
               SAVINGS : pas de découvert, intérêts quotidiens (R9).
             </td>
@@ -138,62 +144,62 @@
     </div>
 
     <!-- ═══════════════════ 3. DOMAIN SERVICE ═══════════════════ -->
-    <h2>3 · Service de Domaine — TransferService</h2>
+    <h2 data-en="3 · Domain Service — TransferService">3 · Service de Domaine — TransferService</h2>
     <div class="cds--tile">
       <div class="tag-stack" style="margin-top:0;"><span class="cds--tag cds--tag--purple">Domain Service</span><span class="cds--tag cds--tag--teal">com.bank.domain.service</span></div>
-      <p style="margin-top:.75rem;"><strong>Pourquoi un service de domaine et non une méthode dans l'agrégat ?</strong></p>
-      <p>Le transfert implique <strong>deux agrégats distincts</strong> (<code>Account</code> source + <code>Account</code> destination) ainsi que l'état du <code>Client</code> pour le calcul des frais. Cette logique ne peut pas résider dans un seul agrégat sans en violer les frontières de cohérence.</p>
+      <p style="margin-top:.75rem;" data-en="<strong>Why a domain service and not a method in the aggregate?</strong>"><strong>Pourquoi un service de domaine et non une méthode dans l'agrégat ?</strong></p>
+      <p data-en="The transfer involves <strong>two distinct aggregates</strong> (<code>Account</code> source + <code>Account</code> destination) as well as the state of <code>Client</code> for fee calculation. This logic cannot reside in a single aggregate without violating its consistency boundaries.">Le transfert implique <strong>deux agrégats distincts</strong> (<code>Account</code> source + <code>Account</code> destination) ainsi que l'état du <code>Client</code> pour le calcul des frais. Cette logique ne peut pas résider dans un seul agrégat sans en violer les frontières de cohérence.</p>
 
-      <p><strong>Responsabilités :</strong></p>
+      <p data-en="<strong>Responsibilities:</strong>"><strong>Responsabilités :</strong></p>
       <ul>
-        <li>Vérifie que les comptes source et destination sont différents</li>
-        <li>Vérifie la cohérence de devise entre les deux comptes</li>
-        <li>Calcule les frais selon le statut client :<br/>
+        <li data-en="Verify that source and destination accounts are different">Vérifie que les comptes source et destination sont différents</li>
+        <li data-en="Verify Currency Consistency Between the Two Accounts">Vérifie la cohérence de devise entre les deux comptes</li>
+        <li data-en="Calculate fees based on customer status:<br/> — Premium → fees = 0€<br/> — Standard → fees = max(1€, min(50€, amount × 1%))">Calcule les frais selon le statut client :<br/>
           — Premium → frais = 0€<br/>
           — Standard → frais = max(1€, min(50€, montant × 1%))
         </li>
-        <li>Appelle <code>from.withdraw(amount + fee)</code></li>
-        <li>Appelle <code>to.deposit(amount)</code></li>
-        <li>Les deux agrégats émettent leurs événements de domaine</li>
+        <li data-en="Call <code>from.withdraw(amount + fee)</code>">Appelle <code>from.withdraw(amount + fee)</code></li>
+        <li data-en="Call <code>to.deposit(amount)</code>">Appelle <code>to.deposit(amount)</code></li>
+        <li data-en="Both aggregates emit their domain events">Les deux agrégats émettent leurs événements de domaine</li>
       </ul>
 
       <div class="cds--inline-notification" style="margin-top:1rem;">
         <span>ℹ️</span>
-        <div><strong>Pattern DDD :</strong> Le service de domaine est un objet sans état. Il orchestre les agrégats mais ne détient aucune donnée propre. Il est instancié et invoqué par le service applicatif <code>MoneyOperationsService</code>.</div>
+        <div data-en="<strong>DDD Pattern: </strong> The domain service is an object without state. It orchestrates the aggregates but does not hold any data. It is instantiated and called by the application service <code>MoneyOperationsService</code>."><strong>Pattern DDD :</strong> Le service de domaine est un objet sans état. Il orchestre les agrégats mais ne détient aucune donnée propre. Il est instancié et invoqué par le service applicatif <code>MoneyOperationsService</code>.</div>
       </div>
     </div>
 
     <!-- ═══════════════════ 4. DOMAIN EVENTS ═══════════════════ -->
-    <h2>4 · Événements de Domaine</h2>
-    <p>Les événements de domaine capturent les faits métier importants qui se sont produits dans le domaine. Ils permettent un couplage lâche entre le domaine et l'infrastructure.</p>
+    <h2 data-en="4. Domain Events">4 · Événements de Domaine</h2>
+    <p data-en="Domain events capture important business facts that have occurred within the domain. They allow for loose coupling between the domain and the infrastructure.">Les événements de domaine capturent les faits métier importants qui se sont produits dans le domaine. Ils permettent un couplage lâche entre le domaine et l'infrastructure.</p>
 
     <div class="cds--data-table-container">
       <table class="cds--data-table">
-        <thead><tr><th>Événement</th><th>Émetteur (Agrégat)</th><th>Données transportées</th><th>Consommateurs potentiels</th></tr></thead>
+        <thead><tr><th data-en="Event">Événement</th><th data-en="Issuer (Aggregator)">Émetteur (Agrégat)</th><th data-en="Carried Data">Données transportées</th><th data-en="Potential Consumers">Consommateurs potentiels</th></tr></thead>
         <tbody>
           <tr>
             <td><code>MoneyDepositedEvent</code></td>
             <td><code>Account.deposit()</code></td>
             <td>accountId, amount, currency, newBalance, timestamp</td>
-            <td>Audit, notification, analytics</td>
+            <td data-en="Audit, Notification, Analytics">Audit, notification, analytics</td>
           </tr>
           <tr>
             <td><code>MoneyWithdrawnEvent</code></td>
             <td><code>Account.withdraw()</code></td>
             <td>accountId, amount, currency, newBalance, timestamp</td>
-            <td>Audit, alerte découvert, analytics</td>
+            <td data-en="Audit, Alert, Discovery, Analytics">Audit, alerte découvert, analytics</td>
           </tr>
           <tr>
             <td><code>MoneyTransferredEvent</code></td>
             <td><code>Account.withdraw() + Account.deposit()</code> (via TransferService)</td>
             <td>fromAccountId, toAccountId, amount, fee, currency, timestamp</td>
-            <td>Audit, fraude, réconciliation</td>
+            <td data-en="Audit, Fraud, Reconciliation">Audit, fraude, réconciliation</td>
           </tr>
         </tbody>
       </table>
     </div>
 
-    <h3>Cycle de vie des événements</h3>
+    <h3 data-en="Event Lifecycle">Cycle de vie des événements</h3>
     <div class="arch-box">
       <svg viewBox="0 0 700 120" width="100%" style="max-width:700px;font-family:'IBM Plex Sans',sans-serif;font-size:11px;">
         <defs>
@@ -201,16 +207,16 @@
         </defs>
         <!-- Boxes -->
         <rect x="10"  y="35" width="130" height="40" rx="3" fill="#defbe6" stroke="#198038" stroke-width="1.5"/>
-        <text x="75"  y="56" text-anchor="middle" font-weight="700" fill="#0e6027">Agrégat</text>
-        <text x="75"  y="70" text-anchor="middle" fill="#198038">Account / Client</text>
+        <text x="75"  y="56" text-anchor="middle" font-weight="700" fill="#0e6027" data-en="Aggregate">Agrégat</text>
+        <text x="75"  y="70" text-anchor="middle" fill="#198038" data-en="Account / Customer">Account / Client</text>
 
         <rect x="185" y="35" width="150" height="40" rx="3" fill="#defbe6" stroke="#198038" stroke-width="1.5"/>
         <text x="260" y="56" text-anchor="middle" font-weight="700" fill="#0e6027">domainEvents.add()</text>
-        <text x="260" y="70" text-anchor="middle" fill="#198038">stockage en mémoire</text>
+        <text x="260" y="70" text-anchor="middle" fill="#198038" data-en="In-Memory Storage">stockage en mémoire</text>
 
         <rect x="380" y="35" width="150" height="40" rx="3" fill="#edf5ff" stroke="#0f62fe" stroke-width="1.5"/>
-        <text x="455" y="56" text-anchor="middle" font-weight="700" fill="#0f62fe">Service Applicatif</text>
-        <text x="455" y="70" text-anchor="middle" fill="#0043ce">après persistence</text>
+        <text x="455" y="56" text-anchor="middle" font-weight="700" fill="#0f62fe" data-en="Service">Service Applicatif</text>
+        <text x="455" y="70" text-anchor="middle" fill="#0043ce" data-en="after persistence">après persistence</text>
 
         <rect x="575" y="35" width="115" height="40" rx="3" fill="#e8daff" stroke="#6929c4" stroke-width="1.5"/>
         <text x="632" y="56" text-anchor="middle" font-weight="700" fill="#491d8b">EventPublisher</text>
@@ -222,56 +228,56 @@
         <line x1="530" y1="55" x2="573" y2="55" stroke="#491d8b" stroke-width="1.5" marker-end="url(#de)"/>
 
         <!-- Labels -->
-        <text x="161" y="47" text-anchor="middle" font-size="9" fill="#8a3ffc">émet</text>
-        <text x="357" y="47" text-anchor="middle" font-size="9" fill="#8a3ffc">publie</text>
-        <text x="551" y="47" text-anchor="middle" font-size="9" fill="#8a3ffc">fire</text>
+        <text x="161" y="47" text-anchor="middle" font-size="9" fill="#8a3ffc" data-en="e.g.">émet</text>
+        <text x="357" y="47" text-anchor="middle" font-size="9" fill="#8a3ffc" data-en="publish">publie</text>
+        <text x="551" y="47" text-anchor="middle" font-size="9" fill="#8a3ffc" data-en="Fire">fire</text>
       </svg>
     </div>
 
     <!-- ═══════════════════ 5. REPOSITORIES AS PORTS ═══════════════════ -->
-    <h2>5 · Repositories comme Ports Secondaires</h2>
-    <p>Conformément au DDD, les repositories sont définis comme des interfaces dans la couche application. Ils représentent des abstractions de persistance — pas des implémentations JPA.</p>
+    <h2 data-en="5. Repositories as Secondary Ports">5 · Repositories comme Ports Secondaires</h2>
+    <p data-en="In accordance with DDD, repositories are defined as interfaces in the application layer. They represent abstractions of persistence — not JPA implementations.">Conformément au DDD, les repositories sont définis comme des interfaces dans la couche application. Ils représentent des abstractions de persistance — pas des implémentations JPA.</p>
 
     <div class="cds--data-table-container">
       <table class="cds--data-table">
-        <thead><tr><th>Interface (Port)</th><th>Package (Application)</th><th>Implémentation (Infrastructure)</th><th>Pourquoi séparé ?</th></tr></thead>
+        <thead><tr><th>Interface (Port)</th><th>Package (Application)</th><th data-en="Implementation (Infrastructure)">Implémentation (Infrastructure)</th><th data-en="Why Separate?">Pourquoi séparé ?</th></tr></thead>
         <tbody>
           <tr>
             <td><code>AccountRepository</code></td>
             <td><code>com.bank.application.port.out</code></td>
             <td><code>JpaAccountAdapter</code><br/><small>com.bank.infrastructure.persistence.adapter</small></td>
-            <td>Le domaine ne dépend pas de JPA. Testable avec un mock en mémoire.</td>
+            <td data-en="The domain does not depend on JPA. Testable with an in-memory mock.">Le domaine ne dépend pas de JPA. Testable avec un mock en mémoire.</td>
           </tr>
           <tr>
             <td><code>ClientRepository</code></td>
             <td><code>com.bank.application.port.out</code></td>
             <td><code>JpaClientAdapter</code><br/><small>com.bank.infrastructure.persistence.adapter</small></td>
-            <td>Séparation infrastructure/domaine. Remplacement JPA→MongoDB sans toucher le domaine.</td>
+            <td data-en="Separation of Infrastructure/Domain. Replacing JPA with MongoDB without touching the domain.">Séparation infrastructure/domaine. Remplacement JPA→MongoDB sans toucher le domaine.</td>
           </tr>
         </tbody>
       </table>
     </div>
 
     <!-- ═══════════════════ 6. UBIQUITOUS LANGUAGE ═══════════════════ -->
-    <h2>6 · Langage Ubiquitaire</h2>
-    <p>Le langage ubiquitaire est partagé entre les experts métier et les développeurs. Chaque terme est précisément défini et utilisé de manière cohérente dans le code et la documentation.</p>
+    <h2 data-en="6 · Ubiquitous Language">6 · Langage Ubiquitaire</h2>
+    <p data-en="The ubiquitous language is shared between business experts and developers. Each term is precisely defined and used consistently in code and documentation.">Le langage ubiquitaire est partagé entre les experts métier et les développeurs. Chaque terme est précisément défini et utilisé de manière cohérente dans le code et la documentation.</p>
 
     <div class="cds--data-table-container">
       <table class="cds--data-table">
-        <thead><tr><th>Terme métier</th><th>Classe / Concept technique</th><th>Définition métier</th></tr></thead>
+        <thead><tr><th data-en="Business Term">Terme métier</th><th data-en="Technical Class / Concept">Classe / Concept technique</th><th data-en="Business Definition">Définition métier</th></tr></thead>
         <tbody>
-          <tr><td><strong>Account</strong></td><td><code>Account</code> (agrégat)</td><td>Compte bancaire appartenant à un client. Peut être CHECKING (courant) ou SAVINGS (épargne). A un solde et un statut actif/inactif.</td></tr>
-          <tr><td><strong>Client</strong></td><td><code>Client</code> (agrégat)</td><td>Personne physique titulaire de un ou plusieurs comptes. Peut avoir le statut premium.</td></tr>
-          <tr><td><strong>Money</strong></td><td><code>Money</code> (value object)</td><td>Montant monétaire immuable associé à une devise. Unité fondamentale des opérations financières.</td></tr>
-          <tr><td><strong>Deposit (Dépôt)</strong></td><td><code>Account.deposit()</code> + <code>DepositCommand</code></td><td>Opération créditant un montant sur un compte actif. Génère un MoneyDepositedEvent.</td></tr>
-          <tr><td><strong>Withdrawal (Retrait)</strong></td><td><code>Account.withdraw()</code> + <code>WithdrawCommand</code></td><td>Opération débitant un montant d'un compte actif avec vérification du solde disponible.</td></tr>
-          <tr><td><strong>Transfer (Virement)</strong></td><td><code>TransferService</code> + <code>TransferCommand</code></td><td>Mouvement de fonds entre deux comptes. Soumis à des frais pour les clients standards.</td></tr>
-          <tr><td><strong>Premium</strong></td><td><code>Client.premium</code></td><td>Statut accordé à un client lui donnant des avantages (transferts gratuits). Modifiable via upgrade/downgrade.</td></tr>
-          <tr><td><strong>AccountNumber</strong></td><td><code>AccountNumber</code> (value object)</td><td>Identifiant métier unique d'un compte. Format IBAN-like FR+27 chiffres. Généré automatiquement à l'ouverture.</td></tr>
-          <tr><td><strong>Port (Entrant)</strong></td><td>Interface <code>*UseCase</code></td><td>Interface définissant ce que l'application offre aux acteurs externes (API, UI).</td></tr>
-          <tr><td><strong>Port (Sortant)</strong></td><td>Interface <code>*Repository</code>, <code>EventPublisher</code></td><td>Interface définissant ce que l'application attend des systèmes externes (base de données, messaging).</td></tr>
-          <tr><td><strong>Adapter (Primaire)</strong></td><td><code>*RestAdapterV2</code>, <code>*WebAdapter</code></td><td>Composant traduisant les appels entrants (HTTP, form) en commandes métier.</td></tr>
-          <tr><td><strong>Adapter (Secondaire)</strong></td><td><code>Jpa*Adapter</code>, <code>CDIEventPublisherAdapter</code></td><td>Composant implémentant un port sortant avec une technologie spécifique (JPA, CDI).</td></tr>
+          <tr><td><strong>Account</strong></td><td data-en="<code>Account</code> (aggregate)"><code>Account</code> (agrégat)</td><td data-en="Bank account belonging to a client. Can be CHECKING (current) or SAVINGS (savings). Has a balance and an active/inactive status.">Compte bancaire appartenant à un client. Peut être CHECKING (courant) ou SAVINGS (épargne). A un solde et un statut actif/inactif.</td></tr>
+          <tr><td><strong>Client</strong></td><td data-en="<code>Client</code> (aggregate)"><code>Client</code> (agrégat)</td><td data-en="A physical person holding one or more accounts. May have the premium status.">Personne physique titulaire de un ou plusieurs comptes. Peut avoir le statut premium.</td></tr>
+          <tr><td><strong>Money</strong></td><td><code>Money</code> (value object)</td><td data-en="Immutable monetary amount associated with a currency. Fundamental unit of financial transactions.">Montant monétaire immuable associé à une devise. Unité fondamentale des opérations financières.</td></tr>
+          <tr><td data-en="<strong>Deposit</strong>"><strong>Deposit (Dépôt)</strong></td><td><code>Account.deposit()</code> + <code>DepositCommand</code></td><td data-en="Operation crediting an amount to an active account. Generates a MoneyDepositedEvent.">Opération créditant un montant sur un compte actif. Génère un MoneyDepositedEvent.</td></tr>
+          <tr><td data-en="<strong>Withdrawal (Retirement)</strong>"><strong>Withdrawal (Retrait)</strong></td><td><code>Account.withdraw()</code> + <code>WithdrawCommand</code></td><td data-en="Operation withdrawing an amount from an active account with balance check.">Opération débitant un montant d'un compte actif avec vérification du solde disponible.</td></tr>
+          <tr><td><strong>Transfer (Virement)</strong></td><td><code>TransferService</code> + <code>TransferCommand</code></td><td data-en="Fund transfer between two accounts. Subject to fees for standard clients.">Mouvement de fonds entre deux comptes. Soumis à des frais pour les clients standards.</td></tr>
+          <tr><td><strong>Premium</strong></td><td><code>Client.premium</code></td><td data-en="Status granted to a client giving advantages (free transfers). Modifiable via upgrade/downgrade.">Statut accordé à un client lui donnant des avantages (transferts gratuits). Modifiable via upgrade/downgrade.</td></tr>
+          <tr><td><strong>AccountNumber</strong></td><td><code>AccountNumber</code> (value object)</td><td data-en="Unique business identifier of an account. Format similar to IBAN, FR+27 digits. Automatically generated upon opening.">Identifiant métier unique d'un compte. Format IBAN-like FR+27 chiffres. Généré automatiquement à l'ouverture.</td></tr>
+          <tr><td data-en="<strong>Port (Inbound)</strong>"><strong>Port (Entrant)</strong></td><td>Interface <code>*UseCase</code></td><td data-en="Interface defining what the application offers to external actors (API, UI).">Interface définissant ce que l'application offre aux acteurs externes (API, UI).</td></tr>
+          <tr><td data-en="<strong>Port (Outgoing)</strong>"><strong>Port (Sortant)</strong></td><td>Interface <code>*Repository</code>, <code>EventPublisher</code></td><td data-en="Interface defining what the application expects from external systems (database, messaging).">Interface définissant ce que l'application attend des systèmes externes (base de données, messaging).</td></tr>
+          <tr><td data-en="<strong>Adapter (Primary)</strong>"><strong>Adapter (Primaire)</strong></td><td><code>*RestAdapterV2</code>, <code>*WebAdapter</code></td><td data-en="Component translating incoming calls (HTTP, form) into business commands.">Composant traduisant les appels entrants (HTTP, form) en commandes métier.</td></tr>
+          <tr><td data-en="<strong>Adapter (Secondary)</strong>"><strong>Adapter (Secondaire)</strong></td><td><code>Jpa*Adapter</code>, <code>CDIEventPublisherAdapter</code></td><td data-en="Component implementing an outgoing port with a specific technology (JPA, CDI)">Composant implémentant un port sortant avec une technologie spécifique (JPA, CDI).</td></tr>
         </tbody>
       </table>
     </div>
@@ -280,5 +286,6 @@
   </main>
 </div>
 <footer class="cds--footer">Banking Hexagonal Architecture Application — Lab 07 · Jakarta EE 10 · Java 17 · © 2025 Olivier Planson</footer>
+<script src="assets/lang-toggle.js"></script>
 </body>
 </html>

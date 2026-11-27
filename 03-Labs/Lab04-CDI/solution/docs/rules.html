@@ -4,27 +4,33 @@
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Règles Métier — Banking CDI Lab 04</title>
+  <title data-en="Business Rules - Banking CDI Lab 04">Règles Métier — Banking CDI Lab 04</title>
   <link rel="stylesheet" href="assets/carbon.css"/>
+  <link rel="stylesheet" href="assets/lang-toggle.css"/>
 </head>
 <body>
 
 <header class="cds--header">
-  <a class="cds--header__name" href="index.html">⬡ IBM Carbon <span>/ Banking CDI Application — Lab 04</span></a>
+  <a class="cds--header__name" href="index.html" data-en="IBM Carbon <span>/Banking CDI Application - Lab 04</span>">⬡ IBM Carbon <span>/ Banking CDI Application — Lab 04</span></a>
+  <div class="lang-toggle" id="lang-toggle" role="group" aria-label="Language / Langue">
+    <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+    <span class="sep">|</span>
+    <button type="button" data-set-lang="fr" aria-pressed="true" class="active">FR</button>
+  </div>
 </header>
 
 <div class="cds--shell">
   <nav class="cds--side-nav">
     <p class="cds--side-nav__section-title">Documentation</p>
-    <a class="cds--side-nav__link" href="index.html"><i class="icon">⊞</i> Vue d'ensemble</a>
-    <a class="cds--side-nav__link" href="functional.html"><i class="icon">◈</i> Architecture Fonctionnelle</a>
-    <a class="cds--side-nav__link" href="technical.html"><i class="icon">⚙</i> Architecture Technique</a>
-    <a class="cds--side-nav__link" href="sequences.html"><i class="icon">↔</i> Diagrammes de Séquence</a>
-    <a class="cds--side-nav__link active" href="rules.html"><i class="icon">✓</i> Règles Métier</a>
-    <p class="cds--side-nav__section-title" style="margin-top:1.5rem">Catégories</p>
-    <a class="cds--side-nav__link" href="#metier"><i class="icon">💼</i> Règles Métier</a>
+    <a class="cds--side-nav__link" href="index.html" data-en="<i class=&quot;icon&quot;>⊞</i> Overview"><i class="icon">⊞</i> Vue d'ensemble</a>
+    <a class="cds--side-nav__link" href="functional.html" data-en="<i class=&quot;icon&quot;>◈</i> Functional Architecture"><i class="icon">◈</i> Architecture Fonctionnelle</a>
+    <a class="cds--side-nav__link" href="technical.html" data-en="<i class=&quot;icon&quot;>⚙</i> Technical Architecture"><i class="icon">⚙</i> Architecture Technique</a>
+    <a class="cds--side-nav__link" href="sequences.html" data-en="<i class=&quot;icon&quot;>↔</i> Sequence Diagrams"><i class="icon">↔</i> Diagrammes de Séquence</a>
+    <a class="cds--side-nav__link active" href="rules.html" data-en="<i class=&quot;icon&quot;>✓</i> Business Rules"><i class="icon">✓</i> Règles Métier</a>
+    <p class="cds--side-nav__section-title" style="margin-top:1.5rem" data-en="Categories">Catégories</p>
+    <a class="cds--side-nav__link" href="#metier" data-en="<i class=&quot;icon&quot;>💼</i> Business Rules"><i class="icon">💼</i> Règles Métier</a>
     <a class="cds--side-nav__link" href="#notifications"><i class="icon">🔔</i> Notifications</a>
-    <a class="cds--side-nav__link" href="#cdi"><i class="icon">◈</i> Règles CDI</a>
+    <a class="cds--side-nav__link" href="#cdi" data-en="<i class=&quot;icon&quot;>◈</i> CDI Rules"><i class="icon">◈</i> Règles CDI</a>
     <a class="cds--side-nav__link" href="#transactions"><i class="icon">⇄</i> Transactions</a>
   </nav>
 
@@ -32,11 +38,11 @@
     <nav class="cds--breadcrumb">
       <a href="index.html">Lab 04</a>
       <span class="sep">/</span>
-      <span class="current">Règles Métier</span>
+      <span class="current" data-en="Business Rules">Règles Métier</span>
     </nav>
 
-    <h1>Règles Métier</h1>
-    <p class="page-lead">
+    <h1 data-en="Business Rules">Règles Métier</h1>
+    <p class="page-lead" data-en="10 documented rules covering business validations, transactional constraints, notification strategies, and CDI lifecycle rules. Critical rules throw an exception on violation; warning rules log and alert without blocking the operation.">
       10 règles documentées couvrant les validations métier, les contraintes transactionnelles,
       les stratégies de notification et les règles de cycle de vie CDI.
       Les règles critiques lèvent une exception en cas de violation ; les règles d'avertissement
@@ -47,15 +53,15 @@
     <div class="tile-grid" style="grid-template-columns:repeat(4,1fr);margin-bottom:1.5rem">
       <div class="cds--tile" style="text-align:center;border-top:3px solid var(--cds-support-error)">
         <div style="font-size:2rem;font-weight:300;color:var(--cds-support-error)">2</div>
-        <div style="font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:#525252">Critiques</div>
+        <div style="font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:#525252" data-en="Reviews">Critiques</div>
       </div>
       <div class="cds--tile" style="text-align:center;border-top:3px solid var(--cds-support-warning)">
         <div style="font-size:2rem;font-weight:300;color:#8c4f00">1</div>
-        <div style="font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:#525252">Avertissements</div>
+        <div style="font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:#525252" data-en="Warnings">Avertissements</div>
       </div>
       <div class="cds--tile" style="text-align:center;border-top:3px solid var(--cds-interactive)">
         <div style="font-size:2rem;font-weight:300;color:var(--cds-interactive)">7</div>
-        <div style="font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:#525252">Informationnelles</div>
+        <div style="font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:#525252" data-en="Informative">Informationnelles</div>
       </div>
       <div class="cds--tile" style="text-align:center;border-top:3px solid var(--cds-support-success)">
         <div style="font-size:2rem;font-weight:300;color:var(--cds-support-success)">10</div>
@@ -64,15 +70,15 @@
     </div>
 
     <!-- ══ Règles Métier ══ -->
-    <h2 id="metier">Règles Métier Bancaires</h2>
+    <h2 id="metier" data-en="Banking Business Rules">Règles Métier Bancaires</h2>
 
     <div class="rule-card critical">
       <div class="rule-id">
         <span>R1</span>
         <span class="cds--tag cds--tag--red">CRITIQUE</span>
       </div>
-      <div class="rule-title">Dépôt uniquement pour un montant strictement positif</div>
-      <div class="rule-desc">
+      <div class="rule-title" data-en="Deposit only for a strictly positive amount">Dépôt uniquement pour un montant strictement positif</div>
+      <div class="rule-desc" data-en="A call to <code>account.deposit(amount)</code> with a negative or zero amount raises an <code>IllegalArgumentException</code>. The transaction is automatically cancelled (rollback CMT). <br/><br/> <strong>Source :</strong> <code>Account.deposit(BigDecimal amount)</code> &amp;nbsp;·&amp;nbsp; <strong>Exception :</strong> <code>IllegalArgumentException(&quot;Le montant du dépôt doit être positif&quot;)</code> &amp;nbsp;·&amp;nbsp; <strong>Rollback :</strong> automatic (<code>@Transactional</code>)">
         Tout appel à <code>account.deposit(amount)</code> avec un montant négatif ou nul lève une
         <code>IllegalArgumentException</code>. La transaction est annulée automatiquement (rollback CMT).
         <br/><br/>
@@ -87,8 +93,8 @@
         <span>R2</span>
         <span class="cds--tag cds--tag--red">CRITIQUE</span>
       </div>
-      <div class="rule-title">Retrait uniquement si le solde est suffisant</div>
-      <div class="rule-desc">
+      <div class="rule-title" data-en="Withdraw only if balance is sufficient">Retrait uniquement si le solde est suffisant</div>
+      <div class="rule-desc" data-en="All calls to <code>account.withdraw(amount)</code> that exceed the available balance raise a <code>InsufficientFundsException</code>. The balance cannot become negative. <br/><br/> <strong>Source: </strong> <code>Account.withdraw(BigDecimal amount)</code> &amp;nbsp;·&amp;nbsp; <strong>Condition: </strong> <code>balance &amp;lt; amount</code> &amp;nbsp;·&amp;nbsp; <strong>Exception: </strong> <code>InsufficientFundsException</code> &amp;nbsp;·&amp;nbsp; <strong>Rollback: </strong> automatic (<code>@Transactional</code>)">
         Tout appel à <code>account.withdraw(amount)</code> dont le montant excède le solde disponible
         lève une <code>InsufficientFundsException</code>. Le solde ne peut pas devenir négatif.
         <br/><br/>
@@ -101,8 +107,8 @@
 
     <div class="rule-card">
       <div class="rule-id"><span>R3</span></div>
-      <div class="rule-title">Virement atomique — débit et crédit dans la même transaction</div>
-      <div class="rule-desc">
+      <div class="rule-title" data-en="Atomic Transfer — debit and credit in the same transaction">Virement atomique — débit et crédit dans la même transaction</div>
+      <div class="rule-desc" data-en="<code>AccountService.transfer(sourceId, destId, amount)</code> executes the withdrawal and deposit in a single transaction. If one of the two operations fails, both are rolled back (atomicity). <br/><br/> <strong>Source: </strong> <code>AccountService.transfer()</code> &amp;nbsp;·&amp;nbsp; <strong>Guarantee: </strong> ACID via <code>@Transactional</code> 2PC &amp;nbsp;·&amp;nbsp; <strong>Event: </strong> <code>TransactionEvent.TRANSFER</code> on success">
         <code>AccountService.transfer(sourceId, destId, amount)</code> exécute le retrait et le dépôt
         dans une transaction unique. Si l'une des deux opérations échoue, les deux sont annulées (atomicité).
         <br/><br/>
@@ -114,8 +120,8 @@
 
     <div class="rule-card">
       <div class="rule-id"><span>R10</span></div>
-      <div class="rule-title">Type de compte limité à CHECKING ou SAVINGS</div>
-      <div class="rule-desc">
+      <div class="rule-title" data-en="Account type limited to CHECKING or SAVINGS">Type de compte limité à CHECKING ou SAVINGS</div>
+      <div class="rule-desc" data-en="The property <code>accountType</code> of the entity <code>Account</code> is constrained to the enum <code>AccountType { CHECKING, SAVINGS }</code>. Any attempt to create with a different type is rejected by Jakarta Bean Validation. <br/><br/> <strong>Source:</strong> <code>Account.accountType</code> (<code>@Enumerated(EnumType.STRING)</code>) &amp;nbsp;·&amp;nbsp; <strong>Validation:</strong> <code>@NotNull</code> on the field">
         La propriété <code>accountType</code> de l'entité <code>Account</code> est contrainte à l'enum
         <code>AccountType { CHECKING, SAVINGS }</code>. Toute tentative de création avec un autre type
         est rejetée par la validation Jakarta Bean Validation.
@@ -126,15 +132,15 @@
     </div>
 
     <!-- ══ Notifications ══ -->
-    <h2 id="notifications">Règles de Notification</h2>
+    <h2 id="notifications" data-en="Notification Rules">Règles de Notification</h2>
 
     <div class="rule-card warning">
-      <div class="rule-id">
+      <div class="rule-id" data-en="<span>R4</span> <span class=&quot;cds--tag cds--tag--warm&quot;>WARNING</span>">
         <span>R4</span>
         <span class="cds--tag cds--tag--warm">AVERTISSEMENT</span>
       </div>
-      <div class="rule-title">Alerte de conformité pour les transactions dépassant 10 000 €</div>
-      <div class="rule-desc">
+      <div class="rule-title" data-en="Compliance Alert for Transactions Exceeding €10,000">Alerte de conformité pour les transactions dépassant 10 000 €</div>
+      <div class="rule-desc" data-en="Any transaction exceeding €10,000 triggers a compliance alert via <code>BankingEventObserver.onLargeTransaction()</code>. This alert is non-blocking: the operation is processed normally but a <code>WARNING</code> is emitted for regulatory audit. <br/><br/> <strong>Source:</strong> <code>BankingEventObserver.onLargeTransaction()</code> &amp;nbsp;·&amp;nbsp; <strong>Threshold:</strong> <code>amount.compareTo(BigDecimal.valueOf(10_000)) &amp;gt; 0</code> &amp;nbsp;·&amp;nbsp; <strong>Action:</strong> <code>logger.warning(&quot;⚠ Large transaction: &quot; + amount)</code>">
         Toute transaction d'un montant supérieur à 10 000 € déclenche une alerte de conformité via
         <code>BankingEventObserver.onLargeTransaction()</code>. Cette alerte est non-bloquante :
         l'opération est traitée normalement mais un <code>WARNING</code> est émis pour audit réglementaire.
@@ -147,8 +153,8 @@
 
     <div class="rule-card">
       <div class="rule-id"><span>R5</span></div>
-      <div class="rule-title">Stratégie de notification différenciée par qualifier CDI</div>
-      <div class="rule-desc">
+      <div class="rule-title" data-en="Differential Notification Strategy by Qualifying CDI">Stratégie de notification différenciée par qualifier CDI</div>
+      <div class="rule-desc" data-en="The notification service is resolved dynamically via CDI qualifiers based on the type of client: <br/> <br/> <strong>Client <code>@Premium</code> </strong> → <code>PremiumNotificationService</code>: Email + SMS + Push + In-App (all channels, no minimum amount threshold). <br/> <strong>Client <code>@Standard</code> </strong> → <code>StandardNotificationService</code>: Email only, and only if the transaction amount exceeds 1,000 €. <br/> <br/> <strong> Source: </strong> <code>PremiumNotificationService (@Premium)</code> / <code>StandardNotificationService (@Standard)</code> &amp;nbsp;· &amp;nbsp; <strong> Resolution: </strong> <code>BankingEventObserver</code> via CDI qualifiers">
         Le service de notification est résolu dynamiquement via les qualifieurs CDI selon le type du client :
         <br/><br/>
         <strong>Client <code>@Premium</code></strong> → <code>PremiumNotificationService</code> :
@@ -164,29 +170,29 @@
     </div>
 
     <!-- ══ CDI Rules ══ -->
-    <h2 id="cdi">Règles de Cycle de Vie CDI</h2>
+    <h2 id="cdi" data-en="CDI Lifecycle Rules">Règles de Cycle de Vie CDI</h2>
 
     <div class="rule-card">
       <div class="rule-id"><span>R6</span></div>
-      <div class="rule-title">LoggingInterceptor trace toutes les méthodes annotées @Logged</div>
+      <div class="rule-title" data-en="LoggingInterceptor traces all methods annotated with @Logged">LoggingInterceptor trace toutes les méthodes annotées @Logged</div>
       <div class="rule-desc">
-        L'intercepteur <code>LoggingInterceptor</code> est activé par l'annotation de liaison
-        <code>@Logged</code> (posée sur la classe ou la méthode). Il enregistre systématiquement :
+        <span data-en="The interceptor <code>LoggingInterceptor</code> is enabled by the binding annotation <code>@Logged</code> (set on the class or method). It always records:">L'intercepteur <code>LoggingInterceptor</code> est activé par l'annotation de liaison
+        <code>@Logged</code> (posée sur la classe ou la méthode). Il enregistre systématiquement :</span>
         <ul style="margin:.5rem 0 .5rem 1.5rem">
-          <li>→ Entrée : nom de méthode et arguments</li>
-          <li>← Sortie : valeur retournée et durée d'exécution (ms)</li>
-          <li>✗ Exception : type et message de l'exception relancée</li>
+          <li data-en="→ Entry: method name and arguments">→ Entrée : nom de méthode et arguments</li>
+          <li data-en="← Exit: returned value and execution time (ms)">← Sortie : valeur retournée et durée d'exécution (ms)</li>
+          <li data-en="✗ Exception: type and message of the rethrown exception">✗ Exception : type et message de l'exception relancée</li>
         </ul>
-        <strong>Source :</strong> <code>LoggingInterceptor (@AroundInvoke)</code>
+        <span data-en="<strong>Source:</strong> <code>LoggingInterceptor (@AroundInvoke)</code> &amp;nbsp;·&amp;nbsp; <strong>Binding:</strong> <code>@Logged (@InterceptorBinding)</code> &amp;nbsp;·&amp;nbsp; <strong>Enabled on:</strong> <code>AccountService</code>"><strong>Source :</strong> <code>LoggingInterceptor (@AroundInvoke)</code>
         &nbsp;·&nbsp; <strong>Binding :</strong> <code>@Logged (@InterceptorBinding)</code>
-        &nbsp;·&nbsp; <strong>Activé sur :</strong> <code>AccountService</code>
+        &nbsp;·&nbsp; <strong>Activé sur :</strong> <code>AccountService</code></span>
       </div>
     </div>
 
     <div class="rule-card">
       <div class="rule-id"><span>R7</span></div>
-      <div class="rule-title">EntityManager @RequestScoped — un EM par requête HTTP</div>
-      <div class="rule-desc">
+      <div class="rule-title" data-en="EntityManager @RequestScoped — one EM per HTTP request">EntityManager @RequestScoped — un EM par requête HTTP</div>
+      <div class="rule-desc" data-en="L'<code>EntityManager</code> is produced with the scope <code>@RequestScoped</code> by <code>EntityManagerProducer</code>This ensures that a separate EM is created for each HTTP request and destroyed at its end, avoiding any concurrency issues on a shared EM. <br/><br/> <strong>Source:</strong> <code>EntityManagerProducer.createEntityManager() (@Produces @RequestScoped)</code> &amp;nbsp;·&amp;nbsp; <strong>Dispose:</strong> <code>closeEntityManager(@Disposes)</code>">
         L'<code>EntityManager</code> est produit avec le scope <code>@RequestScoped</code> par
         <code>EntityManagerProducer</code>. Cela garantit qu'un EM distinct est créé pour chaque requête HTTP
         et détruit à sa fin, évitant tout problème de concurrence sur un EM partagé.
@@ -197,12 +203,12 @@
     </div>
 
     <!-- ══ Transaction Rules ══ -->
-    <h2 id="transactions">Règles Transactionnelles</h2>
+    <h2 id="transactions" data-en="Transactional Rules">Règles Transactionnelles</h2>
 
     <div class="rule-card">
       <div class="rule-id"><span>R8</span></div>
-      <div class="rule-title">CMT (@Transactional) — rollback automatique sur RuntimeException</div>
-      <div class="rule-desc">
+      <div class="rule-title" data-en="CMT (@Transactional) — automatic rollback on RuntimeException">CMT (@Transactional) — rollback automatique sur RuntimeException</div>
+      <div class="rule-desc" data-en="Services <code>ClientService</code> and <code>AccountService</code> are annotated with <code>@Transactional</code> (Container-Managed Transaction). Any <code>RuntimeException</code> not caught triggers an automatic rollback by the container, without boilerplate code. <br/><br/> <strong>Source :</strong> Services <code>@ApplicationScoped @Transactional</code> &amp;nbsp;·&amp;nbsp; <strong>Behavior :</strong> <code>REQUIRED</code> (by default — participates or creates) &amp;nbsp;·&amp;nbsp; <strong>Rollback on :</strong> <code>RuntimeException</code> and subclasses">
         Les services <code>ClientService</code> et <code>AccountService</code> sont annotés
         <code>@Transactional</code> (Container-Managed Transaction). Tout <code>RuntimeException</code>
         non attrapée déclenche un rollback automatique par le container, sans code boilerplate.
@@ -215,8 +221,8 @@
 
     <div class="rule-card">
       <div class="rule-id"><span>R9</span></div>
-      <div class="rule-title">BMT (UserTransaction) — contrôle programmatique dans BatchTransferService</div>
-      <div class="rule-desc">
+      <div class="rule-title" data-en="BMT (UserTransaction) — programmatic control in BatchTransferService">BMT (UserTransaction) — contrôle programmatique dans BatchTransferService</div>
+      <div class="rule-desc" data-en="<code>BatchTransferService</code> uses <code>UserTransaction</code> Injected for fine-grained control of the transaction lifecycle. The timeout is configurable per batch to avoid long database locks. <br/><br/> <strong>Source:</strong> <code>BatchTransferService.processBatch()</code> &amp;nbsp;·&amp;nbsp; <strong>Sequence:</strong> <code>utx.setTransactionTimeout(n)</code> → <code>utx.begin()</code> → <em>[processing]</em> → <code>utx.commit()</code> or <code>utx.rollback()</code> <br/> <strong>Benefit:</strong> Ability to commit/rollback partially, timeouts differentiated by operation. <strong>Issue:</strong> Verbose code, manual error handling required.">
         <code>BatchTransferService</code> utilise <code>UserTransaction</code> injecté pour un contrôle
         fin du cycle de vie transactionnel. Le timeout est configurable par lot pour éviter les verrous
         longue durée en base de données.
@@ -236,38 +242,39 @@
     <hr class="cds--divider"/>
 
     <!-- Summary table -->
-    <h2>Récapitulatif</h2>
+    <h2 data-en="Summary">Récapitulatif</h2>
     <div class="cds--data-table-container">
       <table class="cds--data-table">
         <thead>
           <tr>
-            <th>Règle</th>
-            <th>Catégorie</th>
-            <th>Sévérité</th>
-            <th>Source principale</th>
+            <th data-en="Rule">Règle</th>
+            <th data-en="Category">Catégorie</th>
+            <th data-en="Severity">Sévérité</th>
+            <th data-en="Primary Source">Source principale</th>
           </tr>
         </thead>
         <tbody>
-          <tr><td><strong>R1</strong> — Dépôt positif uniquement</td><td>Métier</td><td><span class="cds--tag cds--tag--red">Critique</span></td><td><code>Account.deposit()</code></td></tr>
-          <tr><td><strong>R2</strong> — Retrait solde suffisant</td><td>Métier</td><td><span class="cds--tag cds--tag--red">Critique</span></td><td><code>Account.withdraw()</code></td></tr>
-          <tr><td><strong>R3</strong> — Virement atomique</td><td>Métier</td><td><span class="cds--tag cds--tag--blue">Info</span></td><td><code>AccountService.transfer()</code></td></tr>
-          <tr><td><strong>R4</strong> — Alerte &gt; 10 000 € (compliance)</td><td>Notification</td><td><span class="cds--tag cds--tag--warm">Avertissement</span></td><td><code>BankingEventObserver.onLargeTransaction()</code></td></tr>
-          <tr><td><strong>R5</strong> — Notifications Premium vs Standard</td><td>Notification</td><td><span class="cds--tag cds--tag--blue">Info</span></td><td><code>PremiumNotificationService / StandardNotificationService</code></td></tr>
-          <tr><td><strong>R6</strong> — @Logged intercepts toutes méthodes</td><td>CDI / AOP</td><td><span class="cds--tag cds--tag--blue">Info</span></td><td><code>LoggingInterceptor</code></td></tr>
+          <tr><td data-en="<strong>R1</strong> — Positive deposits only"><strong>R1</strong> — Dépôt positif uniquement</td><td data-en="Business">Métier</td><td data-en="<span class=&quot;cds--tag cds--tag--red&quot;>Review</span>"><span class="cds--tag cds--tag--red">Critique</span></td><td><code>Account.deposit()</code></td></tr>
+          <tr><td data-en="<strong>R2</strong> — Sufficient Funds for Withdrawal"><strong>R2</strong> — Retrait solde suffisant</td><td data-en="Business">Métier</td><td data-en="<span class=&quot;cds--tag cds--tag--red&quot;>Review</span>"><span class="cds--tag cds--tag--red">Critique</span></td><td><code>Account.withdraw()</code></td></tr>
+          <tr><td data-en="<strong>R3</strong> — Atomic Transfer"><strong>R3</strong> — Virement atomique</td><td data-en="Business">Métier</td><td><span class="cds--tag cds--tag--blue">Info</span></td><td><code>AccountService.transfer()</code></td></tr>
+          <tr><td data-en="<strong>R4</strong> — Alert &amp;gt; 10,000 € (compliance)"><strong>R4</strong> — Alerte &gt; 10 000 € (compliance)</td><td>Notification</td><td data-en="<span class=&quot;cds--tag cds--tag--warm&quot;>Warning</span>"><span class="cds--tag cds--tag--warm">Avertissement</span></td><td><code>BankingEventObserver.onLargeTransaction()</code></td></tr>
+          <tr><td data-en="<strong>R5</strong> — Premium vs Standard Notifications"><strong>R5</strong> — Notifications Premium vs Standard</td><td>Notification</td><td><span class="cds--tag cds--tag--blue">Info</span></td><td><code>PremiumNotificationService / StandardNotificationService</code></td></tr>
+          <tr><td data-en="<strong>R6</strong> — @Logged intercepts all methods"><strong>R6</strong> — @Logged intercepts toutes méthodes</td><td data-en="CDI/AOP">CDI / AOP</td><td><span class="cds--tag cds--tag--blue">Info</span></td><td><code>LoggingInterceptor</code></td></tr>
           <tr><td><strong>R7</strong> — EntityManager @RequestScoped</td><td>CDI / Scope</td><td><span class="cds--tag cds--tag--blue">Info</span></td><td><code>EntityManagerProducer</code></td></tr>
-          <tr><td><strong>R8</strong> — CMT rollback sur RuntimeException</td><td>Transaction</td><td><span class="cds--tag cds--tag--blue">Info</span></td><td><code>@Transactional</code> services</td></tr>
-          <tr><td><strong>R9</strong> — BMT contrôle programmatique</td><td>Transaction</td><td><span class="cds--tag cds--tag--blue">Info</span></td><td><code>BatchTransferService</code></td></tr>
-          <tr><td><strong>R10</strong> — Type compte CHECKING ou SAVINGS</td><td>Métier</td><td><span class="cds--tag cds--tag--blue">Info</span></td><td><code>Account.accountType</code></td></tr>
+          <tr><td data-en="<strong>R8</strong> — CMT rollback on RuntimeException"><strong>R8</strong> — CMT rollback sur RuntimeException</td><td>Transaction</td><td><span class="cds--tag cds--tag--blue">Info</span></td><td><code>@Transactional</code> services</td></tr>
+          <tr><td data-en="<strong>R9</strong> — BMT programmatic control"><strong>R9</strong> — BMT contrôle programmatique</td><td>Transaction</td><td><span class="cds--tag cds--tag--blue">Info</span></td><td><code>BatchTransferService</code></td></tr>
+          <tr><td data-en="<strong>R10</strong> — Account Type CHECKING or SAVINGS"><strong>R10</strong> — Type compte CHECKING ou SAVINGS</td><td data-en="Business">Métier</td><td><span class="cds--tag cds--tag--blue">Info</span></td><td><code>Account.accountType</code></td></tr>
         </tbody>
       </table>
     </div>
 
-    <p style="font-size:.75rem;color:var(--cds-text-placeholder)">Règles métier — Lab 04 · CDI 4.0 / Jakarta EE 10 · ESIPE</p>
+    <p style="font-size:.75rem;color:var(--cds-text-placeholder)" data-en="Business Rules - Lab 04 · CDI 4.0 / Jakarta EE 10 · ESIPE">Règles métier — Lab 04 · CDI 4.0 / Jakarta EE 10 · ESIPE</p>
   </main>
 </div>
 
-<footer class="cds--footer">
+<footer class="cds--footer" data-en="Banking CDI Application - Lab 04 · Jakarta EE 10 · CDI 4.0 · © 2025 Olivier Planson">
   Banking CDI Application — Lab 04 · Jakarta EE 10 · CDI 4.0 · © 2025 Olivier Planson
 </footer>
+<script src="assets/lang-toggle.js"></script>
 </body>
 </html>

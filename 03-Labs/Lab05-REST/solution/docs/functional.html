@@ -4,8 +4,9 @@
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Banking REST App — Lab 05 — Architecture Fonctionnelle</title>
+  <title data-en="Banking REST App - Lab 05 - Functional Architecture">Banking REST App — Lab 05 — Architecture Fonctionnelle</title>
   <link rel="stylesheet" href="assets/carbon.css"/>
+  <link rel="stylesheet" href="assets/lang-toggle.css"/>
 </head>
 <body>
 
@@ -13,32 +14,37 @@
   <a class="cds--header__name" href="index.html">🏦 Banking REST Application<span>Lab 05</span></a>
   <span class="cds--header__divider">|</span>
   <span style="font-size:.8125rem;color:#c6c6c6;">Jakarta EE 10 · JAX-RS 3.1 · MicroProfile 6.0 · Open Liberty 23</span>
+  <div class="lang-toggle" id="lang-toggle" role="group" aria-label="Language / Langue">
+    <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+    <span class="sep">|</span>
+    <button type="button" data-set-lang="fr" aria-pressed="true" class="active">FR</button>
+  </div>
 </header>
 
 <div class="cds--shell">
   <nav class="cds--side-nav" aria-label="Navigation">
     <p class="cds--side-nav__section-title">Documentation</p>
-    <a class="cds--side-nav__link" href="index.html"><i class="icon">🏠</i>Vue d'ensemble</a>
-    <a class="cds--side-nav__link active" href="functional.html"><i class="icon">⚙️</i>Architecture Fonctionnelle</a>
-    <a class="cds--side-nav__link" href="technical.html"><i class="icon">🔧</i>Architecture Technique</a>
-    <a class="cds--side-nav__link" href="sequences.html"><i class="icon">🔄</i>Diagrammes de Séquences</a>
-    <a class="cds--side-nav__link" href="rules.html"><i class="icon">📋</i>Règles Métier</a>
+    <a class="cds--side-nav__link" href="index.html" data-en="<i class=&quot;icon&quot;>🏠</i>Overview"><i class="icon">🏠</i>Vue d'ensemble</a>
+    <a class="cds--side-nav__link active" href="functional.html" data-en="<i class=&quot;icon&quot;>⚙️</i>Functional Architecture"><i class="icon">⚙️</i>Architecture Fonctionnelle</a>
+    <a class="cds--side-nav__link" href="technical.html" data-en="<i class=&quot;icon&quot;>🔧</i>Technical Architecture"><i class="icon">🔧</i>Architecture Technique</a>
+    <a class="cds--side-nav__link" href="sequences.html" data-en="<i class=&quot;icon&quot;>🔄</i>Sequence Diagrams"><i class="icon">🔄</i>Diagrammes de Séquences</a>
+    <a class="cds--side-nav__link" href="rules.html" data-en="<i class=&quot;icon&quot;>📋</i>Business Rules"><i class="icon">📋</i>Règles Métier</a>
   </nav>
 
   <main class="cds--content">
     <nav class="cds--breadcrumb">
-      <a href="index.html">Accueil</a>
+      <a href="index.html" data-en="Home">Accueil</a>
       <span class="sep">/</span>
-      <span class="current">Architecture Fonctionnelle</span>
+      <span class="current" data-en="Functional Architecture">Architecture Fonctionnelle</span>
     </nav>
 
-    <h1>Architecture Fonctionnelle</h1>
-    <p class="page-lead">Cinq domaines fonctionnels : API Clients, API Comptes, API Transactions (audit), Gestion des erreurs, et composants CDI transversaux. Le tout exposé sous <code>/api</code> via JAX-RS 3.1.</p>
+    <h1 data-en="Functional Architecture">Architecture Fonctionnelle</h1>
+    <p class="page-lead" data-en="Five functional domains: Client APIs, Account APIs, Transaction (Audit) APIs, Error Handling, and Cross-cutting CDI Components. All demonstrated under <code>/api</code> using JAX-RS 3.1.">Cinq domaines fonctionnels : API Clients, API Comptes, API Transactions (audit), Gestion des erreurs, et composants CDI transversaux. Le tout exposé sous <code>/api</code> via JAX-RS 3.1.</p>
 
     <!-- ══════════════════════════════════════════════
          SVG 1 — Vue globale : HTTP → JAX-RS → CDI → JPA → PostgreSQL
     ══════════════════════════════════════════════ -->
-    <h2>Vue globale du flux</h2>
+    <h2 data-en="Overview of the Flow">Vue globale du flux</h2>
     <div class="arch-box">
       <svg viewBox="0 0 860 260" width="100%" font-family="'IBM Plex Sans','Helvetica Neue',Arial,sans-serif" font-size="12">
         <defs>
@@ -61,7 +67,7 @@
         <text x="229" y="120" text-anchor="middle" fill="#161616" font-size="10">ClientResource</text>
         <text x="229" y="136" text-anchor="middle" fill="#161616" font-size="10">AccountResource</text>
         <text x="229" y="152" text-anchor="middle" fill="#161616" font-size="10">TransactionResource</text>
-        <text x="229" y="169" text-anchor="middle" fill="#525252" font-size="9">ExceptionMappers ×5</text>
+        <text x="229" y="169" text-anchor="middle" fill="#525252" font-size="9" data-en="Exception Mappers ×5">ExceptionMappers ×5</text>
 
         <!-- arrow -->
         <line x1="309" y1="130" x2="348" y2="130" stroke="#0f62fe" stroke-width="1.5" marker-end="url(#a1)"/>
@@ -106,18 +112,18 @@
     <!-- ══════════════════════════════════════════════
          DOMAINE 1 — Clients
     ══════════════════════════════════════════════ -->
-    <h2>1. API REST Clients — <code>ClientResource @Path("/clients")</code></h2>
+    <h2 data-en="1. REST API Clients — <code>ClientResource @Path(&quot;/clients&quot;)</code>">1. API REST Clients — <code>ClientResource @Path("/clients")</code></h2>
     <div class="cds--data-table-container">
       <table class="cds--data-table">
-        <thead><tr><th>Verbe</th><th>Endpoint</th><th>Description</th><th>Codes HTTP</th></tr></thead>
+        <thead><tr><th data-en="Verb">Verbe</th><th>Endpoint</th><th>Description</th><th data-en="HTTP Codes">Codes HTTP</th></tr></thead>
         <tbody>
-          <tr><td><span class="cds--tag cds--tag--blue">GET</span></td><td><code>GET /api/clients</code></td><td>Liste de tous les clients</td><td>200</td></tr>
-          <tr><td><span class="cds--tag cds--tag--blue">GET</span></td><td><code>GET /api/clients/{id}</code></td><td>Détail d'un client</td><td>200 / 404</td></tr>
-          <tr><td><span class="cds--tag cds--tag--green">POST</span></td><td><code>POST /api/clients</code></td><td>Créer un client (retourne <code>Location</code>)</td><td>201 / 400</td></tr>
-          <tr><td><span class="cds--tag cds--tag--warm">PUT</span></td><td><code>PUT /api/clients/{id}</code></td><td>Modifier un client</td><td>200 / 400 / 404</td></tr>
-          <tr><td><span class="cds--tag cds--tag--red">DELETE</span></td><td><code>DELETE /api/clients/{id}</code></td><td>Supprimer un client (cascade comptes)</td><td>204 / 404</td></tr>
-          <tr><td><span class="cds--tag cds--tag--blue">GET</span></td><td><code>GET /api/clients/search?name=</code></td><td>Recherche par nom</td><td>200</td></tr>
-          <tr><td><span class="cds--tag cds--tag--blue">GET</span></td><td><code>GET /api/clients/count</code></td><td>Nombre total de clients</td><td>200</td></tr>
+          <tr><td><span class="cds--tag cds--tag--blue">GET</span></td><td><code>GET /api/clients</code></td><td data-en="List of all clients">Liste de tous les clients</td><td>200</td></tr>
+          <tr><td><span class="cds--tag cds--tag--blue">GET</span></td><td><code>GET /api/clients/{id}</code></td><td data-en="Customer Detail">Détail d'un client</td><td>200 / 404</td></tr>
+          <tr><td><span class="cds--tag cds--tag--green">POST</span></td><td><code>POST /api/clients</code></td><td data-en="Create a client (returns <code>Location</code>)">Créer un client (retourne <code>Location</code>)</td><td>201 / 400</td></tr>
+          <tr><td><span class="cds--tag cds--tag--warm">PUT</span></td><td><code>PUT /api/clients/{id}</code></td><td data-en="Modify a Client">Modifier un client</td><td>200 / 400 / 404</td></tr>
+          <tr><td><span class="cds--tag cds--tag--red">DELETE</span></td><td><code>DELETE /api/clients/{id}</code></td><td data-en="Delete a Client (cascade accounts)">Supprimer un client (cascade comptes)</td><td>204 / 404</td></tr>
+          <tr><td><span class="cds--tag cds--tag--blue">GET</span></td><td><code>GET /api/clients/search?name=</code></td><td data-en="Search by Name">Recherche par nom</td><td>200</td></tr>
+          <tr><td><span class="cds--tag cds--tag--blue">GET</span></td><td><code>GET /api/clients/count</code></td><td data-en="Total number of clients">Nombre total de clients</td><td>200</td></tr>
         </tbody>
       </table>
     </div>
@@ -125,21 +131,21 @@
     <!-- ══════════════════════════════════════════════
          DOMAINE 2 — Comptes
     ══════════════════════════════════════════════ -->
-    <h2>2. API REST Comptes — <code>AccountResource @Path("/accounts")</code></h2>
+    <h2 data-en="2. REST API Accounts — <code>AccountResource @Path(&quot;/accounts&quot;)</code>">2. API REST Comptes — <code>AccountResource @Path("/accounts")</code></h2>
     <div class="cds--data-table-container">
       <table class="cds--data-table">
-        <thead><tr><th>Verbe</th><th>Endpoint</th><th>Description</th><th>Codes HTTP</th></tr></thead>
+        <thead><tr><th data-en="Verb">Verbe</th><th>Endpoint</th><th>Description</th><th data-en="HTTP Codes">Codes HTTP</th></tr></thead>
         <tbody>
-          <tr><td><span class="cds--tag cds--tag--blue">GET</span></td><td><code>GET /api/accounts</code></td><td>Liste de tous les comptes</td><td>200</td></tr>
-          <tr><td><span class="cds--tag cds--tag--blue">GET</span></td><td><code>GET /api/accounts/{id}</code></td><td>Détail d'un compte</td><td>200 / 404</td></tr>
-          <tr><td><span class="cds--tag cds--tag--green">POST</span></td><td><code>POST /api/accounts</code></td><td>Créer un compte</td><td>201 / 400</td></tr>
-          <tr><td><span class="cds--tag cds--tag--warm">PUT</span></td><td><code>PUT /api/accounts/{id}</code></td><td>Modifier un compte</td><td>200 / 404</td></tr>
-          <tr><td><span class="cds--tag cds--tag--red">DELETE</span></td><td><code>DELETE /api/accounts/{id}</code></td><td>Supprimer un compte</td><td>204 / 404</td></tr>
-          <tr><td><span class="cds--tag cds--tag--blue">GET</span></td><td><code>GET /api/accounts/client/{clientId}</code></td><td>Comptes d'un client donné</td><td>200</td></tr>
-          <tr><td><span class="cds--tag cds--tag--blue">GET</span></td><td><code>GET /api/accounts/type/{type}</code></td><td>Comptes par type (COURANT / EPARGNE…)</td><td>200</td></tr>
-          <tr><td><span class="cds--tag cds--tag--green">POST</span></td><td><code>POST /api/accounts/{id}/deposit?amount=</code></td><td>Dépôt — crée un <code>Transaction DEPOSIT</code></td><td>200 / 400 / 404</td></tr>
-          <tr><td><span class="cds--tag cds--tag--green">POST</span></td><td><code>POST /api/accounts/{id}/withdraw?amount=</code></td><td>Retrait — vérifie les fonds</td><td>200 / 400 / 404</td></tr>
-          <tr><td><span class="cds--tag cds--tag--green">POST</span></td><td><code>POST /api/accounts/{fromId}/transfer?toId=&amp;amount=</code></td><td>Virement — crée TRANSFER_OUT + TRANSFER_IN</td><td>200 / 400 / 404</td></tr>
+          <tr><td><span class="cds--tag cds--tag--blue">GET</span></td><td><code>GET /api/accounts</code></td><td data-en="List of all accounts">Liste de tous les comptes</td><td>200</td></tr>
+          <tr><td><span class="cds--tag cds--tag--blue">GET</span></td><td><code>GET /api/accounts/{id}</code></td><td data-en="Account Detail">Détail d'un compte</td><td>200 / 404</td></tr>
+          <tr><td><span class="cds--tag cds--tag--green">POST</span></td><td><code>POST /api/accounts</code></td><td data-en="Create an Account">Créer un compte</td><td>201 / 400</td></tr>
+          <tr><td><span class="cds--tag cds--tag--warm">PUT</span></td><td><code>PUT /api/accounts/{id}</code></td><td data-en="Modify an Account">Modifier un compte</td><td>200 / 404</td></tr>
+          <tr><td><span class="cds--tag cds--tag--red">DELETE</span></td><td><code>DELETE /api/accounts/{id}</code></td><td data-en="Delete an Account">Supprimer un compte</td><td>204 / 404</td></tr>
+          <tr><td><span class="cds--tag cds--tag--blue">GET</span></td><td><code>GET /api/accounts/client/{clientId}</code></td><td data-en="Accounts for a given client">Comptes d'un client donné</td><td>200</td></tr>
+          <tr><td><span class="cds--tag cds--tag--blue">GET</span></td><td><code>GET /api/accounts/type/{type}</code></td><td data-en="Accounts by Type (CURRENT / SAVINGS…)">Comptes par type (COURANT / EPARGNE…)</td><td>200</td></tr>
+          <tr><td><span class="cds--tag cds--tag--green">POST</span></td><td><code>POST /api/accounts/{id}/deposit?amount=</code></td><td data-en="Deposit — creates a <code>Transaction DEPOSIT</code>">Dépôt — crée un <code>Transaction DEPOSIT</code></td><td>200 / 400 / 404</td></tr>
+          <tr><td><span class="cds--tag cds--tag--green">POST</span></td><td><code>POST /api/accounts/{id}/withdraw?amount=</code></td><td data-en="Withdraw — check funds">Retrait — vérifie les fonds</td><td>200 / 400 / 404</td></tr>
+          <tr><td><span class="cds--tag cds--tag--green">POST</span></td><td><code>POST /api/accounts/{fromId}/transfer?toId=&amp;amount=</code></td><td data-en="Transfer — creates TRANSFER_OUT and TRANSFER_IN">Virement — crée TRANSFER_OUT + TRANSFER_IN</td><td>200 / 400 / 404</td></tr>
         </tbody>
       </table>
     </div>
@@ -147,17 +153,17 @@
     <!-- ══════════════════════════════════════════════
          DOMAINE 3 — Transactions
     ══════════════════════════════════════════════ -->
-    <h2>3. API REST Transactions (audit) — <code>TransactionResource @Path("/transactions")</code></h2>
-    <p>Chaque opération financière génère automatiquement un enregistrement <code>Transaction</code> immuable avec <code>balanceBefore</code> et <code>balanceAfter</code>.</p>
+    <h2 data-en="3. REST API Transactions (Audit) — <code>TransactionResource @Path(&quot;/transactions&quot;)</code>">3. API REST Transactions (audit) — <code>TransactionResource @Path("/transactions")</code></h2>
+    <p data-en="Each financial transaction automatically generates an immutable record <code>Transaction</code> with <code>balanceBefore</code> and <code>balanceAfter</code>.">Chaque opération financière génère automatiquement un enregistrement <code>Transaction</code> immuable avec <code>balanceBefore</code> et <code>balanceAfter</code>.</p>
     <div class="cds--data-table-container">
       <table class="cds--data-table">
-        <thead><tr><th>Verbe</th><th>Endpoint</th><th>Description</th><th>Codes HTTP</th></tr></thead>
+        <thead><tr><th data-en="Verb">Verbe</th><th>Endpoint</th><th>Description</th><th data-en="HTTP Codes">Codes HTTP</th></tr></thead>
         <tbody>
-          <tr><td><span class="cds--tag cds--tag--blue">GET</span></td><td><code>GET /api/transactions</code></td><td>Toutes les transactions (triées DESC)</td><td>200</td></tr>
-          <tr><td><span class="cds--tag cds--tag--blue">GET</span></td><td><code>GET /api/transactions/{id}</code></td><td>Détail d'une transaction</td><td>200 / 404</td></tr>
-          <tr><td><span class="cds--tag cds--tag--blue">GET</span></td><td><code>GET /api/transactions/account/{id}?limit=</code></td><td>Transactions d'un compte (avec limite)</td><td>200</td></tr>
-          <tr><td><span class="cds--tag cds--tag--blue">GET</span></td><td><code>GET /api/transactions/type/{type}</code></td><td>Transactions par type (<code>DEPOSIT</code>, <code>WITHDRAWAL</code>…)</td><td>200</td></tr>
-          <tr><td><span class="cds--tag cds--tag--blue">GET</span></td><td><code>GET /api/transactions/date-range?start=&amp;end=</code></td><td>Transactions sur une plage de dates ISO-8601</td><td>200</td></tr>
+          <tr><td><span class="cds--tag cds--tag--blue">GET</span></td><td><code>GET /api/transactions</code></td><td data-en="All Transactions (sorted DESC)">Toutes les transactions (triées DESC)</td><td>200</td></tr>
+          <tr><td><span class="cds--tag cds--tag--blue">GET</span></td><td><code>GET /api/transactions/{id}</code></td><td data-en="Transaction Details">Détail d'une transaction</td><td>200 / 404</td></tr>
+          <tr><td><span class="cds--tag cds--tag--blue">GET</span></td><td><code>GET /api/transactions/account/{id}?limit=</code></td><td data-en="Account Transactions (with Limit)">Transactions d'un compte (avec limite)</td><td>200</td></tr>
+          <tr><td><span class="cds--tag cds--tag--blue">GET</span></td><td><code>GET /api/transactions/type/{type}</code></td><td data-en="Transactions by Type (<code>DEPOSIT</code>, <code>WITHDRAWAL</code>)">Transactions par type (<code>DEPOSIT</code>, <code>WITHDRAWAL</code>…)</td><td>200</td></tr>
+          <tr><td><span class="cds--tag cds--tag--blue">GET</span></td><td><code>GET /api/transactions/date-range?start=&amp;end=</code></td><td data-en="Transactions on ISO-8601 Date Range">Transactions sur une plage de dates ISO-8601</td><td>200</td></tr>
         </tbody>
       </table>
     </div>
@@ -165,10 +171,10 @@
     <!-- ══════════════════════════════════════════════
          DOMAINE 4 — Gestion des erreurs
     ══════════════════════════════════════════════ -->
-    <h2>4. Gestion des erreurs — ExceptionMappers <code>@Provider</code></h2>
+    <h2 data-en="4. Error Handling — ExceptionMappers <code>@Provider</code>">4. Gestion des erreurs — ExceptionMappers <code>@Provider</code></h2>
     <div class="cds--data-table-container">
       <table class="cds--data-table">
-        <thead><tr><th>Mapper</th><th>Exception interceptée</th><th>Code HTTP</th><th>Corps retourné</th></tr></thead>
+        <thead><tr><th data-en="Mapping">Mapper</th><th data-en="Exception Caught">Exception interceptée</th><th data-en="HTTP Code">Code HTTP</th><th data-en="Returned Body">Corps retourné</th></tr></thead>
         <tbody>
           <tr><td><code>NotFoundExceptionMapper</code></td><td><code>NotFoundException</code></td><td><span class="cds--tag cds--tag--warm">404</span></td><td><code>ErrorResponse</code></td></tr>
           <tr><td><code>ValidationExceptionMapper</code></td><td><code>ValidationException</code></td><td><span class="cds--tag cds--tag--red">400</span></td><td><code>ErrorResponse</code></td></tr>
@@ -180,7 +186,7 @@
     </div>
 
     <div class="cds--tile">
-      <h3>Schéma <code>ErrorResponse</code> unifié</h3>
+      <h3 data-en="Unified Diagram <code>ErrorResponse</code>">Schéma <code>ErrorResponse</code> unifié</h3>
       <pre>{
   "status":    400,
   "error":     "Bad Request",
@@ -200,30 +206,30 @@
     <div class="tile-grid">
       <div class="cds--tile">
         <h3>EntityManagerProducer</h3>
-        <p><code>@Produces</code> un <code>EntityManager</code> <code>@RequestScoped</code> injecté dans tous les services via <code>@Inject</code>. Produit également un <code>Logger</code> nommé par classe (<code>@Produces @Dependent</code>).</p>
+        <p data-en="<code>@Produces</code> one <code>EntityManager</code> <code>@RequestScoped</code> injected into all services via <code>@Inject</code>. Also produces a <code>Logger</code> Named by class (<code>@Produces @Dependent</code>)."><code>@Produces</code> un <code>EntityManager</code> <code>@RequestScoped</code> injecté dans tous les services via <code>@Inject</code>. Produit également un <code>Logger</code> nommé par classe (<code>@Produces @Dependent</code>).</p>
       </div>
       <div class="cds--tile">
         <h3>LoggingInterceptor <code>@Logged</code></h3>
-        <p>Intercepteur CDI activé par l'annotation <code>@Logged</code>. Trace l'entrée, la sortie et la durée d'exécution de chaque méthode interceptée via le <code>Logger</code> injecté.</p>
+        <p data-en="Interceptor CDI enabled by the annotation <code>@Logged</code>. Trace entry, exit, and execution duration of each intercepted method via the injected <code>Logger</code>.">Intercepteur CDI activé par l'annotation <code>@Logged</code>. Trace l'entrée, la sortie et la durée d'exécution de chaque méthode interceptée via le <code>Logger</code> injecté.</p>
       </div>
       <div class="cds--tile">
         <h3>BankingEventObserver</h3>
-        <p>Observe 3 types d'événements via <code>@Observes</code> :<br/>
+        <p data-en="Observe 3 types of events via <code>@Observes</code>: <br/> • <code>ClientCreatedEvent</code><br/> • <code>TransactionEvent</code> (deposit / withdrawal) <br/> • <code>TransferEvent</code> (transfer)">Observe 3 types d'événements via <code>@Observes</code> :<br/>
           • <code>ClientCreatedEvent</code><br/>
           • <code>TransactionEvent</code> (dépôt / retrait)<br/>
           • <code>TransferEvent</code> (virement)
         </p>
       </div>
       <div class="cds--tile">
-        <h3>Qualifiers de notification</h3>
-        <p><code>@Premium</code> — tous les canaux : email + SMS + push.<br/>
+        <h3 data-en="Notification Qualifiers">Qualifiers de notification</h3>
+        <p data-en="<code>@Premium</code> — all channels: email + SMS + push.<br/> <code>@Standard</code> — email only, only if amount &amp;gt; 1,000 €.<br/> Selected by CDI at injection into <code>BankingEventObserver</code>."><code>@Premium</code> — tous les canaux : email + SMS + push.<br/>
            <code>@Standard</code> — email uniquement, seulement si montant &gt; 1 000 €.<br/>
            Sélectionnés par CDI à l'injection dans <code>BankingEventObserver</code>.</p>
       </div>
     </div>
 
     <!-- SVG 2 — CDI Events flow -->
-    <h2>Flux des événements CDI</h2>
+    <h2 data-en="CDI Event Flow">Flux des événements CDI</h2>
     <div class="arch-box">
       <svg viewBox="0 0 820 190" width="100%" font-family="'IBM Plex Sans','Helvetica Neue',Arial,sans-serif" font-size="12">
         <defs>
@@ -246,7 +252,7 @@
         <text x="266" y="85" text-anchor="middle" fill="#161616" font-size="10">ClientCreatedEvent</text>
         <text x="266" y="102" text-anchor="middle" fill="#161616" font-size="10">TransactionEvent</text>
         <text x="266" y="119" text-anchor="middle" fill="#161616" font-size="10">TransferEvent</text>
-        <text x="266" y="136" text-anchor="middle" fill="#525252" font-size="9">(asynchrone possible)</text>
+        <text x="266" y="136" text-anchor="middle" fill="#525252" font-size="9" data-en="(Asynchronous possible)">(asynchrone possible)</text>
 
         <line x1="344" y1="95" x2="382" y2="95" stroke="#8a3ffc" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#ev)"/>
         <text x="363" y="87" text-anchor="middle" fill="#8a3ffc" font-size="9">@Observes</text>
@@ -255,7 +261,7 @@
         <rect x="383" y="60" width="175" height="70" rx="3" fill="#fdf6dd" stroke="#f1c21b"/>
         <text x="470" y="88" text-anchor="middle" fill="#8c4f00" font-weight="700">BankingEventObserver</text>
         <text x="470" y="106" text-anchor="middle" fill="#525252" font-size="10">@ApplicationScoped</text>
-        <text x="470" y="121" text-anchor="middle" fill="#525252" font-size="9">dispatche vers NotificationService</text>
+        <text x="470" y="121" text-anchor="middle" fill="#525252" font-size="9" data-en="dispatches to NotificationService">dispatche vers NotificationService</text>
 
         <line x1="558" y1="95" x2="596" y2="95" stroke="#0043ce" stroke-width="1.5" marker-end="url(#notif)"/>
 
@@ -271,10 +277,11 @@
     </div>
 
     <hr class="cds--divider"/>
-    <p>Voir aussi <a href="technical.html">l'Architecture Technique</a> pour les entités JPA, les features Liberty et les codes HTTP de référence.</p>
+    <p data-en="See also <a href=&quot;technical.html&quot;>the Technical Architecture</a> for JPA entities, Liberty features, and reference HTTP codes.">Voir aussi <a href="technical.html">l'Architecture Technique</a> pour les entités JPA, les features Liberty et les codes HTTP de référence.</p>
   </main>
 </div>
 
-<footer class="cds--footer">Banking REST Application — Lab 05 · Jakarta EE 10 · MicroProfile 6.0 · Open Liberty 23 · © 2025 Olivier Planson</footer>
+<footer class="cds--footer" data-en="Banking REST Application - Lab 05 · Jakarta EE 10 · MicroProfile 6.0 · Open Liberty 23 - © 2025 Olivier Planson">Banking REST Application — Lab 05 · Jakarta EE 10 · MicroProfile 6.0 · Open Liberty 23 · © 2025 Olivier Planson</footer>
+<script src="assets/lang-toggle.js"></script>
 </body>
 </html>

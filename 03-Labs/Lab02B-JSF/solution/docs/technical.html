@@ -4,41 +4,47 @@
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Architecture Technique — Banking JSF Application Lab 02B</title>
+  <title data-en="Technical Architecture — Banking JSF Application Lab 02B">Architecture Technique — Banking JSF Application Lab 02B</title>
   <link rel="stylesheet" href="assets/carbon.css"/>
+  <link rel="stylesheet" href="assets/lang-toggle.css"/>
 </head>
 <body>
 
 <header class="cds--header">
-  <a class="cds--header__name" href="index.html">Banking JSF Application<span>Documentation Technique — Lab 02B</span></a>
+  <a class="cds--header__name" href="index.html" data-en="Banking JSF Application<span>Technical Documentation — Lab 02B</span>">Banking JSF Application<span>Documentation Technique — Lab 02B</span></a>
+  <div class="lang-toggle" id="lang-toggle" role="group" aria-label="Language / Langue">
+    <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+    <span class="sep">|</span>
+    <button type="button" data-set-lang="fr" aria-pressed="true" class="active">FR</button>
+  </div>
 </header>
 
 <div class="cds--shell">
   <nav class="cds--side-nav">
     <p class="cds--side-nav__section-title">Documentation</p>
-    <a class="cds--side-nav__link" href="index.html"><i class="icon">⊙</i> Vue d'ensemble</a>
-    <a class="cds--side-nav__link" href="functional.html"><i class="icon">⊞</i> Architecture Fonctionnelle</a>
-    <a class="cds--side-nav__link active" href="technical.html"><i class="icon">⊟</i> Architecture Technique</a>
-    <a class="cds--side-nav__link" href="sequences.html"><i class="icon">⇄</i> Diagrammes de Séquences</a>
-    <a class="cds--side-nav__link" href="rules.html"><i class="icon">≡</i> Règles de Gestion</a>
+    <a class="cds--side-nav__link" href="index.html" data-en="<i class=&quot;icon&quot;>⊙</i> Overview"><i class="icon">⊙</i> Vue d'ensemble</a>
+    <a class="cds--side-nav__link" href="functional.html" data-en="<i class=&quot;icon&quot;>⊞</i> Functional Architecture"><i class="icon">⊞</i> Architecture Fonctionnelle</a>
+    <a class="cds--side-nav__link active" href="technical.html" data-en="<i class=&quot;icon&quot;>⊟</i> Technical Architecture"><i class="icon">⊟</i> Architecture Technique</a>
+    <a class="cds--side-nav__link" href="sequences.html" data-en="<i class=&quot;icon&quot;>⇄</i> Sequence Diagrams"><i class="icon">⇄</i> Diagrammes de Séquences</a>
+    <a class="cds--side-nav__link" href="rules.html" data-en="<i class=&quot;icon&quot;>≡</i> Business Rules"><i class="icon">≡</i> Règles de Gestion</a>
   </nav>
 
   <main class="cds--content">
 
     <nav class="cds--breadcrumb">
-      <a href="index.html">Vue d'ensemble</a>
+      <a href="index.html" data-en="Overview">Vue d'ensemble</a>
       <span class="sep">/</span>
-      <span class="current">Architecture Technique</span>
+      <span class="current" data-en="Technical Architecture">Architecture Technique</span>
     </nav>
 
-    <h1>Architecture Technique</h1>
-    <p class="page-lead">
+    <h1 data-en="Technical Architecture">Architecture Technique</h1>
+    <p class="page-lead" data-en="Technical Overview of the Application: Software Layers, Used Jakarta EE APIs, Specific JSF Configuration, and WAR Deployable Structure.">
       Vue technique de l'application : couches logicielles, APIs Jakarta EE utilisées,
       configuration spécifique JSF et structure du déployable WAR.
     </p>
 
     <!-- ── Diagramme couches ── -->
-    <h2>Diagramme des couches logicielles</h2>
+    <h2 data-en="Software Layers Diagram">Diagramme des couches logicielles</h2>
     <div class="arch-box">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 220" font-family="IBM Plex Sans,Arial,sans-serif" font-size="12">
         <defs>
@@ -72,119 +78,119 @@
         <text x="442" y="105" text-anchor="middle" fill="#0e6027" font-size="10">CDI 4.0</text>
         <text x="442" y="120" text-anchor="middle" fill="#0e6027" font-size="10">@SessionScoped</text>
         <text x="442" y="135" text-anchor="middle" fill="#0e6027" font-size="10">ClientBean</text>
-        <text x="442" y="150" text-anchor="middle" fill="#0e6027" font-size="10">Gestion d'état session</text>
+        <text x="442" y="150" text-anchor="middle" fill="#0e6027" font-size="10" data-en="Session Management">Gestion d'état session</text>
 
         <!-- Arrow 3 -->
         <line x1="520" y1="110" x2="570" y2="110" stroke="#525252" stroke-width="1.5" marker-end="url(#arr2)"/>
 
         <!-- Layer 4: ApplicationScoped Service -->
         <rect x="570" y="60" width="155" height="100" rx="4" fill="#fdf6dd" stroke="#8c4f00" stroke-width="1.5"/>
-        <text x="647" y="87" text-anchor="middle" font-weight="600" fill="#8c4f00">Service CDI</text>
+        <text x="647" y="87" text-anchor="middle" font-weight="600" fill="#8c4f00" data-en="CDI Service">Service CDI</text>
         <text x="647" y="105" text-anchor="middle" fill="#8c4f00" font-size="10">@ApplicationScoped</text>
         <text x="647" y="120" text-anchor="middle" fill="#8c4f00" font-size="10">ClientService</text>
-        <text x="647" y="135" text-anchor="middle" fill="#8c4f00" font-size="10">Singleton applicatif</text>
-        <text x="647" y="150" text-anchor="middle" fill="#8c4f00" font-size="10">→ ArrayList (In-Mem)</text>
+        <text x="647" y="135" text-anchor="middle" fill="#8c4f00" font-size="10" data-en="Application Singleton">Singleton applicatif</text>
+        <text x="647" y="150" text-anchor="middle" fill="#8c4f00" font-size="10" data-en="→ ArrayList (In-Memory)">→ ArrayList (In-Mem)</text>
 
         <!-- Layer labels -->
-        <text x="65" y="175" text-anchor="middle" fill="#8d8d8d" font-size="10">Couche 0</text>
-        <text x="240" y="175" text-anchor="middle" fill="#8d8d8d" font-size="10">Couche 1 — Vue</text>
-        <text x="442" y="175" text-anchor="middle" fill="#8d8d8d" font-size="10">Couche 2 — Contrôleur</text>
-        <text x="647" y="175" text-anchor="middle" fill="#8d8d8d" font-size="10">Couche 3 — Service</text>
+        <text x="65" y="175" text-anchor="middle" fill="#8d8d8d" font-size="10" data-en="Layer 0">Couche 0</text>
+        <text x="240" y="175" text-anchor="middle" fill="#8d8d8d" font-size="10" data-en="Layer 1 — View">Couche 1 — Vue</text>
+        <text x="442" y="175" text-anchor="middle" fill="#8d8d8d" font-size="10" data-en="Layer 2 — Controller">Couche 2 — Contrôleur</text>
+        <text x="647" y="175" text-anchor="middle" fill="#8d8d8d" font-size="10" data-en="Layer 3 — Service">Couche 3 — Service</text>
       </svg>
     </div>
 
     <!-- ── APIs ── -->
-    <h2>APIs Jakarta EE &amp; MicroProfile</h2>
+    <h2 data-en="Jakarta EE APIs &amp;amp; MicroProfile">APIs Jakarta EE &amp; MicroProfile</h2>
     <div class="cds--data-table-container">
       <table class="cds--data-table">
         <thead>
-          <tr><th>API</th><th>Version</th><th>Usage dans l'application</th></tr>
+          <tr><th>API</th><th>Version</th><th data-en="Usage in the Application">Usage dans l'application</th></tr>
         </thead>
         <tbody>
           <tr>
             <td><code>jakarta.faces</code></td><td>4.0</td>
-            <td>Moteur MVC principal — FacesServlet, Facelets, composants UI standard (<code>h:</code>, <code>f:</code>), Expression Language, cycle de vie en 6 phases.</td>
+            <td data-en="Main MVC Engine - FacesServlet, Facelets, standard UI components (<code>h:</code>, <code>f:</code>), Expression Language, lifecycle in 6 phases.">Moteur MVC principal — FacesServlet, Facelets, composants UI standard (<code>h:</code>, <code>f:</code>), Expression Language, cycle de vie en 6 phases.</td>
           </tr>
           <tr>
             <td><code>jakarta.servlet</code></td><td>6.0</td>
-            <td>Transport HTTP — FacesServlet délégue à Servlet 6.0. Configuration via <code>web.xml</code>. Gestion des sessions HTTP.</td>
+            <td data-en="HTTP Transport - FacesServlet delegates to Servlet 6.0. Configuration via <code>web.xml</code>. HTTP Session Management.">Transport HTTP — FacesServlet délégue à Servlet 6.0. Configuration via <code>web.xml</code>. Gestion des sessions HTTP.</td>
           </tr>
           <tr>
             <td><code>jakarta.enterprise.cdi</code></td><td>4.0</td>
-            <td>Injection de dépendances — <code>@Named</code>, <code>@SessionScoped</code>, <code>@ApplicationScoped</code>, <code>@Inject</code>. Découverte automatique via <code>beans.xml</code>.</td>
+            <td data-en="Dependency Injection — <code>@Named</code>, <code>@SessionScoped</code>, <code>@ApplicationScoped</code>, <code>@Inject</code>. Automatic discovery via <code>beans.xml</code>.">Injection de dépendances — <code>@Named</code>, <code>@SessionScoped</code>, <code>@ApplicationScoped</code>, <code>@Inject</code>. Découverte automatique via <code>beans.xml</code>.</td>
           </tr>
           <tr>
             <td><code>jakarta.servlet.jsp.jstl</code></td><td>3.0</td>
-            <td>JSTL — tags <code>c:forEach</code>, <code>c:if</code>, <code>c:choose</code> utilisés en complément des composants JSF dans les vues Facelets.</td>
+            <td data-en="JSTL — tags <code>c:forEach</code>, <code>c:if</code>, <code>c:choose</code> used in addition to JSF components in Facelets views.">JSTL — tags <code>c:forEach</code>, <code>c:if</code>, <code>c:choose</code> utilisés en complément des composants JSF dans les vues Facelets.</td>
           </tr>
           <tr>
             <td><code>microprofile-health</code></td><td>4.0</td>
-            <td>Sondes <code>@Liveness</code> et <code>@Readiness</code> — découverte automatique par Open Liberty, exposées sur <code>/health</code>.</td>
+            <td data-en="Probes <code>@Liveness</code> and <code>@Readiness</code> — automatically discovered by Open Liberty, exposed on <code>/health</code>.">Sondes <code>@Liveness</code> et <code>@Readiness</code> — découverte automatique par Open Liberty, exposées sur <code>/health</code>.</td>
           </tr>
           <tr>
             <td><code>microprofile-config</code></td><td>3.0</td>
-            <td>Injection de configuration via <code>@ConfigProperty</code>. Sources : <code>microprofile-config.properties</code>, variables d'environnement, propriétés système.</td>
+            <td data-en="Injection of configuration via <code>@ConfigProperty</code>. Sources: <code>microprofile-config.properties</code>, environment variables, system properties.">Injection de configuration via <code>@ConfigProperty</code>. Sources : <code>microprofile-config.properties</code>, variables d'environnement, propriétés système.</td>
           </tr>
         </tbody>
       </table>
     </div>
 
     <!-- ── Configuration JSF ── -->
-    <h2>Configuration JSF — <code>web.xml</code></h2>
+    <h2 data-en="JSF Configuration — <code>web.xml</code>">Configuration JSF — <code>web.xml</code></h2>
     <div class="cds--data-table-container">
       <table class="cds--data-table">
         <thead>
-          <tr><th>Paramètre / Mapping</th><th>Valeur</th><th>Rôle</th></tr>
+          <tr><th data-en="Parameter / Mapping">Paramètre / Mapping</th><th data-en="Value">Valeur</th><th data-en="Role">Rôle</th></tr>
         </thead>
         <tbody>
           <tr>
             <td>Servlet mapping <code>*.xhtml</code></td>
             <td><code>FacesServlet</code></td>
-            <td>Toute requête vers un fichier <code>.xhtml</code> est traitée par JSF.</td>
+            <td data-en="All requests to a <code>.xhtml</code> file are handled by JSF.">Toute requête vers un fichier <code>.xhtml</code> est traitée par JSF.</td>
           </tr>
           <tr>
             <td>Servlet mapping <code>/faces/*</code></td>
             <td><code>FacesServlet</code></td>
-            <td>Mapping alternatif JSF (compatibilité).</td>
+            <td data-en="Alternative JSF Mapping (Compatibility)">Mapping alternatif JSF (compatibilité).</td>
           </tr>
           <tr>
             <td>Welcome file</td>
             <td><code>index.xhtml</code></td>
-            <td>Page d'accueil par défaut de l'application.</td>
+            <td data-en="Default home page of the application.">Page d'accueil par défaut de l'application.</td>
           </tr>
           <tr>
             <td><code>javax.faces.PROJECT_STAGE</code></td>
             <td><code>Development</code></td>
-            <td>Active les messages d'erreur détaillés JSF et les avertissements de développement.</td>
+            <td data-en="Enable detailed JSF error messages and development warnings.">Active les messages d'erreur détaillés JSF et les avertissements de développement.</td>
           </tr>
           <tr>
-            <td>Session timeout</td>
+            <td data-en="Session Timeout">Session timeout</td>
             <td><code>30</code> minutes</td>
-            <td>Expiration automatique de la session HTTP — libère le <code>@SessionScoped ClientBean</code>.</td>
+            <td data-en="Automatic HTTP session expiration — releases the <code>@SessionScoped ClientBean</code>.">Expiration automatique de la session HTTP — libère le <code>@SessionScoped ClientBean</code>.</td>
           </tr>
         </tbody>
       </table>
     </div>
 
     <!-- ── faces-config.xml ── -->
-    <h2>Configuration JSF — <code>faces-config.xml</code></h2>
+    <h2 data-en="JSF Configuration — <code>faces-config.xml</code>">Configuration JSF — <code>faces-config.xml</code></h2>
     <div class="tile-grid">
       <div class="cds--tile">
-        <h3>Règles de navigation</h3>
-        <p>Navigation déclarative entre vues — outcome <code>success</code>, <code>failure</code>, <code>cancel</code> mappés vers les fichiers <code>.xhtml</code> cibles.</p>
+        <h3 data-en="Navigation Rules">Règles de navigation</h3>
+        <p data-en="Declarative navigation between views — outcomes <code>success</code>, <code>failure</code>, <code>cancel</code> mapped to target files <code>.xhtml</code>.">Navigation déclarative entre vues — outcome <code>success</code>, <code>failure</code>, <code>cancel</code> mappés vers les fichiers <code>.xhtml</code> cibles.</p>
       </div>
       <div class="cds--tile">
-        <h3>Localisation</h3>
-        <p>Locale par défaut : <code>en</code>. Locale supportée : <code>fr</code>. Sélection automatique selon la langue du navigateur.</p>
+        <h3 data-en="Locale">Localisation</h3>
+        <p data-en="Default Locale: <code>en</code>. Supported Locale: <code>fr</code>. Automatic selection based on browser language.">Locale par défaut : <code>en</code>. Locale supportée : <code>fr</code>. Sélection automatique selon la langue du navigateur.</p>
       </div>
       <div class="cds--tile">
         <h3>Resource Bundle</h3>
-        <p>Bundle <code>messages</code> chargé depuis <code>com/bank/messages.properties</code> — accessible via EL <code>#{msg.key}</code> dans les vues.</p>
+        <p data-en="Bundle <code>messages</code> loaded from <code>com/bank/messages.properties</code> — accessible via EL <code>#{msg.key}</code> in views.">Bundle <code>messages</code> chargé depuis <code>com/bank/messages.properties</code> — accessible via EL <code>#{msg.key}</code> dans les vues.</p>
       </div>
     </div>
 
     <!-- ── Structure WAR ── -->
-    <h2>Structure du déployable WAR</h2>
+    <h2 data-en="WAR Deployable Structure">Structure du déployable WAR</h2>
     <div class="arch-box">
       <pre style="background:transparent;border:none;padding:0;font-size:.8125rem;line-height:1.7;">
 lab02b-jsf.war
@@ -221,7 +227,7 @@ lab02b-jsf.war
 
     <div class="cds--inline-notification">
       <span>ℹ</span>
-      <div>
+      <div data-en="<strong>beans.xml</strong> — Required to enable CDI 4.0 discovery in the WAR. Mode <code>bean-discovery-mode=&quot;all&quot;</code> allows injection on all classes without explicit <code>@Dependent</code>.">
         <strong>beans.xml</strong> — Obligatoire pour activer la découverte CDI 4.0 dans le WAR.
         Le mode <code>bean-discovery-mode="all"</code> permet l'injection sur toutes les classes
         sans annotation <code>@Dependent</code> explicite.
@@ -232,5 +238,6 @@ lab02b-jsf.war
 </div>
 
 <footer class="cds--footer">Made with IBM Bob — Banking JSF Application Lab 02B · Jakarta EE 10 · Open Liberty 23</footer>
+<script src="assets/lang-toggle.js"></script>
 </body>
 </html>

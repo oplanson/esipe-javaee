@@ -4,8 +4,9 @@
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Architecture Fonctionnelle — Lab 08</title>
+  <title data-en="Functional Architecture — Lab 08">Architecture Fonctionnelle — Lab 08</title>
   <link rel="stylesheet" href="assets/carbon.css"/>
+  <link rel="stylesheet" href="assets/lang-toggle.css"/>
 </head>
 <body>
 
@@ -13,61 +14,66 @@
 <header class="cds--header">
   <a href="index.html" class="cds--header__name">🏦 Banking Microservices<span>Lab 08</span></a>
   <span class="cds--header__divider">|</span>
-  <span style="font-size:.8125rem;color:#c6c6c6;">Architecture Fonctionnelle</span>
+  <span style="font-size:.8125rem;color:#c6c6c6;" data-en="Functional Architecture">Architecture Fonctionnelle</span>
+  <div class="lang-toggle" id="lang-toggle" role="group" aria-label="Language / Langue">
+    <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+    <span class="sep">|</span>
+    <button type="button" data-set-lang="fr" aria-pressed="true" class="active">FR</button>
+  </div>
 </header>
 
 <div class="cds--shell">
   <nav class="cds--side-nav">
     <p class="cds--side-nav__section-title">Navigation</p>
-    <a href="index.html" class="cds--side-nav__link"><i class="icon">🏠</i> Vue d'ensemble</a>
-    <a href="functional.html" class="cds--side-nav__link active"><i class="icon">⚙️</i> Architecture fonctionnelle</a>
-    <a href="technical.html" class="cds--side-nav__link"><i class="icon">🔧</i> Architecture technique</a>
-    <a href="sequences.html" class="cds--side-nav__link"><i class="icon">↔️</i> Diagrammes de séquence</a>
-    <a href="rules.html" class="cds--side-nav__link"><i class="icon">📋</i> Règles métier</a>
-    <p class="cds--side-nav__section-title" style="margin-top:1.5rem;">Domaines</p>
-    <a href="#domain-client" class="cds--side-nav__link"><i class="icon">👤</i> Domaine Client</a>
-    <a href="#domain-account" class="cds--side-nav__link"><i class="icon">💳</i> Domaine Account</a>
-    <a href="#domain-gateway" class="cds--side-nav__link"><i class="icon">🌐</i> Domaine Gateway</a>
-    <a href="#arch-diagram" class="cds--side-nav__link"><i class="icon">📐</i> Diagramme</a>
+    <a href="index.html" class="cds--side-nav__link" data-en="<i class=&quot;icon&quot;>🏠</i> Overview"><i class="icon">🏠</i> Vue d'ensemble</a>
+    <a href="functional.html" class="cds--side-nav__link active" data-en="<i class=&quot;icon&quot;>⚙️</i> Functional Architecture"><i class="icon">⚙️</i> Architecture fonctionnelle</a>
+    <a href="technical.html" class="cds--side-nav__link" data-en="<i class=&quot;icon&quot;>🔧</i> Technical Architecture"><i class="icon">🔧</i> Architecture technique</a>
+    <a href="sequences.html" class="cds--side-nav__link" data-en="<i class=&quot;icon&quot;>↔️</i> Sequence Diagrams"><i class="icon">↔️</i> Diagrammes de séquence</a>
+    <a href="rules.html" class="cds--side-nav__link" data-en="<i class=&quot;icon&quot;>📋</i> Business Rules"><i class="icon">📋</i> Règles métier</a>
+    <p class="cds--side-nav__section-title" style="margin-top:1.5rem;" data-en="Domains">Domaines</p>
+    <a href="#domain-client" class="cds--side-nav__link" data-en="<i class=&quot;icon&quot;>👤</i> Client Domain"><i class="icon">👤</i> Domaine Client</a>
+    <a href="#domain-account" class="cds--side-nav__link" data-en="<i class=&quot;icon&quot;>💳</i> Domain Account"><i class="icon">💳</i> Domaine Account</a>
+    <a href="#domain-gateway" class="cds--side-nav__link" data-en="<i class=&quot;icon&quot;>🌐</i> Domain Gateway"><i class="icon">🌐</i> Domaine Gateway</a>
+    <a href="#arch-diagram" class="cds--side-nav__link" data-en="<i class=&quot;icon&quot;>📐</i> Diagram"><i class="icon">📐</i> Diagramme</a>
   </nav>
 
   <main class="cds--content">
     <nav class="cds--breadcrumb">
-      <a href="index.html">Vue d'ensemble</a>
+      <a href="index.html" data-en="Overview">Vue d'ensemble</a>
       <span class="sep">/</span>
-      <span class="current">Architecture Fonctionnelle</span>
+      <span class="current" data-en="Functional Architecture">Architecture Fonctionnelle</span>
     </nav>
 
-    <h1>Architecture Fonctionnelle</h1>
-    <p class="page-lead">Trois domaines métier indépendants, chacun encapsulé dans son propre service avec sa propre base de données. Aucun appel SQL cross-service — la communication se fait exclusivement via REST.</p>
+    <h1 data-en="Functional Architecture">Architecture Fonctionnelle</h1>
+    <p class="page-lead" data-en="Three independent business domains, each encapsulated in its own service with its own database. No cross-service SQL calls - communication is exclusively via REST.">Trois domaines métier indépendants, chacun encapsulé dans son propre service avec sa propre base de données. Aucun appel SQL cross-service — la communication se fait exclusivement via REST.</p>
 
     <!-- ══════════════════════════════════════════════════
          DOMAINE 1 — CLIENT SERVICE
     ══════════════════════════════════════════════════ -->
-    <h2 id="domain-client">👤 Domaine 1 — Client Service (port 9081)</h2>
+    <h2 id="domain-client" data-en="👤 Domain 1 - Client Service (port 9081)">👤 Domaine 1 — Client Service (port 9081)</h2>
 
-    <h3>Endpoints REST — ClientResource</h3>
+    <h3 data-en="REST Endpoints - ClientResource">Endpoints REST — ClientResource</h3>
     <div class="cds--data-table-container">
       <table class="cds--data-table">
         <thead>
-          <tr><th>Méthode</th><th>Chemin</th><th>Description</th></tr>
+          <tr><th data-en="Method">Méthode</th><th data-en="Path">Chemin</th><th>Description</th></tr>
         </thead>
         <tbody>
-          <tr><td><code>GET</code></td><td><code>/api/clients</code></td><td>Lister tous les clients</td></tr>
-          <tr><td><code>GET</code></td><td><code>/api/clients/{id}</code></td><td>Récupérer un client par ID</td></tr>
-          <tr><td><code>GET</code></td><td><code>/api/clients/search?email=…</code></td><td>Recherche par email</td></tr>
-          <tr><td><code>GET</code></td><td><code>/api/clients/premium</code></td><td>Lister les clients premium</td></tr>
-          <tr><td><code>POST</code></td><td><code>/api/clients</code></td><td>Créer un nouveau client</td></tr>
-          <tr><td><code>PUT</code></td><td><code>/api/clients/{id}</code></td><td>Mettre à jour un client</td></tr>
-          <tr><td><code>DELETE</code></td><td><code>/api/clients/{id}</code></td><td>Supprimer un client</td></tr>
+          <tr><td><code>GET</code></td><td><code>/api/clients</code></td><td data-en="List All Clients">Lister tous les clients</td></tr>
+          <tr><td><code>GET</code></td><td><code>/api/clients/{id}</code></td><td data-en="Retrieve a client by ID">Récupérer un client par ID</td></tr>
+          <tr><td><code>GET</code></td><td><code>/api/clients/search?email=…</code></td><td data-en="Search by Email">Recherche par email</td></tr>
+          <tr><td><code>GET</code></td><td><code>/api/clients/premium</code></td><td data-en="List Premium Clients">Lister les clients premium</td></tr>
+          <tr><td><code>POST</code></td><td><code>/api/clients</code></td><td data-en="Create a new client">Créer un nouveau client</td></tr>
+          <tr><td><code>PUT</code></td><td><code>/api/clients/{id}</code></td><td data-en="Update a Client">Mettre à jour un client</td></tr>
+          <tr><td><code>DELETE</code></td><td><code>/api/clients/{id}</code></td><td data-en="Delete a Client">Supprimer un client</td></tr>
         </tbody>
       </table>
     </div>
 
-    <h3>Modèle de domaine — <code>Client</code></h3>
+    <h3 data-en="Domain Model — <code>Client</code>">Modèle de domaine — <code>Client</code></h3>
     <div class="tile-grid">
       <div class="cds--tile">
-        <h3>Attributs</h3>
+        <h3 data-en="Attributes">Attributs</h3>
         <ul>
           <li><code>id</code> — Long</li>
           <li><code>firstName</code>, <code>lastName</code> — String</li>
@@ -77,7 +83,7 @@
         </ul>
       </div>
       <div class="cds--tile">
-        <h3>Comportements métier</h3>
+        <h3 data-en="Business Behaviors">Comportements métier</h3>
         <ul>
           <li><code>upgradeToPremium()</code></li>
           <li><code>downgradeFromPremium()</code></li>
@@ -89,28 +95,28 @@
         <ul>
           <li><code>@NotBlank</code> firstName, lastName</li>
           <li><code>@Email</code> email</li>
-          <li><code>@Size(max=255)</code> champs texte</li>
+          <li data-en="<code>@Size(max=255)</code> text fields"><code>@Size(max=255)</code> champs texte</li>
         </ul>
       </div>
     </div>
 
-    <h3>Architecture hexagonale — Client Service</h3>
+    <h3 data-en="Hexagonal Architecture — Client Service">Architecture hexagonale — Client Service</h3>
     <div class="cds--data-table-container">
       <table class="cds--data-table">
-        <thead><tr><th>Couche</th><th>Composant</th><th>Rôle</th></tr></thead>
+        <thead><tr><th data-en="Layer">Couche</th><th data-en="Component">Composant</th><th data-en="Role">Rôle</th></tr></thead>
         <tbody>
-          <tr><td>REST Adapter</td><td><code>ClientResource</code></td><td>@Path JAX-RS — expose les endpoints HTTP</td></tr>
-          <tr><td>Application</td><td><code>ClientService</code></td><td>@ApplicationScoped @Transactional — orchestration métier</td></tr>
-          <tr><td>Port (interface)</td><td><code>ClientRepository</code></td><td>Interface pure — indépendante de l'infrastructure</td></tr>
-          <tr><td>JPA Adapter</td><td><code>ClientRepositoryAdapter</code></td><td>Implémente ClientRepository via Jakarta Persistence</td></tr>
-          <tr><td>Entité JPA</td><td><code>ClientEntity</code></td><td>@Entity mappée sur la table <code>clients</code></td></tr>
+          <tr><td>REST Adapter</td><td><code>ClientResource</code></td><td data-en="@Path JAX-RS — exposes HTTP endpoints">@Path JAX-RS — expose les endpoints HTTP</td></tr>
+          <tr><td>Application</td><td><code>ClientService</code></td><td data-en="@ApplicationScoped @Transactional — business orchestration">@ApplicationScoped @Transactional — orchestration métier</td></tr>
+          <tr><td data-en="Port (Interface)">Port (interface)</td><td><code>ClientRepository</code></td><td data-en="Pure Interface — Independent of Infrastructure">Interface pure — indépendante de l'infrastructure</td></tr>
+          <tr><td>JPA Adapter</td><td><code>ClientRepositoryAdapter</code></td><td data-en="Implement ClientRepository via Jakarta Persistence">Implémente ClientRepository via Jakarta Persistence</td></tr>
+          <tr><td data-en="JPA Entity">Entité JPA</td><td><code>ClientEntity</code></td><td data-en="@Entity mapped to table <code>clients</code>">@Entity mappée sur la table <code>clients</code></td></tr>
           <tr><td>Mapping</td><td><code>ClientMapper</code></td><td>Conversion ClientEntity ↔ Client ↔ ClientDTO</td></tr>
-          <tr><td>Migration</td><td><code>DatabaseMigrationStartup</code></td><td>Flyway au démarrage — V1__create_clients_table.sql</td></tr>
+          <tr><td>Migration</td><td><code>DatabaseMigrationStartup</code></td><td data-en="Flyway at startup -- V1__create_clients_table.sql">Flyway au démarrage — V1__create_clients_table.sql</td></tr>
         </tbody>
       </table>
     </div>
 
-    <h3>Migration Flyway — V1 (table <code>clients</code>)</h3>
+    <h3 data-en="Flyway Migration — V1 (table <code>clients</code>)">Migration Flyway — V1 (table <code>clients</code>)</h3>
     <pre>CREATE TABLE clients (
     id         BIGSERIAL PRIMARY KEY,
     first_name VARCHAR(255) NOT NULL,
@@ -125,46 +131,46 @@
     <!-- ══════════════════════════════════════════════════
          DOMAINE 2 — ACCOUNT SERVICE
     ══════════════════════════════════════════════════ -->
-    <h2 id="domain-account">💳 Domaine 2 — Account Service (port 9082)</h2>
+    <h2 id="domain-account" data-en="💳 Domain 2 — Account Service (port 9082)">💳 Domaine 2 — Account Service (port 9082)</h2>
 
-    <h3>Endpoints REST — AccountResource</h3>
+    <h3 data-en="REST Endpoints - AccountResource">Endpoints REST — AccountResource</h3>
     <div class="cds--data-table-container">
       <table class="cds--data-table">
-        <thead><tr><th>Méthode</th><th>Chemin</th><th>Description</th></tr></thead>
+        <thead><tr><th data-en="Method">Méthode</th><th data-en="Path">Chemin</th><th>Description</th></tr></thead>
         <tbody>
-          <tr><td><code>GET</code></td><td><code>/api/accounts</code></td><td>Lister tous les comptes</td></tr>
-          <tr><td><code>GET</code></td><td><code>/api/accounts/{id}</code></td><td>Récupérer un compte</td></tr>
-          <tr><td><code>GET</code></td><td><code>/api/accounts/client/{clientId}</code></td><td>Comptes d'un client</td></tr>
-          <tr><td><code>POST</code></td><td><code>/api/accounts</code></td><td>Créer un compte (valide le client via Client Service)</td></tr>
-          <tr><td><code>PUT</code></td><td><code>/api/accounts/{id}</code></td><td>Modifier un compte</td></tr>
-          <tr><td><code>DELETE</code></td><td><code>/api/accounts/{id}</code></td><td>Supprimer un compte</td></tr>
-          <tr><td><code>POST</code></td><td><code>/api/accounts/{id}/deposit</code></td><td>Déposer un montant</td></tr>
-          <tr><td><code>POST</code></td><td><code>/api/accounts/{id}/withdraw</code></td><td>Retirer un montant</td></tr>
-          <tr><td><code>POST</code></td><td><code>/api/accounts/{id}/transfer</code></td><td>Virement entre comptes</td></tr>
-          <tr><td><code>POST</code></td><td><code>/api/accounts/{id}/suspend</code></td><td>Suspendre un compte</td></tr>
-          <tr><td><code>POST</code></td><td><code>/api/accounts/{id}/activate</code></td><td>Réactiver un compte</td></tr>
-          <tr><td><code>POST</code></td><td><code>/api/accounts/{id}/close</code></td><td>Clôturer un compte (solde = 0)</td></tr>
+          <tr><td><code>GET</code></td><td><code>/api/accounts</code></td><td data-en="List All Accounts">Lister tous les comptes</td></tr>
+          <tr><td><code>GET</code></td><td><code>/api/accounts/{id}</code></td><td data-en="Retrieve a Account">Récupérer un compte</td></tr>
+          <tr><td><code>GET</code></td><td><code>/api/accounts/client/{clientId}</code></td><td data-en="Client Accounts">Comptes d'un client</td></tr>
+          <tr><td><code>POST</code></td><td><code>/api/accounts</code></td><td data-en="Create an Account (Validates Client via Client Service)">Créer un compte (valide le client via Client Service)</td></tr>
+          <tr><td><code>PUT</code></td><td><code>/api/accounts/{id}</code></td><td data-en="Modify an Account">Modifier un compte</td></tr>
+          <tr><td><code>DELETE</code></td><td><code>/api/accounts/{id}</code></td><td data-en="Delete an Account">Supprimer un compte</td></tr>
+          <tr><td><code>POST</code></td><td><code>/api/accounts/{id}/deposit</code></td><td data-en="Deposit Amount">Déposer un montant</td></tr>
+          <tr><td><code>POST</code></td><td><code>/api/accounts/{id}/withdraw</code></td><td data-en="Remove an amount">Retirer un montant</td></tr>
+          <tr><td><code>POST</code></td><td><code>/api/accounts/{id}/transfer</code></td><td data-en="Transfer Between Accounts">Virement entre comptes</td></tr>
+          <tr><td><code>POST</code></td><td><code>/api/accounts/{id}/suspend</code></td><td data-en="Suspend Account">Suspendre un compte</td></tr>
+          <tr><td><code>POST</code></td><td><code>/api/accounts/{id}/activate</code></td><td data-en="Reactivate an account">Réactiver un compte</td></tr>
+          <tr><td><code>POST</code></td><td><code>/api/accounts/{id}/close</code></td><td data-en="Close an Account (Balance = 0)">Clôturer un compte (solde = 0)</td></tr>
         </tbody>
       </table>
     </div>
 
-    <h3>Modèle de domaine — <code>Account</code></h3>
+    <h3 data-en="Domain Model — <code>Account</code>">Modèle de domaine — <code>Account</code></h3>
     <div class="tile-grid">
       <div class="cds--tile">
-        <h3>Types de compte</h3>
+        <h3 data-en="Account Types">Types de compte</h3>
         <ul>
-          <li><code>CHECKING</code> — Compte courant</li>
-          <li><code>SAVINGS</code> — Compte épargne</li>
-          <li><code>BUSINESS</code> — Compte professionnel</li>
+          <li data-en="<code>CHECKING</code> — Checking Account"><code>CHECKING</code> — Compte courant</li>
+          <li data-en="<code>SAVINGS</code> — Savings Account"><code>SAVINGS</code> — Compte épargne</li>
+          <li data-en="<code>BUSINESS</code> — Business Account"><code>BUSINESS</code> — Compte professionnel</li>
         </ul>
       </div>
       <div class="cds--tile">
-        <h3>Cycle de vie (statut)</h3>
+        <h3 data-en="Lifecycle (Status)">Cycle de vie (statut)</h3>
         <ul>
           <li><code>ACTIVE</code> → <code>SUSPENDED</code> (suspend())</li>
-          <li><code>SUSPENDED</code> → <code>ACTIVE</code> (activate())</li>
-          <li><code>ACTIVE</code> → <code>CLOSED</code> si solde = 0 (close())</li>
-          <li>Opérations financières bloquées si SUSPENDED ou CLOSED</li>
+          <li data-en="<code>SUSPENDED</code> → <code>ACTIVE</code> (activate)"><code>SUSPENDED</code> → <code>ACTIVE</code> (activate())</li>
+          <li data-en="<code>ACTIVE</code> → <code>CLOSED</code> if balance = 0 (close())"><code>ACTIVE</code> → <code>CLOSED</code> si solde = 0 (close())</li>
+          <li data-en="Financial operations blocked if SUSPENDED or CLOSED">Opérations financières bloquées si SUSPENDED ou CLOSED</li>
         </ul>
       </div>
       <div class="cds--tile">
@@ -173,14 +179,14 @@
           <li><code>@NotBlank</code> accountName</li>
           <li><code>@NotNull</code> clientId, accountType</li>
           <li><code>@DecimalMin("0.0")</code> initialBalance</li>
-          <li><code>@Size(max=255)</code> champs texte</li>
+          <li data-en="<code>@Size(max=255)</code> text fields"><code>@Size(max=255)</code> champs texte</li>
         </ul>
       </div>
     </div>
 
-    <h3>Communication inter-service — <code>ClientServiceClient</code></h3>
+    <h3 data-en="Inter-service Communication — <code>ClientServiceClient</code>">Communication inter-service — <code>ClientServiceClient</code></h3>
     <div class="cds--tile">
-      <p>Lors de la création d'un compte, <code>AccountService</code> appelle <code>ClientServiceClient</code> pour vérifier que le client existe dans le Client Service.</p>
+      <p data-en="When creating an account, <code>AccountService</code> calls <code>ClientServiceClient</code> to verify that the client exists in the Client Service.">Lors de la création d'un compte, <code>AccountService</code> appelle <code>ClientServiceClient</code> pour vérifier que le client existe dans le Client Service.</p>
       <div class="tag-stack">
         <span class="cds--tag cds--tag--purple">@RegisterRestClient</span>
         <span class="cds--tag cds--tag--purple">@Retry(maxRetries=3, delay=1000ms)</span>
@@ -188,27 +194,27 @@
         <span class="cds--tag cds--tag--purple">@CircuitBreaker(threshold=4, failure=50%, wait=5s, success=2)</span>
         <span class="cds--tag cds--tag--purple">@Fallback → ClientDTO{name="Unknown"}</span>
       </div>
-      <p>En cas d'indisponibilité du Client Service, le fallback retourne un <code>ClientDTO</code> avec le nom "Unknown" — le compte est tout de même créé (dégradation gracieuse).</p>
+      <p data-en="In case the Client Service is unavailable, the fallback returns a <code>ClientDTO</code> with the name &quot;Unknown&quot; — the account is still created (graceful degradation).">En cas d'indisponibilité du Client Service, le fallback retourne un <code>ClientDTO</code> avec le nom "Unknown" — le compte est tout de même créé (dégradation gracieuse).</p>
     </div>
 
-    <h3>Architecture hexagonale — Account Service</h3>
+    <h3 data-en="Hexagonal Architecture — Account Service">Architecture hexagonale — Account Service</h3>
     <div class="cds--data-table-container">
       <table class="cds--data-table">
-        <thead><tr><th>Couche</th><th>Composant</th><th>Rôle</th></tr></thead>
+        <thead><tr><th data-en="Layer">Couche</th><th data-en="Component">Composant</th><th data-en="Role">Rôle</th></tr></thead>
         <tbody>
-          <tr><td>REST Adapter</td><td><code>AccountResource</code></td><td>@Path JAX-RS — expose les endpoints HTTP</td></tr>
-          <tr><td>Application</td><td><code>AccountService</code></td><td>@ApplicationScoped @Transactional — orchestration métier</td></tr>
-          <tr><td>REST Client</td><td><code>ClientServiceClient</code></td><td>@RegisterRestClient — appel inter-service vers Client Service</td></tr>
-          <tr><td>Port (interface)</td><td><code>AccountRepository</code></td><td>Interface pure — indépendante de l'infrastructure</td></tr>
-          <tr><td>JPA Adapter</td><td><code>AccountRepositoryAdapter</code></td><td>Implémente AccountRepository via Jakarta Persistence</td></tr>
-          <tr><td>Entité JPA</td><td><code>AccountEntity</code></td><td>@Entity mappée sur la table <code>accounts</code></td></tr>
+          <tr><td>REST Adapter</td><td><code>AccountResource</code></td><td data-en="@Path JAX-RS — exposes HTTP endpoints">@Path JAX-RS — expose les endpoints HTTP</td></tr>
+          <tr><td>Application</td><td><code>AccountService</code></td><td data-en="@ApplicationScoped @Transactional — business orchestration">@ApplicationScoped @Transactional — orchestration métier</td></tr>
+          <tr><td>REST Client</td><td><code>ClientServiceClient</code></td><td data-en="@RegisterRestClient — inter-service call to Client Service">@RegisterRestClient — appel inter-service vers Client Service</td></tr>
+          <tr><td data-en="Port (Interface)">Port (interface)</td><td><code>AccountRepository</code></td><td data-en="Pure Interface — Independent of Infrastructure">Interface pure — indépendante de l'infrastructure</td></tr>
+          <tr><td>JPA Adapter</td><td><code>AccountRepositoryAdapter</code></td><td data-en="Implement AccountRepository via Jakarta Persistence">Implémente AccountRepository via Jakarta Persistence</td></tr>
+          <tr><td data-en="JPA Entity">Entité JPA</td><td><code>AccountEntity</code></td><td data-en="@Entity mapped to table <code>accounts</code>">@Entity mappée sur la table <code>accounts</code></td></tr>
           <tr><td>Mapping</td><td><code>AccountMapper</code></td><td>Conversion AccountEntity ↔ Account ↔ AccountDTO</td></tr>
-          <tr><td>Migration</td><td><code>DatabaseMigrationStartup</code></td><td>Flyway au démarrage — V1__create_accounts_table.sql</td></tr>
+          <tr><td>Migration</td><td><code>DatabaseMigrationStartup</code></td><td data-en="Flyway at startup -- V1__create_accounts_table.sql">Flyway au démarrage — V1__create_accounts_table.sql</td></tr>
         </tbody>
       </table>
     </div>
 
-    <h3>Migration Flyway — V1 (table <code>accounts</code>)</h3>
+    <h3 data-en="Flyway Migration — V1 (table <code>accounts</code>)">Migration Flyway — V1 (table <code>accounts</code>)</h3>
     <pre>CREATE TABLE accounts (
     id           BIGSERIAL PRIMARY KEY,
     client_id    BIGINT         NOT NULL,
@@ -224,23 +230,23 @@
     <!-- ══════════════════════════════════════════════════
          DOMAINE 3 — API GATEWAY / BFF
     ══════════════════════════════════════════════════ -->
-    <h2 id="domain-gateway">🌐 Domaine 3 — API Gateway / BFF (port 9080)</h2>
+    <h2 id="domain-gateway" data-en="🌐 Domain 3 — API Gateway / BFF (port 9080)">🌐 Domaine 3 — API Gateway / BFF (port 9080)</h2>
 
-    <h3>Agrégation — BankingResource + BankingAggregationService</h3>
+    <h3 data-en="Aggregation — BankingResource + BankingAggregationService">Agrégation — BankingResource + BankingAggregationService</h3>
     <div class="cds--tile">
-      <p><code>BankingResource.getClientWithAccounts(id)</code> invoque <code>BankingAggregationService</code> qui appelle en parallèle :</p>
+      <p data-en="<code>BankingResource.getClientWithAccounts(id)</code> invokes <code>BankingAggregationService</code> which calls in parallel:"><code>BankingResource.getClientWithAccounts(id)</code> invoque <code>BankingAggregationService</code> qui appelle en parallèle :</p>
       <ul>
-        <li><code>ClientServiceClient.getClient(id)</code> → récupère les infos client</li>
-        <li><code>AccountServiceClient.getAccountsByClient(id)</code> → récupère la liste des comptes</li>
+        <li data-en="<code>ClientServiceClient.getClient(id)</code> → Retrieve client info"><code>ClientServiceClient.getClient(id)</code> → récupère les infos client</li>
+        <li data-en="<code>AccountServiceClient.getAccountsByClient(id)</code> → Retrieve the list of accounts"><code>AccountServiceClient.getAccountsByClient(id)</code> → récupère la liste des comptes</li>
       </ul>
-      <p style="margin-top:.75rem;">Le résultat est assemblé dans un <code>ClientWithAccountsDTO</code> enrichi :</p>
+      <p style="margin-top:.75rem;" data-en="The result is assembled into an enriched <code>ClientWithAccountsDTO</code>">Le résultat est assemblé dans un <code>ClientWithAccountsDTO</code> enrichi :</p>
       <ul>
-        <li><code>client</code> — ClientDTO complet</li>
-        <li><code>accounts</code> — List&lt;AccountDTO&gt;</li>
-        <li><code>totalBalance</code> — somme des soldes calculée à la volée</li>
-        <li><code>accountCount</code> — nombre de comptes</li>
+        <li data-en="<code>client</code> — Full ClientDTO"><code>client</code> — ClientDTO complet</li>
+        <li data-en="<code>accounts</code> - List&amp;lt;AccountDTO&amp;gt;"><code>accounts</code> — List&lt;AccountDTO&gt;</li>
+        <li data-en="<code>totalBalance</code> — sum of balances calculated on the fly"><code>totalBalance</code> — somme des soldes calculée à la volée</li>
+        <li data-en="<code>accountCount</code> — number of accounts"><code>accountCount</code> — nombre de comptes</li>
       </ul>
-      <div class="tag-stack" style="margin-top:.75rem;">
+      <div class="tag-stack" style="margin-top:.75rem;" data-en="<span class=&quot;cds--tag cds--tag--purple&quot;>@Retry(maxRetries=2)</span> <span class=&quot;cds--tag cds--tag--purple&quot;>@CircuitBreaker</span> <span class=&quot;cds--tag cds--tag--purple&quot;>@Bulkhead(10)</span> <span class=&quot;cds--tag cds--tag--purple&quot;>@Fallback → partial data</span>">
         <span class="cds--tag cds--tag--purple">@Retry(maxRetries=2)</span>
         <span class="cds--tag cds--tag--purple">@CircuitBreaker</span>
         <span class="cds--tag cds--tag--purple">@Bulkhead(10)</span>
@@ -248,35 +254,35 @@
       </div>
     </div>
 
-    <h3>Ressources Proxy</h3>
+    <h3 data-en="Proxy Resources">Ressources Proxy</h3>
     <div class="tile-grid">
       <div class="cds--tile">
         <h3>AccountProxyResource</h3>
-        <p>@Path <code>/api/accounts</code> — redirige toutes les requêtes vers Account Service via <code>AccountServiceClient</code>.</p>
-        <p>Tous les endpoints CRUD + opérations financières sont proxifiés.</p>
+        <p data-en="@Path <code>/api/accounts</code> — redirects all requests to Account Service via <code>AccountServiceClient</code>.">@Path <code>/api/accounts</code> — redirige toutes les requêtes vers Account Service via <code>AccountServiceClient</code>.</p>
+        <p data-en="All CRUD endpoints + financial operations are proxied.">Tous les endpoints CRUD + opérations financières sont proxifiés.</p>
       </div>
       <div class="cds--tile">
         <h3>ClientProxyResource</h3>
-        <p>@Path <code>/api/clients</code> — redirige toutes les requêtes vers Client Service via <code>ClientServiceClient</code>.</p>
-        <p>Tous les endpoints CRUD + recherche/premium sont proxifiés.</p>
+        <p data-en="@Path <code>/api/clients</code> — redirects all requests to Client Service via <code>ClientServiceClient</code>.">@Path <code>/api/clients</code> — redirige toutes les requêtes vers Client Service via <code>ClientServiceClient</code>.</p>
+        <p data-en="All CRUD and search/premium endpoints are proxied.">Tous les endpoints CRUD + recherche/premium sont proxifiés.</p>
       </div>
     </div>
 
-    <h3>Health Checks — API Gateway</h3>
+    <h3 data-en="Health Checks - API Gateway">Health Checks — API Gateway</h3>
     <div class="tile-grid">
       <div class="cds--tile">
-        <h3>ServicesHealthCheck — @Readiness</h3>
-        <p>Vérifie la disponibilité des deux services amont :</p>
+        <h3 data-en="HealthCheck — @Readiness">ServicesHealthCheck — @Readiness</h3>
+        <p data-en="Check availability of both upstream services:">Vérifie la disponibilité des deux services amont :</p>
         <ul>
-          <li>Appel HTTP vers <code>http://localhost:9081/health</code></li>
-          <li>Appel HTTP vers <code>http://localhost:9082/health</code></li>
-          <li>DOWN si l'un ou l'autre est inaccessible</li>
+          <li data-en="HTTP Call to <code>http://localhost:9081/health</code>">Appel HTTP vers <code>http://localhost:9081/health</code></li>
+          <li data-en="HTTP Call to <code>http://localhost:9082/health</code>">Appel HTTP vers <code>http://localhost:9082/health</code></li>
+          <li data-en="DOWN if one or both are inaccessible">DOWN si l'un ou l'autre est inaccessible</li>
         </ul>
       </div>
       <div class="cds--tile">
         <h3>GatewayLivenessCheck — @Liveness</h3>
-        <p>Vérifie que la gateway est en vie (mémoire, état interne).</p>
-        <p>Indépendant de l'état des services amont.</p>
+        <p data-en="Verify that the gateway is alive (memory, internal state).">Vérifie que la gateway est en vie (mémoire, état interne).</p>
+        <p data-en="Independent of upstream service state.">Indépendant de l'état des services amont.</p>
       </div>
     </div>
 
@@ -285,7 +291,7 @@
     <!-- ══════════════════════════════════════════════════
          DIAGRAMME D'ARCHITECTURE
     ══════════════════════════════════════════════════ -->
-    <h2 id="arch-diagram">📐 Diagramme d'Architecture</h2>
+    <h2 id="arch-diagram" data-en="📐 Architecture Diagram">📐 Diagramme d'Architecture</h2>
 
     <div class="arch-box">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 480" font-family="IBM Plex Sans, Arial, sans-serif" font-size="13">
@@ -332,7 +338,7 @@
 
         <!-- Client Service box -->
         <rect x="490" y="130" width="170" height="160" fill="#defbe6" stroke="#198038" stroke-width="1.5" rx="3"/>
-        <text x="575" y="155" text-anchor="middle" font-weight="700" fill="#0e6027">Client Service</text>
+        <text x="575" y="155" text-anchor="middle" font-weight="700" fill="#0e6027" data-en="Customer Service">Client Service</text>
         <text x="575" y="173" text-anchor="middle" font-size="11" fill="#0e6027">Port 9081</text>
         <rect x="503" y="182" width="144" height="22" fill="#fff" stroke="#c6c6c6" rx="2"/>
         <text x="575" y="197" text-anchor="middle" font-size="11" fill="#161616">ClientResource (JAX-RS)</text>
@@ -345,7 +351,7 @@
         <rect x="520" y="318" width="110" height="24" fill="#a7f0ba" stroke="#198038" stroke-width="1.5"/>
         <ellipse cx="575" cy="342" rx="55" ry="15" fill="#a7f0ba" stroke="#198038" stroke-width="1.5"/>
         <text x="575" y="335" text-anchor="middle" font-size="11" font-weight="600" fill="#0e6027">bank_client_db</text>
-        <text x="575" y="360" text-anchor="middle" font-size="10" fill="#0e6027">PostgreSQL :5433</text>
+        <text x="575" y="360" text-anchor="middle" font-size="10" fill="#0e6027" data-en="PostgreSQL:5432">PostgreSQL :5433</text>
         <!-- Arrow CS → DB -->
         <line x1="575" y1="293" x2="575" y2="302" stroke="#198038" stroke-width="1.5" marker-end="url(#arrowGreen)"/>
 
@@ -360,7 +366,7 @@
         <rect x="703" y="388" width="149" height="22" fill="#fff" stroke="#c6c6c6" rx="2"/>
         <text x="778" y="403" text-anchor="middle" font-size="11" fill="#161616">AccountRepository (JPA)</text>
         <!-- DB Account -->
-        <text x="778" y="430" text-anchor="middle" font-size="10" fill="#750e13">banking_account_db :5434</text>
+        <text x="778" y="430" text-anchor="middle" font-size="10" fill="#750e13" data-en="banking_account_db:5432">banking_account_db :5434</text>
 
         <!-- Arrow Account → Client Service (inter-service) -->
         <line x1="690" y1="340" x2="662" y2="250" stroke="#8a3ffc" stroke-width="1.5" stroke-dasharray="6,3" marker-end="url(#arrowPurple)"/>
@@ -384,11 +390,11 @@
         <rect x="30" y="410" width="12" height="12" fill="#e8daff" stroke="#491d8b"/>
         <text x="48" y="421" font-size="11" fill="#525252">API Gateway BFF</text>
         <rect x="140" y="410" width="12" height="12" fill="#defbe6" stroke="#198038"/>
-        <text x="158" y="421" font-size="11" fill="#525252">Client Service</text>
+        <text x="158" y="421" font-size="11" fill="#525252" data-en="Customer Service">Client Service</text>
         <rect x="250" y="410" width="12" height="12" fill="#ffd7d9" stroke="#da1e28"/>
         <text x="268" y="421" font-size="11" fill="#525252">Account Service</text>
         <line x1="360" y1="416" x2="385" y2="416" stroke="#8a3ffc" stroke-width="1.5" stroke-dasharray="4,2"/>
-        <text x="392" y="421" font-size="11" fill="#525252">Appel inter-service (REST + CB)</text>
+        <text x="392" y="421" font-size="11" fill="#525252" data-en="Inter-service Call (REST + CB)">Appel inter-service (REST + CB)</text>
         <circle cx="598" cy="416" r="6" fill="#fdf6dd" stroke="#f1c21b" stroke-width="1.5"/>
         <text x="608" y="421" font-size="11" fill="#525252">CB = Circuit Breaker</text>
       </svg>
@@ -401,5 +407,6 @@
 <footer class="cds--footer">
   Lab 08 — Banking Microservices Architecture · Java 17 / Jakarta EE 10 / MicroProfile 6.0 / Open Liberty · © 2025 Olivier Planson
 </footer>
+<script src="assets/lang-toggle.js"></script>
 </body>
 </html>

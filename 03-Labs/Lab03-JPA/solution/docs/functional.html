@@ -4,43 +4,49 @@
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Architecture Fonctionnelle — Banking JPA App</title>
+  <title data-en="Functional Architecture — Banking JPA App">Architecture Fonctionnelle — Banking JPA App</title>
   <link rel="stylesheet" href="assets/carbon.css"/>
+  <link rel="stylesheet" href="assets/lang-toggle.css"/>
 </head>
 <body>
 
 <header class="cds--header">
-  <a class="cds--header__name" href="index.html">
+  <a class="cds--header__name" href="index.html" data-en="☁ IBM Carbon <span>/ Banking JPA Application - Lab 03</span>">
     ☁ IBM Carbon <span>/ Banking JPA Application — Lab 03</span>
   </a>
+  <div class="lang-toggle" id="lang-toggle" role="group" aria-label="Language / Langue">
+    <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+    <span class="sep">|</span>
+    <button type="button" data-set-lang="fr" aria-pressed="true" class="active">FR</button>
+  </div>
 </header>
 
 <div class="cds--shell">
-  <nav class="cds--side-nav" aria-label="Navigation principale">
+  <nav data-aria-label-en="Main Navigation" class="cds--side-nav" aria-label="Navigation principale">
     <p class="cds--side-nav__section-title">Documentation</p>
-    <a class="cds--side-nav__link" href="index.html"><i class="icon">⊞</i> Vue d'ensemble</a>
-    <a class="cds--side-nav__link active" href="functional.html"><i class="icon">⬡</i> Architecture Fonctionnelle</a>
-    <a class="cds--side-nav__link" href="technical.html"><i class="icon">⚙</i> Architecture Technique</a>
-    <a class="cds--side-nav__link" href="sequences.html"><i class="icon">↔</i> Diagrammes de Séquence</a>
-    <a class="cds--side-nav__link" href="rules.html"><i class="icon">✔</i> Règles Métier</a>
+    <a class="cds--side-nav__link" href="index.html" data-en="<i class=&quot;icon&quot;>⊞</i> Overview"><i class="icon">⊞</i> Vue d'ensemble</a>
+    <a class="cds--side-nav__link active" href="functional.html" data-en="<i class=&quot;icon&quot;>⬡</i> Functional Architecture"><i class="icon">⬡</i> Architecture Fonctionnelle</a>
+    <a class="cds--side-nav__link" href="technical.html" data-en="<i class=&quot;icon&quot;>⚙</i> Technical Architecture"><i class="icon">⚙</i> Architecture Technique</a>
+    <a class="cds--side-nav__link" href="sequences.html" data-en="<i class=&quot;icon&quot;>↔</i> Sequence Diagrams"><i class="icon">↔</i> Diagrammes de Séquence</a>
+    <a class="cds--side-nav__link" href="rules.html" data-en="<i class=&quot;icon&quot;>✔</i> Business Rules"><i class="icon">✔</i> Règles Métier</a>
   </nav>
 
   <main class="cds--content">
     <nav class="cds--breadcrumb">
       <a href="index.html">Lab 03</a>
       <span class="sep">/</span>
-      <span class="current">Architecture Fonctionnelle</span>
+      <span class="current" data-en="Functional Architecture">Architecture Fonctionnelle</span>
     </nav>
 
-    <h1>Architecture Fonctionnelle</h1>
-    <p class="page-lead">
+    <h1 data-en="Functional Architecture">Architecture Fonctionnelle</h1>
+    <p class="page-lead" data-en="Overview of Business Domains, Jakarta EE Components, JPA Entities, and Banking App Interactions - Lab 03">
       Vue d'ensemble des domaines métier, composants Jakarta EE, entités JPA
       et interactions applicatives de Banking JPA Application — Lab 03.
     </p>
 
     <!-- ── Flux global ── -->
-    <h2>Flux applicatif global</h2>
-    <div class="arch-box" role="img" aria-label="Flux fonctionnel">
+    <h2 data-en="Overall Business Flow">Flux applicatif global</h2>
+    <div data-aria-label-en="Business Flow" class="arch-box" role="img" aria-label="Flux fonctionnel">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 220" width="100%"
            style="max-width:860px;font-family:'IBM Plex Sans',Arial,sans-serif;font-size:12px;">
         <defs>
@@ -55,13 +61,13 @@
         <rect x="163" y="70" width="135" height="80" rx="3" fill="#d0e2ff" stroke="#0043ce"/>
         <text x="230" y="96" text-anchor="middle" font-weight="600" fill="#0043ce">ClientController</text>
         <text x="230" y="112" text-anchor="middle" fill="#525252">@WebServlet</text>
-        <text x="230" y="126" text-anchor="middle" fill="#525252">/clients · /client</text>
+        <text x="230" y="126" text-anchor="middle" fill="#525252" data-en="/clients /client">/clients · /client</text>
         <text x="230" y="140" text-anchor="middle" fill="#525252">loadOnStartup=1</text>
         <line x1="298" y1="110" x2="342" y2="110" stroke="#0f62fe" stroke-width="2" marker-end="url(#fa)"/>
         <rect x="343" y="70" width="135" height="80" rx="3" fill="#defbe6" stroke="#0e6027"/>
         <text x="410" y="96" text-anchor="middle" font-weight="600" fill="#0e6027">ClientService</text>
         <text x="410" y="112" text-anchor="middle" fill="#525252">Singleton</text>
-        <text x="410" y="126" text-anchor="middle" fill="#525252">EntityManager mgmt</text>
+        <text x="410" y="126" text-anchor="middle" fill="#525252" data-en="EntityManager management">EntityManager mgmt</text>
         <text x="410" y="140" text-anchor="middle" fill="#525252">RESOURCE_LOCAL</text>
         <line x1="478" y1="110" x2="522" y2="110" stroke="#0f62fe" stroke-width="2" marker-end="url(#fa)"/>
         <rect x="523" y="70" width="130" height="80" rx="3" fill="#e8daff" stroke="#491d8b"/>
@@ -72,7 +78,7 @@
         <rect x="698" y="70" width="140" height="80" rx="3" fill="#f4f4f4" stroke="#8d8d8d"/>
         <text x="768" y="96" text-anchor="middle" font-weight="600" fill="#161616">PostgreSQL</text>
         <text x="768" y="112" text-anchor="middle" fill="#525252">jdbc/bankingDS</text>
-        <text x="768" y="126" text-anchor="middle" fill="#525252">clients / accounts</text>
+        <text x="768" y="126" text-anchor="middle" fill="#525252" data-en="Clients / Accounts">clients / accounts</text>
         <!-- JndiConfigService -->
         <rect x="343" y="175" width="135" height="40" rx="3" fill="#fdf6dd" stroke="#f1c21b"/>
         <text x="410" y="191" text-anchor="middle" font-weight="600" fill="#8c4f00">JndiConfigService</text>
@@ -87,7 +93,7 @@
     </div>
 
     <!-- ── Domaine 1 ── -->
-    <h2>1 · Gestion des Clients</h2>
+    <h2 data-en="1. Managing Clients">1 · Gestion des Clients</h2>
 
     <h3>ClientController</h3>
     <div class="cds--tile">
@@ -95,12 +101,12 @@
         <span class="cds--tag cds--tag--blue">@WebServlet</span>
         <span class="cds--tag cds--tag--green">loadOnStartup=1</span>
       </div>
-      <p>Servlet principale de gestion CRUD des clients. Mappée sur deux URL :</p>
+      <p data-en="Main CRUD Management Servlet for Clients. Mapped to two URLs:">Servlet principale de gestion CRUD des clients. Mappée sur deux URL :</p>
       <ul>
-        <li><code>/clients</code> — liste paginée (GET) et formulaire de création (POST)</li>
-        <li><code>/client</code> — consultation, modification et suppression d'un client individuel</li>
+        <li data-en="<code>/clients</code> — paginated list (GET) and create form (POST)"><code>/clients</code> — liste paginée (GET) et formulaire de création (POST)</li>
+        <li data-en="<code>/client</code> — viewing, editing, and deleting an individual client"><code>/client</code> — consultation, modification et suppression d'un client individuel</li>
       </ul>
-      <p style="margin-bottom:0;">Le paramètre <code>loadOnStartup=1</code> garantit l'initialisation avant toute requête.</p>
+      <p style="margin-bottom:0;" data-en="The parameter <code>loadOnStartup=1</code> ensures initialization before any request.">Le paramètre <code>loadOnStartup=1</code> garantit l'initialisation avant toute requête.</p>
     </div>
 
     <h3>ClientService</h3>
@@ -110,7 +116,7 @@
         <span class="cds--tag cds--tag--purple">EntityManager</span>
         <span class="cds--tag cds--tag--red">RESOURCE_LOCAL</span>
       </div>
-      <p>
+      <p data-en="Service implemented as a Java Singleton (<code>Singleton.getInstance()</code>). It directly manages the lifecycle of the <code>EntityManager</code>: creation of the <code>EntityManagerFactory</code> from the unit <code>bankingPU</code>, opening/closing transactions in mode <code>RESOURCE_LOCAL</code> (explicit begin/commit/rollback).">
         Service métier implémenté comme un Singleton Java (<code>Singleton.getInstance()</code>).
         Il gère directement le cycle de vie de l'<code>EntityManager</code> : création de l'<code>EntityManagerFactory</code>
         depuis l'unité <code>bankingPU</code>, ouverture/fermeture des transactions en mode
@@ -118,7 +124,7 @@
       </p>
     </div>
 
-    <h3>Entité Client</h3>
+    <h3 data-en="Entity Client">Entité Client</h3>
     <div class="cds--tile">
       <div class="tag-stack" style="margin-top:0;">
         <span class="cds--tag cds--tag--purple">@Entity</span>
@@ -127,19 +133,19 @@
       </div>
       <div class="cds--data-table-container">
         <table class="cds--data-table">
-          <thead><tr><th>Élément</th><th>Détail</th></tr></thead>
+          <thead><tr><th data-en="Element">Élément</th><th data-en="Details">Détail</th></tr></thead>
           <tbody>
-            <tr><td><code>@Entity @Table("clients")</code></td><td>Mappée sur la table SQL <code>clients</code></td></tr>
-            <tr><td><code>@OneToMany(accounts)</code></td><td>Relation comptes (<code>orphanRemoval=true</code>)</td></tr>
+            <tr><td><code>@Entity @Table("clients")</code></td><td data-en="Mapped to SQL table <code>clients</code>">Mappée sur la table SQL <code>clients</code></td></tr>
+            <tr><td><code>@OneToMany(accounts)</code></td><td data-en="Account Relationship (<code>orphanRemoval=true</code>)">Relation comptes (<code>orphanRemoval=true</code>)</td></tr>
             <tr><td><code>@NamedQueries x4</code></td><td><code>Client.findAll</code>, <code>findById</code>, <code>findByEmail</code>, <code>countAll</code></td></tr>
-            <tr><td><code>@PrePersist</code></td><td>Initialise la date de création</td></tr>
-            <tr><td><code>@PreUpdate</code></td><td>Met à jour la date de modification</td></tr>
+            <tr><td><code>@PrePersist</code></td><td data-en="Initialize creation date">Initialise la date de création</td></tr>
+            <tr><td><code>@PreUpdate</code></td><td data-en="Update the modification date">Met à jour la date de modification</td></tr>
           </tbody>
         </table>
       </div>
     </div>
 
-    <h3>Entité Account</h3>
+    <h3 data-en="Entity Account">Entité Account</h3>
     <div class="cds--tile">
       <div class="tag-stack" style="margin-top:0;">
         <span class="cds--tag cds--tag--purple">@Entity</span>
@@ -148,13 +154,13 @@
       </div>
       <div class="cds--data-table-container">
         <table class="cds--data-table">
-          <thead><tr><th>Élément</th><th>Détail</th></tr></thead>
+          <thead><tr><th data-en="Element">Élément</th><th data-en="Details">Détail</th></tr></thead>
           <tbody>
-            <tr><td><code>@Entity @Table("accounts")</code></td><td>Mappée sur la table SQL <code>accounts</code></td></tr>
-            <tr><td><code>@ManyToOne(client)</code></td><td>Référence vers le client propriétaire</td></tr>
+            <tr><td><code>@Entity @Table("accounts")</code></td><td data-en="Mapped to SQL table <code>accounts</code>">Mappée sur la table SQL <code>accounts</code></td></tr>
+            <tr><td><code>@ManyToOne(client)</code></td><td data-en="Reference to the Owner Client">Référence vers le client propriétaire</td></tr>
             <tr><td><code>@NamedQueries x4</code></td><td><code>Account.findAll</code>, <code>findById</code>, <code>findByClient</code>, <code>findByStatus</code></td></tr>
-            <tr><td><code>deposit(amount)</code></td><td>Crédite le solde ; montant strictement positif</td></tr>
-            <tr><td><code>withdraw(amount)</code></td><td>Débite le solde ; vérifie la suffisance du solde</td></tr>
+            <tr><td><code>deposit(amount)</code></td><td data-en="Credit the balance; amount strictly positive">Crédite le solde ; montant strictement positif</td></tr>
+            <tr><td><code>withdraw(amount)</code></td><td data-en="Post the balance; check the sufficiency of the balance">Débite le solde ; vérifie la suffisance du solde</td></tr>
           </tbody>
         </table>
       </div>
@@ -163,15 +169,15 @@
     <hr class="cds--divider"/>
 
     <!-- ── Domaine 2 ── -->
-    <h2>2 · Validation des Transactions</h2>
+    <h2 data-en="2 · Transaction Validation">2 · Validation des Transactions</h2>
 
     <h3>TransactionValidatorServlet</h3>
     <div class="cds--tile">
-      <div class="tag-stack" style="margin-top:0;">
+      <div class="tag-stack" style="margin-top:0;" data-en="<span class=&quot;cds--tag cds--tag--blue&quot;>@WebServlet(/validate-transaction) </span> <span class=&quot;cds--tag cds--tag--teal&quot;>Content Negotiation </span>">
         <span class="cds--tag cds--tag--blue">@WebServlet(/validate-transaction)</span>
         <span class="cds--tag cds--tag--teal">Content Negotiation</span>
       </div>
-      <p>
+      <p data-en="Validate transaction amounts. Read parameter <code>amount</code>, compare to JNDI threshold (<code>app/maxTransactionAmount</code>, default 10,000 €) and return HTML or JSON response based on header <code>Accept</code>.">
         Valide les montants de transaction. Lit le paramètre <code>amount</code>,
         le compare au seuil JNDI (<code>app/maxTransactionAmount</code>, défaut 10 000 €)
         et retourne une réponse HTML ou JSON selon l'en-tête <code>Accept</code>.
@@ -184,11 +190,11 @@
         <span class="cds--tag cds--tag--green">@ApplicationScoped</span>
         <span class="cds--tag cds--tag--warm">JNDI</span>
       </div>
-      <p>Bean CDI de portée application réalisant les lookups JNDI :</p>
+      <p data-en="CDI Bean of application scope performing JNDI lookups:">Bean CDI de portée application réalisant les lookups JNDI :</p>
       <ul>
         <li><code>app/maxTransactionAmount</code> → <strong>10 000</strong></li>
         <li><code>app/maxLoginAttempts</code> → <strong>3</strong></li>
-        <li><code>app/supportEmail</code> → adresse support configurable</li>
+        <li data-en="<code>app/supportEmail</code> → configurable support address"><code>app/supportEmail</code> → adresse support configurable</li>
       </ul>
     </div>
 
@@ -204,17 +210,17 @@
         <span class="cds--tag cds--tag--warm">ServletContextListener</span>
         <span class="cds--tag cds--tag--teal">Flyway 10.4.1</span>
       </div>
-      <p>
+      <p data-en="Listener triggered on startup. Executes versioned SQL migrations via Flyway. <code>baselineOnMigrate=true</code> allows migration on an existing database.">
         Listener déclenché au démarrage. Exécute les migrations SQL versionées via Flyway.
         <code>baselineOnMigrate=true</code> autorise la migration sur une base existante.
       </p>
       <div class="cds--data-table-container">
         <table class="cds--data-table">
-          <thead><tr><th>Script</th><th>Contenu</th></tr></thead>
+          <thead><tr><th>Script</th><th data-en="Content">Contenu</th></tr></thead>
           <tbody>
-            <tr><td><code>V1__create_clients.sql</code></td><td>Création de la table <code>clients</code></td></tr>
-            <tr><td><code>V2__create_accounts.sql</code></td><td>Création de la table <code>accounts</code> avec <code>ON DELETE CASCADE</code></td></tr>
-            <tr><td><code>V3__add_status.sql</code></td><td>Colonne <code>status</code> sur <code>accounts</code></td></tr>
+            <tr><td><code>V1__create_clients.sql</code></td><td data-en="Creation of table <code>clients</code>">Création de la table <code>clients</code></td></tr>
+            <tr><td><code>V2__create_accounts.sql</code></td><td data-en="Creating table <code>accounts</code> with <code>ON DELETE CASCADE</code>">Création de la table <code>accounts</code> avec <code>ON DELETE CASCADE</code></td></tr>
+            <tr><td><code>V3__add_status.sql</code></td><td data-en="Column <code>status</code> on <code>accounts</code>">Colonne <code>status</code> sur <code>accounts</code></td></tr>
           </tbody>
         </table>
       </div>
@@ -223,14 +229,14 @@
     <hr class="cds--divider"/>
 
     <!-- ── Domaine 4 ── -->
-    <h2>4 · Supervision MicroProfile</h2>
+    <h2 data-en="4 · MicroProfile Monitoring">4 · Supervision MicroProfile</h2>
     <div class="tile-grid">
       <div class="cds--tile">
         <h3>DatabaseHealthCheck</h3>
         <div class="tag-stack" style="margin-top:0;">
           <span class="cds--tag cds--tag--green">@Liveness</span>
         </div>
-        <p>
+        <p data-en="Heartbeat. Executes <code>SELECT 1</code> on the datasource to check availability of the database. Exposed on <code>/health/live</code>.">
           Sonde de vivacité. Exécute <code>SELECT 1</code> sur la datasource pour vérifier
           la disponibilité de la base. Exposée sur <code>/health/live</code>.
         </p>
@@ -240,7 +246,7 @@
         <div class="tag-stack" style="margin-top:0;">
           <span class="cds--tag cds--tag--blue">@Readiness</span>
         </div>
-        <p>
+        <p data-en="Health Probe. Verifies that migrations are applied and the context initialized. Exposed on <code>/health/ready</code>.">
           Sonde de disponibilité. Vérifie que les migrations sont appliquées et
           le contexte initialisé. Exposée sur <code>/health/ready</code>.
         </p>
@@ -254,5 +260,6 @@
 <footer class="cds--footer">
   Banking JPA Application — Lab 03 &nbsp;·&nbsp; Jakarta EE 10 / Open Liberty 23 &nbsp;·&nbsp; © 2025 Olivier Planson
 </footer>
+<script src="assets/lang-toggle.js"></script>
 </body>
 </html>

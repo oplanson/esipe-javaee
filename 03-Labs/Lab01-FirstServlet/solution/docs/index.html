@@ -4,28 +4,34 @@
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-  <title>Vue d'ensemble — Banking Application Documentation</title>
+  <title data-en="Overview — Banking Application Documentation">Vue d'ensemble — Banking Application Documentation</title>
   <link rel="stylesheet" href="assets/carbon.css"/>
+  <link rel="stylesheet" href="assets/lang-toggle.css"/>
 </head>
 <body>
 <header class="cds--header">
-  <a class="cds--header__name" href="index.html">Banking Application<span>Documentation Technique</span></a>
-  <a href="../../../index.html" style="margin-left:auto;font-size:.75rem;color:#c6c6c6;text-decoration:none;border:1px solid #393939;padding:.2rem .75rem;border-radius:2px;white-space:nowrap;">← Tous les Labs</a>
+  <a class="cds--header__name" href="index.html" data-en="Banking Application<span>Technical Documentation</span>">Banking Application<span>Documentation Technique</span></a>
+  <a href="../../../index.html" style="margin-left:auto;font-size:.75rem;color:#c6c6c6;text-decoration:none;border:1px solid #393939;padding:.2rem .75rem;border-radius:2px;white-space:nowrap;" data-en="← All Labs">← Tous les Labs</a>
+  <div class="lang-toggle" id="lang-toggle" role="group" aria-label="Language / Langue">
+    <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+    <span class="sep">|</span>
+    <button type="button" data-set-lang="fr" aria-pressed="true" class="active">FR</button>
+  </div>
 </header>
 <div class="cds--shell">
   <nav class="cds--side-nav">
     <p class="cds--side-nav__section-title">Documentation</p>
-    <a class="cds--side-nav__link active" href="index.html">&#x2299; Vue d'ensemble</a>
-    <a class="cds--side-nav__link" href="functional.html">&#x229E; Architecture Fonctionnelle</a>
-    <a class="cds--side-nav__link" href="technical.html">&#x229F; Architecture Technique</a>
-    <a class="cds--side-nav__link" href="sequences.html">&#x21C4; Diagrammes de Séquences</a>
-    <a class="cds--side-nav__link" href="rules.html">&#x2261; Règles de Gestion</a>
+    <a class="cds--side-nav__link active" href="index.html" data-en="&amp;#x2299; Overview">&#x2299; Vue d'ensemble</a>
+    <a class="cds--side-nav__link" href="functional.html" data-en="&amp;#x229E; Functional Architecture">&#x229E; Architecture Fonctionnelle</a>
+    <a class="cds--side-nav__link" href="technical.html" data-en="&amp;#x229F; Technical Architecture">&#x229F; Architecture Technique</a>
+    <a class="cds--side-nav__link" href="sequences.html" data-en="&amp;#x21C4; Sequence Diagrams">&#x21C4; Diagrammes de Séquences</a>
+    <a class="cds--side-nav__link" href="rules.html" data-en="&amp;#x2261; Business Rules">&#x2261; Règles de Gestion</a>
   </nav>
   <main class="cds--content">
-    <div class="breadcrumb"><a href="index.html">Accueil</a></div>
+    <div class="breadcrumb" data-en="<a href=&quot;index.html&quot;>Home</a>"><a href="index.html">Accueil</a></div>
 
     <h1>Banking Application</h1>
-    <p class="page-lead">Application web Jakarta EE de gestion de clients bancaires — premier servlet Jakarta EE déployé sur Open Liberty, exposant une interface CRUD en mémoire via des Servlets HTTP.</p>
+    <p class="page-lead" data-en="Banking Web Application in Jakarta EE - First Jakarta EE Servlet Deployed on Open Liberty, Exposing an In-Memory CRUD Interface via HTTP Servlets">Application web Jakarta EE de gestion de clients bancaires — premier servlet Jakarta EE déployé sur Open Liberty, exposant une interface CRUD en mémoire via des Servlets HTTP.</p>
 
     <div class="tag-stack">
       <span class="cds--tag cds--tag--blue">Java 17</span>
@@ -39,81 +45,82 @@
 
     <div class="tile-grid">
       <div class="cds--tile">
-        <h3>Objectif</h3>
-        <p>Illustrer les concepts de base des Servlets Jakarta EE : cycle de vie, gestion des requêtes GET/POST, réponses HTML dynamiques et pattern PRG (Post-Redirect-Get).</p>
+        <h3 data-en="Goal">Objectif</h3>
+        <p data-en="Illustrate the basic concepts of Jakarta EE Servlets: lifecycle, handling GET/POST requests, dynamic HTML responses, and the PRG (Post-Redirect-Get) pattern.">Illustrer les concepts de base des Servlets Jakarta EE : cycle de vie, gestion des requêtes GET/POST, réponses HTML dynamiques et pattern PRG (Post-Redirect-Get).</p>
       </div>
       <div class="cds--tile">
-        <h3>Auteur / Version</h3>
-        <p><strong>Auteur :</strong> Olivier Planson</p>
+        <h3 data-en="Author / Version">Auteur / Version</h3>
+        <p data-en="<strong>Author:</strong> Olivier Planson"><strong>Auteur :</strong> Olivier Planson</p>
         <p><strong>Version :</strong> 1.0-SNAPSHOT</p>
-        <p><strong>Contexte :</strong> ESIPE – Lab 01 – Jakarta EE &amp; Microservices</p>
-        <p><strong>Année :</strong> 2025</p>
+        <p data-en="<strong>Context:</strong> ESIPE – Lab 01 – Jakarta EE &amp;amp; Microservices"><strong>Contexte :</strong> ESIPE – Lab 01 – Jakarta EE &amp; Microservices</p>
+        <p data-en="<strong>Year:</strong> 2025"><strong>Année :</strong> 2025</p>
       </div>
       <div class="cds--tile">
-        <h3>Points d'accès</h3>
-        <p><strong>HTTP :</strong> <code>http://localhost:9080/</code></p>
-        <p><strong>HTTPS :</strong> <code>https://localhost:9443/</code></p>
-        <p><strong>Health :</strong> <code>/health</code></p>
-        <p><strong>Metrics :</strong> <code>/metrics</code></p>
-        <p><strong>OpenAPI :</strong> <code>/openapi</code></p>
+        <h3 data-en="Access Points">Points d'accès</h3>
+        <p data-en="<strong>HTTP:</strong> <code>http://localhost:9080/</code>"><strong>HTTP :</strong> <code>http://localhost:9080/</code></p>
+        <p data-en="<strong>HTTPS:</strong> <code>https://localhost:9443/</code>"><strong>HTTPS :</strong> <code>https://localhost:9443/</code></p>
+        <p data-en="<strong>Health:</strong> <code>/health</code>"><strong>Health :</strong> <code>/health</code></p>
+        <p data-en="<strong>Metrics: </strong> <code>/metrics</code>"><strong>Metrics :</strong> <code>/metrics</code></p>
+        <p data-en="<strong>OpenAPI: </strong> <code>/openapi</code>"><strong>OpenAPI :</strong> <code>/openapi</code></p>
       </div>
     </div>
 
-    <h2>Endpoints de l'application</h2>
+    <h2 data-en="Application Endpoints">Endpoints de l'application</h2>
     <div class="cds--data-table-container">
       <table class="cds--data-table">
         <thead><tr>
-          <th>URL</th><th>Méthode HTTP</th><th>Handler</th><th>Description</th>
+          <th>URL</th><th data-en="HTTP Method">Méthode HTTP</th><th>Handler</th><th>Description</th>
         </tr></thead>
         <tbody>
-          <tr><td><code>/</code></td><td><span class="cds--tag cds--tag--teal">GET</span></td><td><code>index.html</code> (fichier statique)</td><td>Page d'accueil — liens de navigation vers les fonctionnalités</td></tr>
-          <tr><td><code>/welcome</code></td><td><span class="cds--tag cds--tag--teal">GET</span></td><td><code>WelcomeServlet.doGet()</code></td><td>Page de bienvenue — affiche la date/heure courante et des liens de navigation</td></tr>
-          <tr><td><code>/clients</code></td><td><span class="cds--tag cds--tag--teal">GET</span></td><td><code>ClientListServlet.doGet()</code></td><td>Liste tous les clients — lit le paramètre <code>?message=success</code> pour la bannière</td></tr>
-          <tr><td><code>/clients</code></td><td><span class="cds--tag cds--tag--blue">POST</span></td><td><code>ClientListServlet.doPost()</code></td><td>Création d'un client — valide les champs, ajoute en mémoire, redirige (PRG)</td></tr>
-          <tr><td><code>/add-client.html</code></td><td><span class="cds--tag cds--tag--teal">GET</span></td><td>Fichier HTML statique</td><td>Formulaire d'ajout de client avec validation côté client (JavaScript)</td></tr>
-          <tr><td><code>/error-404.html</code></td><td>—</td><td>Erreur déclarée dans <code>web.xml</code></td><td>Page d'erreur 404 personnalisée</td></tr>
-          <tr><td><code>/error-500.html</code></td><td>—</td><td>Erreur déclarée dans <code>web.xml</code></td><td>Page d'erreur 500 personnalisée</td></tr>
-          <tr><td><code>/health</code></td><td><span class="cds--tag cds--tag--teal">GET</span></td><td>MicroProfile Health</td><td>Endpoint de santé du serveur Open Liberty</td></tr>
-          <tr><td><code>/metrics</code></td><td><span class="cds--tag cds--tag--teal">GET</span></td><td>MicroProfile Metrics</td><td>Métriques de l'application et du JVM</td></tr>
-          <tr><td><code>/openapi</code></td><td><span class="cds--tag cds--tag--teal">GET</span></td><td>MicroProfile OpenAPI</td><td>Spécification OpenAPI de l'API</td></tr>
+          <tr><td><code>/</code></td><td><span class="cds--tag cds--tag--teal">GET</span></td><td data-en="<code>index.html</code> (static file)"><code>index.html</code> (fichier statique)</td><td data-en="Home Page — links to navigation to features">Page d'accueil — liens de navigation vers les fonctionnalités</td></tr>
+          <tr><td><code>/welcome</code></td><td><span class="cds--tag cds--tag--teal">GET</span></td><td><code>WelcomeServlet.doGet()</code></td><td data-en="Welcome Page — displays current date/time and navigation links">Page de bienvenue — affiche la date/heure courante et des liens de navigation</td></tr>
+          <tr><td><code>/clients</code></td><td><span class="cds--tag cds--tag--teal">GET</span></td><td><code>ClientListServlet.doGet()</code></td><td data-en="List all clients — reads parameter <code>?message=success</code> for banner">Liste tous les clients — lit le paramètre <code>?message=success</code> pour la bannière</td></tr>
+          <tr><td><code>/clients</code></td><td><span class="cds--tag cds--tag--blue">POST</span></td><td><code>ClientListServlet.doPost()</code></td><td data-en="Create a client — validate fields, add to memory, redirect (PRG)">Création d'un client — valide les champs, ajoute en mémoire, redirige (PRG)</td></tr>
+          <tr><td><code>/add-client.html</code></td><td><span class="cds--tag cds--tag--teal">GET</span></td><td data-en="Static HTML File">Fichier HTML statique</td><td data-en="Client Add Form with Client-Side Validation (JavaScript)">Formulaire d'ajout de client avec validation côté client (JavaScript)</td></tr>
+          <tr><td><code>/error-404.html</code></td><td>—</td><td data-en="Declared error in <code>web.xml</code>">Erreur déclarée dans <code>web.xml</code></td><td data-en="Custom 404 Error Page">Page d'erreur 404 personnalisée</td></tr>
+          <tr><td><code>/error-500.html</code></td><td>—</td><td data-en="Declared error in <code>web.xml</code>">Erreur déclarée dans <code>web.xml</code></td><td data-en="Custom 500 Error Page">Page d'erreur 500 personnalisée</td></tr>
+          <tr><td><code>/health</code></td><td><span class="cds--tag cds--tag--teal">GET</span></td><td>MicroProfile Health</td><td data-en="Open Liberty Server Health Endpoint">Endpoint de santé du serveur Open Liberty</td></tr>
+          <tr><td><code>/metrics</code></td><td><span class="cds--tag cds--tag--teal">GET</span></td><td>MicroProfile Metrics</td><td data-en="Application and JVM Metrics">Métriques de l'application et du JVM</td></tr>
+          <tr><td><code>/openapi</code></td><td><span class="cds--tag cds--tag--teal">GET</span></td><td>MicroProfile OpenAPI</td><td data-en="OpenAPI Specification of the API">Spécification OpenAPI de l'API</td></tr>
         </tbody>
       </table>
     </div>
 
     <div class="cds--inline-notification info">
       <span class="notif-icon">ℹ</span>
-      <p><strong>Stockage en mémoire :</strong> Les clients sont stockés dans une liste <code>CopyOnWriteArrayList</code> du servlet <code>ClientListServlet</code>. Toutes les données sont perdues au redémarrage du serveur. Ce design est volontaire pour ce Lab 01 d'introduction.</p>
+      <p data-en="<strong>Memory Storage:</strong> Clients are stored in a list <code>CopyOnWriteArrayList</code> in the servlet <code>ClientListServlet</code>. All data is lost on server restart. This design is intentional for Lab 01 Introduction."><strong>Stockage en mémoire :</strong> Les clients sont stockés dans une liste <code>CopyOnWriteArrayList</code> du servlet <code>ClientListServlet</code>. Toutes les données sont perdues au redémarrage du serveur. Ce design est volontaire pour ce Lab 01 d'introduction.</p>
     </div>
 
-    <h2>Explorer la documentation</h2>
+    <h2 data-en="Explore Documentation">Explorer la documentation</h2>
     <div class="tile-grid">
       <a class="tile-link" href="functional.html">
         <div class="cds--tile">
-          <h3>&#x229E; Architecture Fonctionnelle</h3>
-          <p>Parcours utilisateur, modèle de données, acteurs et fonctionnalités métier.</p>
+          <h3 data-en="&amp;#x229E; Functional Architecture">&#x229E; Architecture Fonctionnelle</h3>
+          <p data-en="User Journey, Data Model, Actors, and Business Capabilities.">Parcours utilisateur, modèle de données, acteurs et fonctionnalités métier.</p>
         </div>
       </a>
       <a class="tile-link" href="technical.html">
         <div class="cds--tile">
-          <h3>&#x229F; Architecture Technique</h3>
-          <p>Stack technique, structure des sources, configuration Open Liberty et conteneurisation.</p>
+          <h3 data-en="&amp;#x229F; Technical Architecture">&#x229F; Architecture Technique</h3>
+          <p data-en="Technical Stack, Source Structure, Open Liberty Configuration and Containerization">Stack technique, structure des sources, configuration Open Liberty et conteneurisation.</p>
         </div>
       </a>
       <a class="tile-link" href="sequences.html">
         <div class="cds--tile">
-          <h3>&#x21C4; Diagrammes de Séquences</h3>
-          <p>5 diagrammes SVG couvrant les flux HTTP principaux et le démarrage de l'application.</p>
+          <h3 data-en="&amp;#x21C4; Sequence Diagrams">&#x21C4; Diagrammes de Séquences</h3>
+          <p data-en="5 SVG diagrams covering main HTTP flows and app startup.">5 diagrammes SVG couvrant les flux HTTP principaux et le démarrage de l'application.</p>
         </div>
       </a>
       <a class="tile-link" href="rules.html">
         <div class="cds--tile">
-          <h3>&#x2261; Règles de Gestion</h3>
-          <p>20 règles numérotées R1–R20 : validation, stockage, navigation, sécurité et observabilité.</p>
+          <h3 data-en="&amp;#x2261; Business Rules">&#x2261; Règles de Gestion</h3>
+          <p data-en="20 numbered rules R1–R20: validation, storage, navigation, security, and observability.">20 règles numérotées R1–R20 : validation, stockage, navigation, sécurité et observabilité.</p>
         </div>
       </a>
     </div>
   </main>
 </div>
-<footer class="cds--footer">Banking Application &middot; Documentation Technique v1.0 &middot; &copy; 2025 Olivier Planson &middot; Made with IBM Bob</footer>
+<footer class="cds--footer" data-en="Banking Application &amp;middot; Technical Documentation v1.0 &amp;middot; &amp;copy; 2025 Olivier Planson &amp;middot; Made with IBM Bob">Banking Application &middot; Documentation Technique v1.0 &middot; &copy; 2025 Olivier Planson &middot; Made with IBM Bob</footer>
+<script src="assets/lang-toggle.js"></script>
 </body>
 </html>

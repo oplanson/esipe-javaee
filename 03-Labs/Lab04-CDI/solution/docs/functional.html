@@ -4,69 +4,75 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Architecture Fonctionnelle — Banking CDI Lab 04</title>
+  <title data-en="Functional Architecture — Banking CDI Lab 04">Architecture Fonctionnelle — Banking CDI Lab 04</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;600&family=IBM+Plex+Mono&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/carbon.css" />
+  <link rel="stylesheet" href="assets/lang-toggle.css"/>
 </head>
 <body>
 
 <header class="cds--header">
-  <a class="cds--header__name" href="index.html">⬡ IBM Carbon<span>Banking CDI App — Lab 04</span></a>
+  <a class="cds--header__name" href="index.html" data-en="IBM Carbon<span>Banking CDI App - Lab 04</span>">⬡ IBM Carbon<span>Banking CDI App — Lab 04</span></a>
+  <div class="lang-toggle" id="lang-toggle" role="group" aria-label="Language / Langue">
+    <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+    <span class="sep">|</span>
+    <button type="button" data-set-lang="fr" aria-pressed="true" class="active">FR</button>
+  </div>
 </header>
 
 <div class="cds--shell">
-  <nav class="cds--side-nav" aria-label="Navigation principale">
+  <nav data-aria-label-en="Main Navigation" class="cds--side-nav" aria-label="Navigation principale">
     <p class="cds--side-nav__section-title">Documentation</p>
-    <a class="cds--side-nav__link" href="index.html"><i class="icon">⊞</i>Vue d'ensemble</a>
-    <a class="cds--side-nav__link active" href="functional.html"><i class="icon">◈</i>Architecture Fonctionnelle</a>
-    <a class="cds--side-nav__link" href="technical.html"><i class="icon">⚙</i>Architecture Technique</a>
-    <a class="cds--side-nav__link" href="sequences.html"><i class="icon">↔</i>Diagrammes de Séquence</a>
-    <a class="cds--side-nav__link" href="rules.html"><i class="icon">⚑</i>Règles Métier</a>
-    <p class="cds--side-nav__section-title" style="margin-top:1.5rem">Domaines</p>
-    <a class="cds--side-nav__link" href="#clients"><i class="icon">👤</i>Gestion Clients</a>
-    <a class="cds--side-nav__link" href="#comptes"><i class="icon">💳</i>Gestion Comptes</a>
+    <a class="cds--side-nav__link" href="index.html" data-en="<i class=&quot;icon&quot;>⊞</i>Overview"><i class="icon">⊞</i>Vue d'ensemble</a>
+    <a class="cds--side-nav__link active" href="functional.html" data-en="<i class=&quot;icon&quot;>◈</i>Functional Architecture"><i class="icon">◈</i>Architecture Fonctionnelle</a>
+    <a class="cds--side-nav__link" href="technical.html" data-en="<i class=&quot;icon&quot;>⚙</i>Technical Architecture"><i class="icon">⚙</i>Architecture Technique</a>
+    <a class="cds--side-nav__link" href="sequences.html" data-en="<i class=&quot;icon&quot;>↔</i>Sequence Diagrams"><i class="icon">↔</i>Diagrammes de Séquence</a>
+    <a class="cds--side-nav__link" href="rules.html" data-en="<i class=&quot;icon&quot;>⚑</i>Business Rules"><i class="icon">⚑</i>Règles Métier</a>
+    <p class="cds--side-nav__section-title" style="margin-top:1.5rem" data-en="Domains">Domaines</p>
+    <a class="cds--side-nav__link" href="#clients" data-en="<i class=&quot;icon&quot;>👤</i>Client Management"><i class="icon">👤</i>Gestion Clients</a>
+    <a class="cds--side-nav__link" href="#comptes" data-en="<i class=&quot;icon&quot;>💳</i>Account Management"><i class="icon">💳</i>Gestion Comptes</a>
     <a class="cds--side-nav__link" href="#notifications"><i class="icon">🔔</i>Notifications</a>
-    <a class="cds--side-nav__link" href="#events"><i class="icon">⚡</i>Événements CDI</a>
+    <a class="cds--side-nav__link" href="#events" data-en="<i class=&quot;icon&quot;>⚡</i>CDI Events"><i class="icon">⚡</i>Événements CDI</a>
     <a class="cds--side-nav__link" href="#crosscutting"><i class="icon">⊛</i>Cross-cutting</a>
   </nav>
 
   <main class="cds--content">
-    <div class="cds--breadcrumb">
+    <div class="cds--breadcrumb" data-en="<a href=&quot;index.html&quot;>Overview</a> <span class=&quot;sep&quot;>/</span> <span class=&quot;current&quot;>Functional Architecture</span>">
       <a href="index.html">Vue d'ensemble</a>
       <span class="sep">/</span>
       <span class="current">Architecture Fonctionnelle</span>
     </div>
 
-    <h1>Architecture Fonctionnelle</h1>
-    <p class="page-lead">Organisation en 5 domaines fonctionnels. Les services sont des beans CDI <code>@ApplicationScoped</code> orchestrés par injection. Le pattern <strong>Strategy</strong> est utilisé pour les notifications ; le système d'événements CDI assure le découplage entre les services.</p>
+    <h1 data-en="Functional Architecture">Architecture Fonctionnelle</h1>
+    <p class="page-lead" data-en="Organized into 5 functional domains. Services are CDI beans <code>@ApplicationScoped</code> orchestrated by injection. The <strong>Strategy</strong> pattern is used for notifications; the CDI event system ensures decoupling between services.">Organisation en 5 domaines fonctionnels. Les services sont des beans CDI <code>@ApplicationScoped</code> orchestrés par injection. Le pattern <strong>Strategy</strong> est utilisé pour les notifications ; le système d'événements CDI assure le découplage entre les services.</p>
 
     <!-- ══ Domaine 1 ══ -->
-    <h2 id="clients">1. Gestion Clients</h2>
+    <h2 id="clients" data-en="1. Client Management">1. Gestion Clients</h2>
     <div class="tile-grid">
       <div class="cds--tile">
         <h3>ClientService</h3>
-        <div class="tag-stack">
+        <div class="tag-stack" data-en="<span class=&quot;cds--tag cds--tag--blue&quot;>@ApplicationScoped </span> <span class=&quot;cds--tag cds--tag--green&quot;>@Transactional </span>">
           <span class="cds--tag cds--tag--blue">@ApplicationScoped</span>
           <span class="cds--tag cds--tag--green">@Transactional</span>
         </div>
-        <p>Service principal de gestion des clients. Injecte <code>EntityManager</code>, <code>Logger</code> et <code>Event&lt;ClientCreatedEvent&gt;</code>.</p>
+        <p data-en="Main client management service. Injects <code>EntityManager</code>, <code>Logger</code> and <code>Event&amp;lt;ClientCreatedEvent&amp;gt;</code>.">Service principal de gestion des clients. Injecte <code>EntityManager</code>, <code>Logger</code> et <code>Event&lt;ClientCreatedEvent&gt;</code>.</p>
         <ul>
-          <li><code>createClient()</code> — persiste le client et fire <code>ClientCreatedEvent</code></li>
-          <li><code>findById()</code>, <code>findAll()</code> — requêtes JPQL</li>
+          <li data-en="<code>createClient()</code> — persists the client and fires <code>ClientCreatedEvent</code>"><code>createClient()</code> — persiste le client et fire <code>ClientCreatedEvent</code></li>
+          <li data-en="<code>findById()</code>, <code>findAll()</code> — JPQL queries"><code>findById()</code>, <code>findAll()</code> — requêtes JPQL</li>
           <li><code>updateClient()</code>, <code>deleteClient()</code></li>
         </ul>
       </div>
       <div class="cds--tile">
         <h3>Client <code>@Entity</code></h3>
-        <div class="tag-stack">
+        <div class="tag-stack" data-en="<span class=&quot;cds--tag cds--tag--teal&quot;>@Entity</span> <span class=&quot;cds--tag cds--tag--teal&quot;>DDD Aggregate</span>">
           <span class="cds--tag cds--tag--teal">@Entity</span>
           <span class="cds--tag cds--tag--teal">Agrégat DDD</span>
         </div>
-        <p>Entité racine d'agrégat. Encapsule identité, coordonnées et préférence de notification (<code>PREMIUM</code> / <code>STANDARD</code>).</p>
+        <p data-en="Root Aggregate Entity: Encapsulates identity, coordinates, and notification preference (<code>PREMIUM</code> / <code>STANDARD</code>).">Entité racine d'agrégat. Encapsule identité, coordonnées et préférence de notification (<code>PREMIUM</code> / <code>STANDARD</code>).</p>
         <ul>
           <li><code>id</code>, <code>name</code>, <code>email</code>, <code>phone</code></li>
-          <li><code>notificationType</code> — détermine le qualifier CDI utilisé</li>
+          <li data-en="<code>notificationType</code> — determines the CDI qualifier used"><code>notificationType</code> — détermine le qualifier CDI utilisé</li>
         </ul>
       </div>
       <div class="cds--tile">
@@ -74,30 +80,30 @@
         <div class="tag-stack">
           <span class="cds--tag cds--tag--teal">@Entity</span>
         </div>
-        <p>Entité compte bancaire. Applique les règles métier de dépôt/retrait au niveau de l'objet domaine.</p>
+        <p data-en="Bank Account Entity. Applies deposit/withdraw business rules at the domain object level.">Entité compte bancaire. Applique les règles métier de dépôt/retrait au niveau de l'objet domaine.</p>
         <ul>
-          <li><code>deposit(amount)</code> — valide montant positif</li>
-          <li><code>withdraw(amount)</code> — valide solde suffisant</li>
-          <li>Type : <code>CHECKING</code> ou <code>SAVINGS</code></li>
+          <li data-en="<code>deposit(amount)</code> — valid positive amount"><code>deposit(amount)</code> — valide montant positif</li>
+          <li data-en="<code>withdraw(amount)</code> — sufficient balance"><code>withdraw(amount)</code> — valide solde suffisant</li>
+          <li data-en="Type: <code>CHECKING</code> or <code>SAVINGS</code>">Type : <code>CHECKING</code> ou <code>SAVINGS</code></li>
         </ul>
       </div>
     </div>
 
     <!-- ══ Domaine 2 ══ -->
-    <h2 id="comptes">2. Gestion Comptes</h2>
+    <h2 id="comptes" data-en="2. Account Management">2. Gestion Comptes</h2>
     <div class="tile-grid">
       <div class="cds--tile">
         <h3>AccountService</h3>
-        <div class="tag-stack">
+        <div class="tag-stack" data-en="@ApplicationScoped <span class=&quot;cds--tag cds--tag--blue&quot;> @Logged </span> @Transactional <span class=&quot;cds--tag cds--tag--teal&quot;> @Logged </span> @Transactional <span class=&quot;cds--tag cds--tag--green&quot;> @Logged </span>">
           <span class="cds--tag cds--tag--blue">@ApplicationScoped</span>
           <span class="cds--tag cds--tag--teal">@Logged</span>
           <span class="cds--tag cds--tag--green">@Transactional</span>
         </div>
-        <p>Orchestre les opérations sur les comptes. Annoté <code>@Logged</code> → toutes les méthodes sont interceptées par <code>LoggingInterceptor</code>.</p>
+        <p data-en="Orchestrates account operations. Annotated <code>@Logged</code> → all methods are intercepted by <code>LoggingInterceptor</code>.">Orchestre les opérations sur les comptes. Annoté <code>@Logged</code> → toutes les méthodes sont interceptées par <code>LoggingInterceptor</code>.</p>
         <ul>
           <li><code>deposit()</code> / <code>withdraw()</code> / <code>transfer()</code></li>
-          <li>Fire <code>AccountCreatedEvent</code> à la création</li>
-          <li>Fire <code>TransactionEvent</code> (DEPOSIT/WITHDRAWAL/TRANSFER) après chaque opération</li>
+          <li data-en="Fire <code>AccountCreatedEvent</code> on Create">Fire <code>AccountCreatedEvent</code> à la création</li>
+          <li data-en="Fire <code>TransactionEvent</code> (DEPOSIT/WITHDRAWAL/TRANSFER) after each operation">Fire <code>TransactionEvent</code> (DEPOSIT/WITHDRAWAL/TRANSFER) après chaque opération</li>
         </ul>
       </div>
       <div class="cds--tile">
@@ -106,62 +112,62 @@
           <span class="cds--tag cds--tag--blue">@ApplicationScoped</span>
           <span class="cds--tag cds--tag--warm">BMT UserTransaction</span>
         </div>
-        <p>Traitement par lots de virements bancaires. Utilise <code>UserTransaction</code> injecté pour un contrôle fin des transactions (<em>Bean-Managed Transaction</em>).</p>
+        <p data-en="Batch processing of bank transfers. Use <code>UserTransaction</code> injected for fine-grained transaction control (<em>Bean-Managed Transaction</em>).">Traitement par lots de virements bancaires. Utilise <code>UserTransaction</code> injecté pour un contrôle fin des transactions (<em>Bean-Managed Transaction</em>).</p>
         <ul>
-          <li><code>processBatch(transfers)</code> — démarre <code>utx.begin()</code>, itère les transferts, <code>utx.commit()</code> ou <code>utx.rollback()</code> sur erreur</li>
-          <li>Timeout configurable par lot</li>
+          <li data-en="<code>processBatch(transfers)</code> — starts <code>utx.begin()</code>, iterating transfers, <code>utx.commit()</code> or <code>utx.rollback()</code> on error"><code>processBatch(transfers)</code> — démarre <code>utx.begin()</code>, itère les transferts, <code>utx.commit()</code> ou <code>utx.rollback()</code> sur erreur</li>
+          <li data-en="Configurable timeout per batch">Timeout configurable par lot</li>
         </ul>
       </div>
       <div class="cds--tile">
-        <h3>Services auxiliaires</h3>
+        <h3 data-en="Utility Services">Services auxiliaires</h3>
         <div class="tag-stack">
           <span class="cds--tag cds--tag--blue">@ApplicationScoped</span>
         </div>
-        <p><strong>TransactionComparisonService</strong> — compare CMT vs BMT pour démonstration pédagogique.</p>
-        <p><strong>TimeoutTestService</strong> — teste les comportements de timeout de transaction.</p>
+        <p data-en="<strong>TransactionComparisonService</strong> — compares CMT vs BMT for demonstration purposes."><strong>TransactionComparisonService</strong> — compare CMT vs BMT pour démonstration pédagogique.</p>
+        <p data-en="TimeoutTestService<strong></strong> — tests transaction timeout behaviors."><strong>TimeoutTestService</strong> — teste les comportements de timeout de transaction.</p>
       </div>
     </div>
 
     <!-- ══ Domaine 3 ══ -->
-    <h2 id="notifications">3. Notifications — Pattern Strategy via CDI Qualifiers</h2>
-    <p>Deux implémentations de <code>NotificationService</code> sélectionnées dynamiquement par qualifier CDI.</p>
+    <h2 id="notifications" data-en="3. Notifications — Strategy Pattern via CDI Qualifiers">3. Notifications — Pattern Strategy via CDI Qualifiers</h2>
+    <p data-en="Two implementations of <code>NotificationService</code> selected dynamically by CDI qualifier.">Deux implémentations de <code>NotificationService</code> sélectionnées dynamiquement par qualifier CDI.</p>
     <div class="tile-grid">
       <div class="cds--tile">
         <h3>PremiumNotificationService</h3>
-        <div class="tag-stack">
+        <div class="tag-stack" data-en="<span class=&quot;cds--tag cds--tag--blue&quot;>@ApplicationScoped </span> <span class=&quot;cds--tag cds--tag--purple&quot;>@Premium </span>">
           <span class="cds--tag cds--tag--blue">@ApplicationScoped</span>
           <span class="cds--tag cds--tag--purple">@Premium</span>
         </div>
-        <p>Implémentation premium : <strong>tous les canaux</strong> de notification activés.</p>
+        <p data-en="Premium Implementation: <strong>All Channels</strong> enabled.">Implémentation premium : <strong>tous les canaux</strong> de notification activés.</p>
         <ul>
           <li>📧 Email</li>
           <li>📱 SMS</li>
-          <li>🔔 Push notification</li>
-          <li>📲 In-App notification</li>
+          <li data-en="🔔 Push Notification">🔔 Push notification</li>
+          <li data-en="📲 In-App Notification">📲 In-App notification</li>
         </ul>
-        <p>Sélectionnée lorsque le client a le type <code>PREMIUM</code>.</p>
+        <p data-en="Selected when the client has the type <code>PREMIUM</code>.">Sélectionnée lorsque le client a le type <code>PREMIUM</code>.</p>
       </div>
       <div class="cds--tile">
         <h3>StandardNotificationService</h3>
-        <div class="tag-stack">
+        <div class="tag-stack" data-en="<span class=&quot;cds--tag cds--tag--blue&quot;>@ApplicationScoped </span> <span class=&quot;cds--tag cds--tag--purple&quot;>@Standard </span>">
           <span class="cds--tag cds--tag--blue">@ApplicationScoped</span>
           <span class="cds--tag cds--tag--purple">@Standard</span>
         </div>
-        <p>Implémentation standard : <strong>Email uniquement</strong>, avec seuil de montant.</p>
+        <p data-en="Standard Implementation: <strong>Email only</strong>, with amount threshold.">Implémentation standard : <strong>Email uniquement</strong>, avec seuil de montant.</p>
         <ul>
-          <li>📧 Email — seulement si montant &gt; 1 000 €</li>
-          <li>Aucune notification pour les petites transactions</li>
+          <li data-en="📧 Email — only if amount &amp;gt; €1000">📧 Email — seulement si montant &gt; 1 000 €</li>
+          <li data-en="No notifications for small transactions">Aucune notification pour les petites transactions</li>
         </ul>
-        <p>Sélectionnée lorsque le client a le type <code>STANDARD</code>.</p>
+        <p data-en="Selected when the client has the type <code>STANDARD</code>.">Sélectionnée lorsque le client a le type <code>STANDARD</code>.</p>
       </div>
     </div>
 
     <!-- ══ Domaine 4 ══ -->
-    <h2 id="events">4. Événements CDI</h2>
+    <h2 id="events" data-en="4. CDI Events">4. Événements CDI</h2>
 
     <!-- CDI Event flow SVG -->
     <div class="arch-box">
-      <div style="font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#6f6f6f;margin-bottom:1rem">Flux d'événements CDI — Vue d'ensemble</div>
+      <div style="font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#6f6f6f;margin-bottom:1rem" data-en="CDI Event Flow — Overview">Flux d'événements CDI — Vue d'ensemble</div>
       <svg viewBox="0 0 860 320" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;font-family:'IBM Plex Sans',Arial,sans-serif">
         <!-- Background -->
         <rect width="860" height="320" fill="#f4f4f4" rx="4"/>
@@ -199,7 +205,7 @@
         <!-- Premium -->
         <rect x="760" y="20" width="82" height="40" fill="#e8daff" rx="3" stroke="#8a3ffc" stroke-width="1"/>
         <text x="801" y="37" fill="#491d8b" font-size="10" font-weight="600" text-anchor="middle">@Premium</text>
-        <text x="801" y="50" fill="#491d8b" font-size="9" text-anchor="middle">4 canaux</text>
+        <text x="801" y="50" fill="#491d8b" font-size="9" text-anchor="middle" data-en="4 Channels">4 canaux</text>
 
         <!-- Standard -->
         <rect x="760" y="110" width="82" height="40" fill="#d0e2ff" rx="3" stroke="#0043ce" stroke-width="1"/>
@@ -226,7 +232,7 @@
         <!-- Large amount warning -->
         <rect x="270" y="260" width="230" height="40" fill="#fdf6dd" rx="3" stroke="#f1c21b" stroke-width="1.5"/>
         <text x="385" y="278" fill="#8c4f00" font-size="10" font-weight="600" text-anchor="middle">⚠ onLargeTransaction()</text>
-        <text x="385" y="292" fill="#8c4f00" font-size="9" text-anchor="middle">Alerte si montant &gt; 10 000 €</text>
+        <text x="385" y="292" fill="#8c4f00" font-size="9" text-anchor="middle" data-en="Alert if amount &amp;gt; > 10,000 €">Alerte si montant &gt; 10 000 €</text>
 
         <!-- Arrow from Observer to large amount -->
         <line x1="598" y1="125" x2="490" y2="260" stroke="#f1c21b" stroke-width="1.5" marker-end="url(#arr5)" stroke-dasharray="4,3"/>
@@ -246,17 +252,17 @@
       <div class="cds--tile">
         <h3>ClientCreatedEvent</h3>
         <div class="tag-stack"><span class="cds--tag cds--tag--purple">Event POJO</span></div>
-        <p>Déclenché par <code>ClientService.createClient()</code>. Transporte l'identifiant du client et son type de notification.</p>
+        <p data-en="Triggered by <code>ClientService.createClient()</code>. Carries the client identifier and its notification type.">Déclenché par <code>ClientService.createClient()</code>. Transporte l'identifiant du client et son type de notification.</p>
       </div>
       <div class="cds--tile">
         <h3>AccountCreatedEvent</h3>
         <div class="tag-stack"><span class="cds--tag cds--tag--purple">Event POJO</span></div>
-        <p>Déclenché par <code>AccountService.createAccount()</code>. Notifie de la création d'un nouveau compte.</p>
+        <p data-en="Triggered by <code>AccountService.createAccount()</code>. Notifies creation of a new account.">Déclenché par <code>AccountService.createAccount()</code>. Notifie de la création d'un nouveau compte.</p>
       </div>
       <div class="cds--tile">
         <h3>TransactionEvent</h3>
         <div class="tag-stack"><span class="cds--tag cds--tag--red">Event POJO</span></div>
-        <p>Déclenché après chaque opération. Type : <code>DEPOSIT</code>, <code>WITHDRAWAL</code> ou <code>TRANSFER</code>. Transporte le montant pour le seuil d'alerte.</p>
+        <p data-en="Triggered after each operation. Type: <code>DEPOSIT</code>, <code>WITHDRAWAL</code> or <code>TRANSFER</code>. Carries the amount for the alert threshold.">Déclenché après chaque opération. Type : <code>DEPOSIT</code>, <code>WITHDRAWAL</code> ou <code>TRANSFER</code>. Transporte le montant pour le seuil d'alerte.</p>
       </div>
       <div class="cds--tile">
         <h3>BankingEventObserver</h3>
@@ -264,7 +270,7 @@
           <span class="cds--tag cds--tag--blue">@ApplicationScoped</span>
           <span class="cds--tag cds--tag--red">@Observes</span>
         </div>
-        <p>Observateur central. Résout le service de notification (<code>@Premium</code> ou <code>@Standard</code>) selon le type du client. Déclenche <code>onLargeTransaction()</code> si montant &gt; 10 000 €.</p>
+        <p data-en="Central Observer. Resolves the notification service (<code>@Premium</code> or <code>@Standard</code>) based on the client type. Triggers <code>onLargeTransaction()</code> if amount &amp;gt; > 10,000 €.">Observateur central. Résout le service de notification (<code>@Premium</code> ou <code>@Standard</code>) selon le type du client. Déclenche <code>onLargeTransaction()</code> si montant &gt; 10 000 €.</p>
       </div>
     </div>
 
@@ -277,10 +283,10 @@
           <span class="cds--tag cds--tag--blue">@ApplicationScoped</span>
           <span class="cds--tag cds--tag--green">@Produces</span>
         </div>
-        <p>Fabrique CDI exposant des types non-CDI nativement.</p>
+        <p data-en="CDI Producer exposing non-CDI types natively">Fabrique CDI exposant des types non-CDI nativement.</p>
         <ul>
-          <li><code>@Produces @RequestScoped EntityManager</code> — un EM par requête HTTP, évite la concurrence</li>
-          <li><code>@Produces Logger</code> — logger contextualisé par classe injectée</li>
+          <li data-en="<code>@Produces @RequestScoped EntityManager</code> — one EM per HTTP request, avoids concurrency"><code>@Produces @RequestScoped EntityManager</code> — un EM par requête HTTP, évite la concurrence</li>
+          <li data-en="<code>@Produces Logger</code> — logger contextualized by injected class"><code>@Produces Logger</code> — logger contextualisé par classe injectée</li>
         </ul>
       </div>
       <div class="cds--tile">
@@ -289,11 +295,11 @@
           <span class="cds--tag cds--tag--teal">@Interceptor</span>
           <span class="cds--tag cds--tag--teal">@AroundInvoke</span>
         </div>
-        <p>Intercepteur AOP déclaratif. Activé par l'annotation <code>@Logged</code> sur tout bean ou méthode.</p>
+        <p data-en="Declarative AOP interceptor. Enabled by the annotation <code>@Logged</code> on any bean or method.">Intercepteur AOP déclaratif. Activé par l'annotation <code>@Logged</code> sur tout bean ou méthode.</p>
         <ul>
-          <li>Log entrée (méthode + arguments)</li>
-          <li>Log sortie (valeur retour + durée ms)</li>
-          <li>Log exception avec stack trace</li>
+          <li data-en="Log entry (method + arguments)">Log entrée (méthode + arguments)</li>
+          <li data-en="Log output (return value + duration ms)">Log sortie (valeur retour + durée ms)</li>
+          <li data-en="Log exception with stack trace">Log exception avec stack trace</li>
         </ul>
       </div>
       <div class="cds--tile">
@@ -301,7 +307,7 @@
         <div class="tag-stack">
           <span class="cds--tag cds--tag--teal">@InterceptorBinding</span>
         </div>
-        <p>Annotation personnalisée de liaison d'intercepteur. Peut être posée sur une classe entière ou sur une méthode spécifique.</p>
+        <p data-en="Custom interceptor binding annotation. Can be applied to an entire class or a specific method.">Annotation personnalisée de liaison d'intercepteur. Peut être posée sur une classe entière ou sur une méthode spécifique.</p>
         <pre>@InterceptorBinding
 @Retention(RUNTIME)
 @Target({TYPE, METHOD})
@@ -310,10 +316,11 @@ public @interface Logged {}</pre>
     </div>
 
     <hr class="cds--divider" />
-    <p style="font-size:.75rem;color:#a8a8a8">Architecture fonctionnelle — Lab 04 · CDI 4.0 / Jakarta EE 10</p>
+    <p style="font-size:.75rem;color:#a8a8a8" data-en="Functional Architecture - Lab 04 · CDI 4.0 / Jakarta EE 10">Architecture fonctionnelle — Lab 04 · CDI 4.0 / Jakarta EE 10</p>
   </main>
 </div>
 
 <footer class="cds--footer">Banking CDI Application — Lab 04 · Jakarta EE 10 · © 2025 Olivier Planson</footer>
+<script src="assets/lang-toggle.js"></script>
 </body>
 </html>

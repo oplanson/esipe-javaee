@@ -4,36 +4,42 @@
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Règles Métier — Banking JPA App</title>
+  <title data-en="Business Rules — Banking JPA App">Règles Métier — Banking JPA App</title>
   <link rel="stylesheet" href="assets/carbon.css"/>
+  <link rel="stylesheet" href="assets/lang-toggle.css"/>
 </head>
 <body>
 
 <header class="cds--header">
-  <a class="cds--header__name" href="index.html">
+  <a class="cds--header__name" href="index.html" data-en="☁ IBM Carbon <span>/ Banking JPA Application - Lab 03</span>">
     ☁ IBM Carbon <span>/ Banking JPA Application — Lab 03</span>
   </a>
+  <div class="lang-toggle" id="lang-toggle" role="group" aria-label="Language / Langue">
+    <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+    <span class="sep">|</span>
+    <button type="button" data-set-lang="fr" aria-pressed="true" class="active">FR</button>
+  </div>
 </header>
 
 <div class="cds--shell">
-  <nav class="cds--side-nav" aria-label="Navigation principale">
+  <nav data-aria-label-en="Main Navigation" class="cds--side-nav" aria-label="Navigation principale">
     <p class="cds--side-nav__section-title">Documentation</p>
-    <a class="cds--side-nav__link" href="index.html"><i class="icon">⊞</i> Vue d'ensemble</a>
-    <a class="cds--side-nav__link" href="functional.html"><i class="icon">⬡</i> Architecture Fonctionnelle</a>
-    <a class="cds--side-nav__link" href="technical.html"><i class="icon">⚙</i> Architecture Technique</a>
-    <a class="cds--side-nav__link" href="sequences.html"><i class="icon">↔</i> Diagrammes de Séquence</a>
-    <a class="cds--side-nav__link active" href="rules.html"><i class="icon">✔</i> Règles Métier</a>
+    <a class="cds--side-nav__link" href="index.html" data-en="<i class=&quot;icon&quot;>⊞</i> Overview"><i class="icon">⊞</i> Vue d'ensemble</a>
+    <a class="cds--side-nav__link" href="functional.html" data-en="<i class=&quot;icon&quot;>⬡</i> Functional Architecture"><i class="icon">⬡</i> Architecture Fonctionnelle</a>
+    <a class="cds--side-nav__link" href="technical.html" data-en="<i class=&quot;icon&quot;>⚙</i> Technical Architecture"><i class="icon">⚙</i> Architecture Technique</a>
+    <a class="cds--side-nav__link" href="sequences.html" data-en="<i class=&quot;icon&quot;>↔</i> Sequence Diagrams"><i class="icon">↔</i> Diagrammes de Séquence</a>
+    <a class="cds--side-nav__link active" href="rules.html" data-en="<i class=&quot;icon&quot;>✔</i> Business Rules"><i class="icon">✔</i> Règles Métier</a>
   </nav>
 
   <main class="cds--content">
     <nav class="cds--breadcrumb">
       <a href="index.html">Lab 03</a>
       <span class="sep">/</span>
-      <span class="current">Règles Métier</span>
+      <span class="current" data-en="Business Rules">Règles Métier</span>
     </nav>
 
-    <h1>Règles Métier</h1>
-    <p class="page-lead">
+    <h1 data-en="Business Rules">Règles Métier</h1>
+    <p class="page-lead" data-en="Catalog of the 12 Application Rules defining validation, transaction, persistence, and account management constraints in Banking JPA Application - Lab 03.">
       Catalogue des 12 règles applicatives définissant les contraintes de validation, de transaction,
       de persistance et de gestion des comptes dans Banking JPA Application — Lab 03.
     </p>
@@ -41,7 +47,7 @@
     <!-- Légende -->
     <div class="cds--inline-notification" role="note">
       <span>ℹ</span>
-      <div>
+      <div data-en="<strong>Priority Convention:</strong> &amp;nbsp; <span style=&quot;color:var(--cds-support-error);font-weight:600;&quot;>● CRITIQUE</span> — blocking, throws an immediate error &amp;nbsp;|&amp;nbsp; <span style=&quot;color:#8c4f00;font-weight:600;&quot;>● WARNING</span> — defensive behavior &amp;nbsp;|&amp;nbsp; <span style=&quot;color:var(--cds-support-success);font-weight:600;&quot;>● INFO</span> — design rule">
         <strong>Convention de priorité :</strong> &nbsp;
         <span style="color:var(--cds-support-error);font-weight:600;">● CRITIQUE</span> — bloquant, lève une erreur immédiate &nbsp;|&nbsp;
         <span style="color:#8c4f00;font-weight:600;">● AVERTISSEMENT</span> — comportement défensif &nbsp;|&nbsp;
@@ -57,13 +63,13 @@
         <span>R1</span>
         <span class="cds--tag cds--tag--red">CRITIQUE</span>
       </div>
-      <div class="rule-title">Nom du client obligatoire</div>
-      <div class="rule-desc">
+      <div class="rule-title" data-en="Client name required">Nom du client obligatoire</div>
+      <div class="rule-desc" data-en="The field <code>name</code> cannot be null or empty when creating or updating a client. Validation is performed on the server side before any persistence. On failure, the request returns HTTP&amp;nbsp;400 Bad Request.">
         Le champ <code>name</code> ne peut pas être nul ni vide lors de la création ou de la mise à jour
         d'un client. La validation est effectuée côté serveur avant toute persistance.
         En cas d'échec, la requête retourne HTTP&nbsp;400 Bad Request.
       </div>
-      <p style="margin-top:.5rem;margin-bottom:0;font-size:var(--cds-label-01);color:var(--cds-text-placeholder);">
+      <p style="margin-top:.5rem;margin-bottom:0;font-size:var(--cds-label-01);color:var(--cds-text-placeholder);" data-en="Source: <code>ClientController.createClient()</code>">
         Source : <code>ClientController.createClient()</code>
       </p>
     </div>
@@ -74,64 +80,64 @@
         <span>R2</span>
         <span class="cds--tag cds--tag--red">CRITIQUE</span>
       </div>
-      <div class="rule-title">Email du client obligatoire</div>
-      <div class="rule-desc">
+      <div class="rule-title" data-en="Client's email is required">Email du client obligatoire</div>
+      <div class="rule-desc" data-en="The field <code>email</code> cannot be null or empty when creating or updating a client. The presence of a valid email is a precondition for the entity to persist. On failure, return HTTP&amp;nbsp;400 Bad Request.">
         Le champ <code>email</code> ne peut pas être nul ni vide lors de la création ou de la mise à jour
         d'un client. La présence d'un email valide est une précondition à la persistance de l'entité.
         En cas d'échec, retourne HTTP&nbsp;400 Bad Request.
       </div>
-      <p style="margin-top:.5rem;margin-bottom:0;font-size:var(--cds-label-01);color:var(--cds-text-placeholder);">
+      <p style="margin-top:.5rem;margin-bottom:0;font-size:var(--cds-label-01);color:var(--cds-text-placeholder);" data-en="Source: <code>ClientController.validateUpdateInput()</code>">
         Source : <code>ClientController.validateUpdateInput()</code>
       </p>
     </div>
 
     <!-- ── R3 ── -->
     <div class="rule-card">
-      <div class="rule-id">
+      <div class="rule-id" data-en="<span>R3</span> <span class=&quot;cds--tag cds--tag--blue&quot;>Info</span>">
         <span>R3</span>
         <span class="cds--tag cds--tag--blue">INFO</span>
       </div>
-      <div class="rule-title">Identifiant numérique requis pour l'accès individuel</div>
-      <div class="rule-desc">
+      <div class="rule-title" data-en="Numeric identifier required for individual access">Identifiant numérique requis pour l'accès individuel</div>
+      <div class="rule-desc" data-en="For any access to an individual client (view, edit, delete), the parameter <code>id</code> must be a valid integer. A non-numeric identifier returns HTTP&amp;nbsp;400. An unavailable identifier in the database returns HTTP&amp;nbsp;404 Not Found.">
         Pour tout accès à un client individuel (consultation, modification, suppression), le paramètre
         <code>id</code> doit être un entier valide. Un identifiant non numérique retourne HTTP&nbsp;400.
         Un identifiant introuvable en base retourne HTTP&nbsp;404 Not Found.
       </div>
-      <p style="margin-top:.5rem;margin-bottom:0;font-size:var(--cds-label-01);color:var(--cds-text-placeholder);">
+      <p style="margin-top:.5rem;margin-bottom:0;font-size:var(--cds-label-01);color:var(--cds-text-placeholder);" data-en="Source: <code>ClientController</code> — parsing of parameter <code>id</code>">
         Source : <code>ClientController</code> — parsing du paramètre <code>id</code>
       </p>
     </div>
 
     <!-- ── R4 ── -->
     <div class="rule-card">
-      <div class="rule-id">
+      <div class="rule-id" data-en="<span>R4</span> <span class=&quot;cds--tag cds--tag--blue&quot;>Info</span>">
         <span>R4</span>
         <span class="cds--tag cds--tag--blue">INFO</span>
       </div>
-      <div class="rule-title">Suppression en cascade Client → Comptes</div>
-      <div class="rule-desc">
+      <div class="rule-title" data-en="Cascade Deletion Client → Accounts">Suppression en cascade Client → Comptes</div>
+      <div class="rule-desc" data-en="The deletion of a client automatically results in the deletion of all its bank accounts. This behavior is declared via <code>orphanRemoval=true</code> on the JPA side relationship <code>@OneToMany</code>, and reinforced by the SQL constraint <code>ON DELETE CASCADE</code> defined in Flyway V2.">
         La suppression d'un client entraîne automatiquement la suppression de tous ses comptes bancaires.
         Ce comportement est déclaré via <code>orphanRemoval=true</code> sur la relation <code>@OneToMany</code>
         côté JPA, et renforcé par la contrainte SQL <code>ON DELETE CASCADE</code> définie en V2 de Flyway.
       </div>
-      <p style="margin-top:.5rem;margin-bottom:0;font-size:var(--cds-label-01);color:var(--cds-text-placeholder);">
+      <p style="margin-top:.5rem;margin-bottom:0;font-size:var(--cds-label-01);color:var(--cds-text-placeholder);" data-en="Source: <code>Client @OneToMany(cascade=CascadeType.ALL, orphanRemoval=true)</code>">
         Source : <code>Client @OneToMany(cascade=CascadeType.ALL, orphanRemoval=true)</code>
       </p>
     </div>
 
     <!-- ── R5 ── -->
     <div class="rule-card warning">
-      <div class="rule-id">
+      <div class="rule-id" data-en="<span>R5</span> <span class=&quot;cds--tag cds--tag--warm&quot;>WARNING</span>">
         <span>R5</span>
         <span class="cds--tag cds--tag--warm">AVERTISSEMENT</span>
       </div>
-      <div class="rule-title">Montant de transaction limité à 10 000 € (configurable)</div>
-      <div class="rule-desc">
+      <div class="rule-title" data-en="Transaction amount limited to 10,000 € (configurable)">Montant de transaction limité à 10 000 € (configurable)</div>
+      <div class="rule-desc" data-en="All transaction amounts submitted to <code>/validate-transaction</code> are compared to the threshold defined by the JNDI entry <code>app/maxTransactionAmount</code> (default value: <strong>10,000</strong>). This threshold is externalized and can be modified without recompilation.">
         Tout montant de transaction soumis à <code>/validate-transaction</code> est comparé au seuil
         défini par l'entrée JNDI <code>app/maxTransactionAmount</code> (valeur par défaut : <strong>10 000</strong>).
         Ce seuil est externalisé et modifiable sans recompilation.
       </div>
-      <p style="margin-top:.5rem;margin-bottom:0;font-size:var(--cds-label-01);color:var(--cds-text-placeholder);">
+      <p style="margin-top:.5rem;margin-bottom:0;font-size:var(--cds-label-01);color:var(--cds-text-placeholder);" data-en="Source: <code>JndiConfigService</code>, <code>TransactionValidatorServlet</code>">
         Source : <code>JndiConfigService</code>, <code>TransactionValidatorServlet</code>
       </p>
     </div>
@@ -142,115 +148,115 @@
         <span>R6</span>
         <span class="cds--tag cds--tag--red">CRITIQUE</span>
       </div>
-      <div class="rule-title">Dépôt strictement positif</div>
-      <div class="rule-desc">
+      <div class="rule-title" data-en="Strictly Positive Deposit">Dépôt strictement positif</div>
+      <div class="rule-desc" data-en="The method <code>Account.deposit(amount)</code> requires an amount <em> strictly greater than zero </em>. A null or negative amount raises an <code>IllegalArgumentException</code> and is not persisted.">
         La méthode <code>Account.deposit(amount)</code> exige un montant <em>strictement supérieur à zéro</em>.
         Un montant nul ou négatif lève une <code>IllegalArgumentException</code> et n'est pas persisté.
       </div>
-      <p style="margin-top:.5rem;margin-bottom:0;font-size:var(--cds-label-01);color:var(--cds-text-placeholder);">
+      <p style="margin-top:.5rem;margin-bottom:0;font-size:var(--cds-label-01);color:var(--cds-text-placeholder);" data-en="Source: <code>Account.deposit(double amount)</code>">
         Source : <code>Account.deposit(double amount)</code>
       </p>
     </div>
 
     <!-- ── R7 ── -->
     <div class="rule-card warning">
-      <div class="rule-id">
+      <div class="rule-id" data-en="<span>R7</span> <span class=&quot;cds--tag cds--tag--warm&quot;>WARNING</span>">
         <span>R7</span>
         <span class="cds--tag cds--tag--warm">AVERTISSEMENT</span>
       </div>
-      <div class="rule-title">Retrait conditionné au solde suffisant</div>
-      <div class="rule-desc">
+      <div class="rule-title" data-en="Withdrawal Conditional to Sufficient Balance">Retrait conditionné au solde suffisant</div>
+      <div class="rule-desc" data-en="The method <code>Account.withdraw(amount)</code> checks that the current balance is greater than or equal to the amount requested before performing the debit. If the balance is insufficient, the operation is refused.">
         La méthode <code>Account.withdraw(amount)</code> vérifie que le solde courant est supérieur ou égal
         au montant demandé avant d'effectuer le débit. Si le solde est insuffisant, l'opération est refusée.
       </div>
-      <p style="margin-top:.5rem;margin-bottom:0;font-size:var(--cds-label-01);color:var(--cds-text-placeholder);">
+      <p style="margin-top:.5rem;margin-bottom:0;font-size:var(--cds-label-01);color:var(--cds-text-placeholder);" data-en="Source: <code>Account.withdraw(double amount)</code>">
         Source : <code>Account.withdraw(double amount)</code>
       </p>
     </div>
 
     <!-- ── R8 ── -->
     <div class="rule-card success">
-      <div class="rule-id">
+      <div class="rule-id" data-en="<span>R8</span> <span class=&quot;cds--tag cds--tag--green&quot;>Info</span>">
         <span>R8</span>
         <span class="cds--tag cds--tag--green">INFO</span>
       </div>
       <div class="rule-title">Pattern PRG — Post/Redirect/Get</div>
-      <div class="rule-desc">
+      <div class="rule-desc" data-en="All POST operations (creation, modification, deletion) end with an HTTP&amp;nbsp;302 redirect to a GET resource. This pattern avoids multiple form submissions when the user reloads the page.">
         Toutes les opérations POST (création, modification, suppression) se terminent par une redirection
         HTTP&nbsp;302 vers une ressource GET. Ce pattern évite la soumission multiple de formulaires lors
         du rechargement de la page par l'utilisateur.
       </div>
-      <p style="margin-top:.5rem;margin-bottom:0;font-size:var(--cds-label-01);color:var(--cds-text-placeholder);">
+      <p style="margin-top:.5rem;margin-bottom:0;font-size:var(--cds-label-01);color:var(--cds-text-placeholder);" data-en="Source: <code>ClientController</code> — <code>response.sendRedirect(&quot;/clients&quot;)</code>">
         Source : <code>ClientController</code> — <code>response.sendRedirect("/clients")</code>
       </p>
     </div>
 
     <!-- ── R9 ── -->
     <div class="rule-card">
-      <div class="rule-id">
+      <div class="rule-id" data-en="<span>R9</span> <span class=&quot;cds--tag cds--tag--purple&quot;>Info</span>">
         <span>R9</span>
         <span class="cds--tag cds--tag--purple">INFO</span>
       </div>
-      <div class="rule-title">Gestion manuelle des transactions RESOURCE_LOCAL</div>
-      <div class="rule-desc">
+      <div class="rule-title" data-en="Manual transaction management RESOURCE_LOCAL">Gestion manuelle des transactions RESOURCE_LOCAL</div>
+      <div class="rule-desc" data-en="The persistence unit <code>bankingPU</code> is configured in mode <code>RESOURCE_LOCAL</code>. All write operations must explicitly call <code>em.getTransaction().begin()</code>, <code>commit()</code>, and, on error, <code>rollback()</code>. There is no container-managed transaction (CMT).">
         L'unité de persistance <code>bankingPU</code> est configurée en mode <code>RESOURCE_LOCAL</code>.
         Toutes les opérations d'écriture doivent explicitement appeler
         <code>em.getTransaction().begin()</code>, <code>commit()</code> et, en cas d'erreur,
         <code>rollback()</code>. Il n'y a pas de transaction container-managed (CMT).
       </div>
-      <p style="margin-top:.5rem;margin-bottom:0;font-size:var(--cds-label-01);color:var(--cds-text-placeholder);">
+      <p style="margin-top:.5rem;margin-bottom:0;font-size:var(--cds-label-01);color:var(--cds-text-placeholder);" data-en="Source: <code>ClientService</code> — management begin/commit/rollback">
         Source : <code>ClientService</code> — gestion begin/commit/rollback
       </p>
     </div>
 
     <!-- ── R10 ── -->
     <div class="rule-card success">
-      <div class="rule-id">
+      <div class="rule-id" data-en="<span>R10</span> <span class=&quot;cds--tag cds--tag--green&quot;>Info</span>">
         <span>R10</span>
         <span class="cds--tag cds--tag--green">INFO</span>
       </div>
-      <div class="rule-title">Migrations Flyway automatiques au démarrage</div>
-      <div class="rule-desc">
+      <div class="rule-title" data-en="Automatic Flyway Migrations on Startup">Migrations Flyway automatiques au démarrage</div>
+      <div class="rule-desc" data-en="The <code>DatabaseMigrationStartup</code> listener automatically executes Flyway migrations when initializing the <code>ServletContext</code>. The <code>baselineOnMigrate=true</code> option allows migration on an existing database without a Flyway history.">
         Le listener <code>DatabaseMigrationStartup</code> exécute automatiquement les migrations Flyway
         lors de l'initialisation du <code>ServletContext</code>. L'option <code>baselineOnMigrate=true</code>
         autorise la migration sur une base de données existante sans historique Flyway.
       </div>
-      <p style="margin-top:.5rem;margin-bottom:0;font-size:var(--cds-label-01);color:var(--cds-text-placeholder);">
+      <p style="margin-top:.5rem;margin-bottom:0;font-size:var(--cds-label-01);color:var(--cds-text-placeholder);" data-en="Source: <code>DatabaseMigrationStartup</code> (<code>@WebListener ServletContextListener</code>)">
         Source : <code>DatabaseMigrationStartup</code> (<code>@WebListener ServletContextListener</code>)
       </p>
     </div>
 
     <!-- ── R11 ── -->
     <div class="rule-card success">
-      <div class="rule-id">
+      <div class="rule-id" data-en="<span>R11</span> <span class=&quot;cds--tag cds--tag--green&quot;>Info</span>">
         <span>R11</span>
         <span class="cds--tag cds--tag--green">INFO</span>
       </div>
-      <div class="rule-title">Suppression SQL en cascade (ON DELETE CASCADE)</div>
-      <div class="rule-desc">
+      <div class="rule-title" data-en="SQL Cascade Deletion (ON DELETE CASCADE)">Suppression SQL en cascade (ON DELETE CASCADE)</div>
+      <div class="rule-desc" data-en="The SQL constraint <code>ON DELETE CASCADE</code> is defined on the foreign key <code>accounts.client_id</code> in the Flyway script <code>V2__create_accounts.sql</code>. Guarantees database-level referential integrity, independent of JPA behavior.">
         La contrainte SQL <code>ON DELETE CASCADE</code> est définie sur la clé étrangère
         <code>accounts.client_id</code> dans le script Flyway <code>V2__create_accounts.sql</code>.
         Garantit l'intégrité référentielle au niveau base de données, indépendamment du comportement JPA.
       </div>
-      <p style="margin-top:.5rem;margin-bottom:0;font-size:var(--cds-label-01);color:var(--cds-text-placeholder);">
+      <p style="margin-top:.5rem;margin-bottom:0;font-size:var(--cds-label-01);color:var(--cds-text-placeholder);" data-en="Source: migration <code>V2__create_accounts.sql</code>">
         Source : migration <code>V2__create_accounts.sql</code>
       </p>
     </div>
 
     <!-- ── R12 ── -->
     <div class="rule-card">
-      <div class="rule-id">
+      <div class="rule-id" data-en="<span>R12</span> <span class=&quot;cds--tag cds--tag--teal&quot;>Info</span>">
         <span>R12</span>
         <span class="cds--tag cds--tag--teal">INFO</span>
       </div>
-      <div class="rule-title">Négociation de contenu HTML / JSON</div>
-      <div class="rule-desc">
+      <div class="rule-title" data-en="Content Negotiation HTML / JSON">Négociation de contenu HTML / JSON</div>
+      <div class="rule-desc" data-en="<code>TransactionValidatorServlet</code> inspects the <code>Accept</code> header of the request to determine the response format. If <code>Accept: application/json</code>, the response is serialized to JSON (<code>{&quot;valid&quot;: true/false, &quot;amount&quot;: X, &quot;max&quot;: Y}</code>). Otherwise, an HTML page is returned.">
         <code>TransactionValidatorServlet</code> inspecte l'en-tête <code>Accept</code> de la requête
         pour déterminer le format de la réponse. Si <code>Accept: application/json</code>, la réponse
         est sérialisée en JSON (<code>{"valid": true/false, "amount": X, "max": Y}</code>).
         Sinon, une page HTML est retournée.
       </div>
-      <p style="margin-top:.5rem;margin-bottom:0;font-size:var(--cds-label-01);color:var(--cds-text-placeholder);">
+      <p style="margin-top:.5rem;margin-bottom:0;font-size:var(--cds-label-01);color:var(--cds-text-placeholder);" data-en="Source: <code>TransactionValidatorServlet</code> — reading <code>request.getHeader(&quot;Accept&quot;)</code>">
         Source : <code>TransactionValidatorServlet</code> — lecture de <code>request.getHeader("Accept")</code>
       </p>
     </div>
@@ -258,87 +264,87 @@
     <hr class="cds--divider"/>
 
     <!-- Tableau récapitulatif -->
-    <h2>Récapitulatif</h2>
+    <h2 data-en="Summary">Récapitulatif</h2>
     <div class="cds--data-table-container">
       <table class="cds--data-table">
         <thead>
           <tr>
-            <th>Règle</th>
-            <th>Libellé court</th>
-            <th>Priorité</th>
-            <th>Source principale</th>
+            <th data-en="Rule">Règle</th>
+            <th data-en="Short Description">Libellé court</th>
+            <th data-en="Priority">Priorité</th>
+            <th data-en="Primary Source">Source principale</th>
           </tr>
         </thead>
         <tbody>
           <tr>
             <td>R1</td>
-            <td>Nom client obligatoire</td>
-            <td><span class="cds--tag cds--tag--red">Critique</span></td>
+            <td data-en="Client name required">Nom client obligatoire</td>
+            <td data-en="<span class=&quot;cds--tag cds--tag--red&quot;>Review</span>"><span class="cds--tag cds--tag--red">Critique</span></td>
             <td><code>ClientController.createClient()</code></td>
           </tr>
           <tr>
             <td>R2</td>
-            <td>Email client obligatoire</td>
-            <td><span class="cds--tag cds--tag--red">Critique</span></td>
+            <td data-en="Email client required">Email client obligatoire</td>
+            <td data-en="<span class=&quot;cds--tag cds--tag--red&quot;>Review</span>"><span class="cds--tag cds--tag--red">Critique</span></td>
             <td><code>ClientController.validateUpdateInput()</code></td>
           </tr>
           <tr>
             <td>R3</td>
-            <td>ID numérique requis — 400/404</td>
+            <td data-en="Numeric ID required — 400/404">ID numérique requis — 400/404</td>
             <td><span class="cds--tag cds--tag--blue">Info</span></td>
             <td><code>ClientController</code></td>
           </tr>
           <tr>
             <td>R4</td>
-            <td>Cascade delete Client → Comptes</td>
+            <td data-en="Cascade delete Client → Accounts">Cascade delete Client → Comptes</td>
             <td><span class="cds--tag cds--tag--blue">Info</span></td>
             <td><code>Client @OneToMany orphanRemoval</code></td>
           </tr>
           <tr>
             <td>R5</td>
-            <td>Montant ≤ 10 000 € (JNDI)</td>
-            <td><span class="cds--tag cds--tag--warm">Avertissement</span></td>
+            <td data-en="Amount ≤ 10 000 € (JNDI)">Montant ≤ 10 000 € (JNDI)</td>
+            <td data-en="<span class=&quot;cds--tag cds--tag--warm&quot;>Warning</span>"><span class="cds--tag cds--tag--warm">Avertissement</span></td>
             <td><code>JndiConfigService</code>, <code>TransactionValidatorServlet</code></td>
           </tr>
           <tr>
             <td>R6</td>
-            <td>Dépôt strictement positif</td>
-            <td><span class="cds--tag cds--tag--red">Critique</span></td>
+            <td data-en="Strictly Positive Deposit">Dépôt strictement positif</td>
+            <td data-en="<span class=&quot;cds--tag cds--tag--red&quot;>Review</span>"><span class="cds--tag cds--tag--red">Critique</span></td>
             <td><code>Account.deposit()</code></td>
           </tr>
           <tr>
             <td>R7</td>
-            <td>Retrait si solde suffisant</td>
-            <td><span class="cds--tag cds--tag--warm">Avertissement</span></td>
+            <td data-en="Withdraw if sufficient balance">Retrait si solde suffisant</td>
+            <td data-en="<span class=&quot;cds--tag cds--tag--warm&quot;>Warning</span>"><span class="cds--tag cds--tag--warm">Avertissement</span></td>
             <td><code>Account.withdraw()</code></td>
           </tr>
           <tr>
             <td>R8</td>
-            <td>Pattern PRG sur les POST</td>
+            <td data-en="PRG Pattern on POST">Pattern PRG sur les POST</td>
             <td><span class="cds--tag cds--tag--green">Info</span></td>
             <td><code>ClientController.sendRedirect()</code></td>
           </tr>
           <tr>
             <td>R9</td>
-            <td>Transactions RESOURCE_LOCAL explicites</td>
+            <td data-en="RESOURCE_LOCAL Transactions Explicit">Transactions RESOURCE_LOCAL explicites</td>
             <td><span class="cds--tag cds--tag--purple">Info</span></td>
             <td><code>ClientService</code> begin/commit/rollback</td>
           </tr>
           <tr>
             <td>R10</td>
-            <td>Migrations Flyway au démarrage</td>
+            <td data-en="Flyway Migrations on Startup">Migrations Flyway au démarrage</td>
             <td><span class="cds--tag cds--tag--green">Info</span></td>
             <td><code>DatabaseMigrationStartup @WebListener</code></td>
           </tr>
           <tr>
             <td>R11</td>
-            <td>ON DELETE CASCADE en SQL</td>
+            <td data-en="ON DELETE CASCADE in SQL">ON DELETE CASCADE en SQL</td>
             <td><span class="cds--tag cds--tag--green">Info</span></td>
             <td><code>V2__create_accounts.sql</code></td>
           </tr>
           <tr>
             <td>R12</td>
-            <td>Négociation de contenu HTML / JSON</td>
+            <td data-en="Content Negotiation HTML / JSON">Négociation de contenu HTML / JSON</td>
             <td><span class="cds--tag cds--tag--teal">Info</span></td>
             <td><code>TransactionValidatorServlet</code></td>
           </tr>
@@ -353,5 +359,6 @@
 <footer class="cds--footer">
   Banking JPA Application — Lab 03 &nbsp;·&nbsp; Jakarta EE 10 / Open Liberty 23 &nbsp;·&nbsp; © 2025 Olivier Planson
 </footer>
+<script src="assets/lang-toggle.js"></script>
 </body>
 </html>

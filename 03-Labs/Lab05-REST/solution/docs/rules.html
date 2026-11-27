@@ -4,8 +4,9 @@
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Banking REST App — Lab 05 — Règles Métier</title>
+  <title data-en="Banking REST App - Lab 05 - Business Rules">Banking REST App — Lab 05 — Règles Métier</title>
   <link rel="stylesheet" href="assets/carbon.css"/>
+  <link rel="stylesheet" href="assets/lang-toggle.css"/>
 </head>
 <body>
 
@@ -13,47 +14,52 @@
   <a class="cds--header__name" href="index.html">🏦 Banking REST Application<span>Lab 05</span></a>
   <span class="cds--header__divider">|</span>
   <span style="font-size:.8125rem;color:#c6c6c6;">Jakarta EE 10 · JAX-RS 3.1 · MicroProfile 6.0 · Open Liberty 23</span>
+  <div class="lang-toggle" id="lang-toggle" role="group" aria-label="Language / Langue">
+    <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+    <span class="sep">|</span>
+    <button type="button" data-set-lang="fr" aria-pressed="true" class="active">FR</button>
+  </div>
 </header>
 
 <div class="cds--shell">
   <nav class="cds--side-nav" aria-label="Navigation">
     <p class="cds--side-nav__section-title">Documentation</p>
-    <a class="cds--side-nav__link" href="index.html"><i class="icon">🏠</i>Vue d'ensemble</a>
-    <a class="cds--side-nav__link" href="functional.html"><i class="icon">⚙️</i>Architecture Fonctionnelle</a>
-    <a class="cds--side-nav__link" href="technical.html"><i class="icon">🔧</i>Architecture Technique</a>
-    <a class="cds--side-nav__link" href="sequences.html"><i class="icon">🔄</i>Diagrammes de Séquences</a>
-    <a class="cds--side-nav__link active" href="rules.html"><i class="icon">📋</i>Règles Métier</a>
+    <a class="cds--side-nav__link" href="index.html" data-en="<i class=&quot;icon&quot;>🏠</i>Overview"><i class="icon">🏠</i>Vue d'ensemble</a>
+    <a class="cds--side-nav__link" href="functional.html" data-en="<i class=&quot;icon&quot;>⚙️</i>Functional Architecture"><i class="icon">⚙️</i>Architecture Fonctionnelle</a>
+    <a class="cds--side-nav__link" href="technical.html" data-en="<i class=&quot;icon&quot;>🔧</i>Technical Architecture"><i class="icon">🔧</i>Architecture Technique</a>
+    <a class="cds--side-nav__link" href="sequences.html" data-en="<i class=&quot;icon&quot;>🔄</i>Sequence Diagrams"><i class="icon">🔄</i>Diagrammes de Séquences</a>
+    <a class="cds--side-nav__link active" href="rules.html" data-en="<i class=&quot;icon&quot;>📋</i>Business Rules"><i class="icon">📋</i>Règles Métier</a>
   </nav>
 
   <main class="cds--content">
     <nav class="cds--breadcrumb">
-      <a href="index.html">Accueil</a>
+      <a href="index.html" data-en="Home">Accueil</a>
       <span class="sep">/</span>
-      <span class="current">Règles Métier</span>
+      <span class="current" data-en="Business Rules">Règles Métier</span>
     </nav>
 
-    <h1>Règles Métier</h1>
-    <p class="page-lead">
+    <h1 data-en="Business Rules">Règles Métier</h1>
+    <p class="page-lead" data-en="12 rules of validation, integrity, audit, and error handling. The rules <span class=&quot;cds--tag cds--tag--red&quot;>Reviews</span> Trigger an HTTP 400/404 error if violated.">
       12 règles de validation, d'intégrité, d'audit et de gestion des erreurs.
       Les règles <span class="cds--tag cds--tag--red">critiques</span> déclenchent une erreur HTTP 400/404 si elles sont violées.
     </p>
 
     <div class="cds--inline-notification">
       <span>ℹ️</span>
-      <div>
+      <div data-en="The rules <strong>R1 to R5</strong> are <strong>critical</strong>: their violation blocks the transaction and returns a standardized <code>ErrorResponse</code>. The rules <strong>R6 to R12</strong> govern behavior, audit, and notification policy.">
         Les règles <strong>R1 à R5</strong> sont <strong>critiques</strong> : leur violation bloque la transaction et retourne
         un <code>ErrorResponse</code> standardisé. Les règles <strong>R6 à R12</strong> régissent le comportement,
         l'audit et la politique de notification.
       </div>
     </div>
 
-    <h2>Règles critiques — Validation</h2>
+    <h2 data-en="Critical Rules — Validation">Règles critiques — Validation</h2>
 
     <!-- R1 -->
     <div class="rule-card critical">
       <div class="rule-id">🔴 R1 <span class="cds--tag cds--tag--red">CRITIQUE</span></div>
-      <div class="rule-title">Nom du client — 2 à 100 caractères, obligatoire</div>
-      <div class="rule-desc">
+      <div class="rule-title" data-en="Client Name — 2 to 100 characters, required">Nom du client — 2 à 100 caractères, obligatoire</div>
+      <div class="rule-desc" data-en="The field <code>name</code> of the client is mandatory (<code>@NotNull</code>) and must contain between 2 and 100 characters<code>@Size(min=2, max=100)</code>). A violation triggers a <code>ConstraintViolationException</code> Captured By <code>ConstraintViolationExceptionMapper</code> → HTTP 400 with the list of violations in <code>details[]</code>. <br/><em>Source:</em> entity <code>Client</code>, Bean Validation, <code>ConstraintViolationExceptionMapper</code>.">
         Le champ <code>name</code> du client est obligatoire (<code>@NotNull</code>) et doit contenir entre 2 et 100 caractères (<code>@Size(min=2, max=100)</code>).
         Une violation déclenche un <code>ConstraintViolationException</code> capturé par <code>ConstraintViolationExceptionMapper</code> → HTTP 400 avec la liste des violations dans <code>details[]</code>.
         <br/><em>Source :</em> entité <code>Client</code>, BeanValidation, <code>ConstraintViolationExceptionMapper</code>.
@@ -63,8 +69,8 @@
     <!-- R2 -->
     <div class="rule-card critical">
       <div class="rule-id">🔴 R2 <span class="cds--tag cds--tag--red">CRITIQUE</span></div>
-      <div class="rule-title">Email client — format valide et unique</div>
-      <div class="rule-desc">
+      <div class="rule-title" data-en="Email client — valid and unique format">Email client — format valide et unique</div>
+      <div class="rule-desc" data-en="The field <code>email</code> is required (<code>@NotNull</code>), must adhere to the RFC 5322 format (<code>@Email</code>) and must be unique in the database. A duplicate triggers a <code>ConstraintViolationException</code> or a JPA constraint exception → HTTP 400. <br/><em>Source:</em> <code>@Email</code> on the entity <code>Client</code>, unique constraint PostgreSQL, <code>ConstraintViolationExceptionMapper</code>.">
         Le champ <code>email</code> est obligatoire (<code>@NotNull</code>), doit respecter le format RFC 5322 (<code>@Email</code>) et doit être unique en base de données.
         Un doublon déclenche un <code>ConstraintViolationException</code> ou une exception de contrainte JPA → HTTP 400.
         <br/><em>Source :</em> <code>@Email</code> sur l'entité <code>Client</code>, contrainte UNIQUE PostgreSQL, <code>ConstraintViolationExceptionMapper</code>.
@@ -74,8 +80,8 @@
     <!-- R3 -->
     <div class="rule-card critical">
       <div class="rule-id">🔴 R3 <span class="cds--tag cds--tag--red">CRITIQUE</span></div>
-      <div class="rule-title">Solde de compte — toujours ≥ 0</div>
-      <div class="rule-desc">
+      <div class="rule-title" data-en="Account Balance — always ≥ 0">Solde de compte — toujours ≥ 0</div>
+      <div class="rule-desc" data-en="The balance of an account can never become negative. The constraint <code>@DecimalMin(&quot;0.0&quot;)</code> is applied both at the entity level <code>Account</code> and programmatically in the method <code>Account.withdraw(amount)</code>. <br/><em>Source: </em> <code>@DecimalMin(&quot;0.0&quot;)</code> on <code>Account.balance</code>, method <code>withdraw()</code>.">
         Le solde d'un compte ne peut jamais devenir négatif. La contrainte <code>@DecimalMin("0.0")</code> est appliquée à la fois au niveau de l'entité <code>Account</code>
         et de façon programmatique dans la méthode <code>Account.withdraw(amount)</code>.
         <br/><em>Source :</em> <code>@DecimalMin("0.0")</code> sur <code>Account.balance</code>, méthode <code>withdraw()</code>.
@@ -85,8 +91,8 @@
     <!-- R4 -->
     <div class="rule-card critical">
       <div class="rule-id">🔴 R4 <span class="cds--tag cds--tag--red">CRITIQUE</span></div>
-      <div class="rule-title">Retrait — fonds suffisants obligatoires</div>
-      <div class="rule-desc">
+      <div class="rule-title" data-en="Withdrawal — sufficient funds required">Retrait — fonds suffisants obligatoires</div>
+      <div class="rule-desc" data-en="A withdrawal (<code>WITHDRAWAL</code>) can only be executed if the account balance is greater than or equal to the requested amount. If <code>balance &amp;lt; amount</code>, an <code>IllegalArgumentException(&quot;Fonds insuffisants&quot;)</code> is thrown in <code>AccountService.withdraw()</code>, caught by <code>IllegalArgumentExceptionMapper</code> → HTTP 400. <br/><em>Source: </em>, <code>AccountService.withdraw()</code>, <code>Account.withdraw()</code>, <code>IllegalArgumentExceptionMapper</code>.">
         Un retrait (<code>WITHDRAWAL</code>) ne peut être exécuté que si le solde du compte est supérieur ou égal au montant demandé.
         Si <code>balance &lt; amount</code>, une <code>IllegalArgumentException("Fonds insuffisants")</code> est levée dans <code>AccountService.withdraw()</code>,
         interceptée par <code>IllegalArgumentExceptionMapper</code> → HTTP 400.
@@ -97,8 +103,8 @@
     <!-- R5 -->
     <div class="rule-card critical">
       <div class="rule-id">🔴 R5 <span class="cds--tag cds--tag--red">CRITIQUE</span></div>
-      <div class="rule-title">Virement — les deux comptes doivent exister et les fonds être suffisants</div>
-      <div class="rule-desc">
+      <div class="rule-title" data-en="Transfer - both accounts must exist and have sufficient funds">Virement — les deux comptes doivent exister et les fonds être suffisants</div>
+      <div class="rule-desc" data-en="A transfer (<code>TRANSFER_OUT</code> / <code>TRANSFER_IN</code>) requires: (1) the source account <em> and the destination account </em> to exist in the database; (2) the source account to have sufficient funds. The absence of one of the accounts triggers a <code>NotFoundException</code> → HTTP 404. Lack of funds triggers <code>IllegalArgumentException</code> → HTTP 400. <br/><em>Source: </em>, <code>AccountService.transfer(fromId, toId, amount)</code>, <code>NotFoundExceptionMapper</code>, <code>IllegalArgumentExceptionMapper</code>.">
         Un virement (<code>TRANSFER_OUT</code> / <code>TRANSFER_IN</code>) requiert :
         (1) que le compte source <em>et</em> le compte destination existent en base ;
         (2) que le compte source ait un solde suffisant.
@@ -108,13 +114,13 @@
       </div>
     </div>
 
-    <h2>Règles standard — Contraintes d'intégrité</h2>
+    <h2 data-en="Standard Rules — Integrity Constraints">Règles standard — Contraintes d'intégrité</h2>
 
     <!-- R6 -->
     <div class="rule-card">
       <div class="rule-id">🔵 R6</div>
-      <div class="rule-title">Numéro de compte — 5 à 34 caractères, unique</div>
-      <div class="rule-desc">
+      <div class="rule-title" data-en="Account Number — 5 to 34 characters, unique">Numéro de compte — 5 à 34 caractères, unique</div>
+      <div class="rule-desc" data-en="The field <code>accountNumber</code> must contain between 5 and 34 characters (<code>@Size(min=5, max=34)</code>) and be unique in the database. Compatible with IBAN formats (max 34 characters). <br/><em>Source: </em> <code>@Size</code> on <code>Account.accountNumber</code>, UNIQUE PostgreSQL constraint.">
         Le champ <code>accountNumber</code> doit contenir entre 5 et 34 caractères (<code>@Size(min=5, max=34)</code>) et être unique en base de données.
         Compatible avec les formats IBAN (max 34 caractères).
         <br/><em>Source :</em> <code>@Size</code> sur <code>Account.accountNumber</code>, contrainte UNIQUE PostgreSQL.
@@ -124,21 +130,21 @@
     <!-- R7 -->
     <div class="rule-card">
       <div class="rule-id">🔵 R7</div>
-      <div class="rule-title">Montant des opérations — strictement positif</div>
-      <div class="rule-desc">
+      <div class="rule-title" data-en="Amount of Transactions — strictly positive">Montant des opérations — strictement positif</div>
+      <div class="rule-desc" data-en="Any deposit, withdrawal, or transfer amount must be strictly greater than zero (<code>@DecimalMin(&quot;0.01&quot;)</code>). An amount of 0 or less is rejected with HTTP 400 via BeanValidation or an explicit check in the service. <br/><em>Source: </em> Transaction DTO, <code>@DecimalMin(&quot;0.01&quot;)</code>, <code>ConstraintViolationExceptionMapper</code>.">
         Tout montant de dépôt, retrait ou virement doit être strictement supérieur à zéro (<code>@DecimalMin("0.01")</code>).
         Un montant à 0 ou négatif est rejeté avec HTTP 400 via la validation BeanValidation ou une vérification explicite dans le service.
         <br/><em>Source :</em> DTO de transaction, <code>@DecimalMin("0.01")</code>, <code>ConstraintViolationExceptionMapper</code>.
       </div>
     </div>
 
-    <h2>Règles standard — Audit et traçabilité</h2>
+    <h2 data-en="Standard Rules — Audit and Traceability">Règles standard — Audit et traçabilité</h2>
 
     <!-- R8 -->
     <div class="rule-card success">
       <div class="rule-id">🟢 R8</div>
-      <div class="rule-title">Audit trail automatique — balanceBefore / balanceAfter</div>
-      <div class="rule-desc">
+      <div class="rule-title" data-en="Automatic audit trail — balanceBefore / balanceAfter">Audit trail automatique — balanceBefore / balanceAfter</div>
+      <div class="rule-desc" data-en="Each operation on an account (<code>DEPOSIT</code>, <code>WITHDRAWAL</code>, <code>TRANSFER_OUT</code>, <code>TRANSFER_IN</code>) automatically creates a record <code>Transaction</code> with the fields <code>balanceBefore</code> and <code>balanceAfter</code>. This record is immutable and readable via <code>TransactionResource</code>. <br/><em>Source:</em> <code>AccountService</code>, entity <code>Transaction</code>, <code>@Entity</code> persisted by <code>em.persist()</code>.">
         Chaque opération sur un compte (<code>DEPOSIT</code>, <code>WITHDRAWAL</code>, <code>TRANSFER_OUT</code>, <code>TRANSFER_IN</code>) crée automatiquement un enregistrement <code>Transaction</code>
         avec les champs <code>balanceBefore</code> et <code>balanceAfter</code>. Cet enregistrement est immuable et consultable via <code>TransactionResource</code>.
         <br/><em>Source :</em> <code>AccountService</code>, entité <code>Transaction</code>, <code>@Entity</code> persistée par <code>em.persist()</code>.
@@ -148,8 +154,8 @@
     <!-- R9 -->
     <div class="rule-card">
       <div class="rule-id">🔵 R9</div>
-      <div class="rule-title">Notifications — politique Premium vs Standard</div>
-      <div class="rule-desc">
+      <div class="rule-title" data-en="Notifications — Premium vs Standard Policy">Notifications — politique Premium vs Standard</div>
+      <div class="rule-desc" data-en="Clients <code>@Premium</code> receive notifications on all channels (email, SMS, push) for each transaction. Clients <code>@Standard</code> receive only an email, and only if the transaction amount exceeds 1,000 €. CDI qualifiers (<code>@Premium</code>, <code>@Standard</code>) allow Liberty to inject the correct implementation of <code>NotificationService</code>. <br/><em>Source: </em> <code>BankingEventObserver</code>, qualifiers <code>@Premium</code>/<code>@Standard</code>, <code>NotificationService</code>.">
         Les clients <code>@Premium</code> reçoivent une notification sur tous les canaux (email, SMS, push) pour chaque opération.
         Les clients <code>@Standard</code> ne reçoivent qu'un email, et uniquement si le montant de l'opération dépasse 1 000 €.
         Les qualifiers CDI (<code>@Premium</code>, <code>@Standard</code>) permettent à Liberty d'injecter la bonne implémentation de <code>NotificationService</code>.
@@ -157,13 +163,13 @@
       </div>
     </div>
 
-    <h2>Règles standard — Gestion des erreurs et intégrité référentielle</h2>
+    <h2 data-en="Standard Rules - Error Handling and Referential Integrity">Règles standard — Gestion des erreurs et intégrité référentielle</h2>
 
     <!-- R10 -->
     <div class="rule-card">
       <div class="rule-id">🔵 R10</div>
-      <div class="rule-title">Format d'erreur unifié — <code>ErrorResponse</code></div>
-      <div class="rule-desc">
+      <div class="rule-title" data-en="Unified Error Format — <code>ErrorResponse</code>">Format d'erreur unifié — <code>ErrorResponse</code></div>
+      <div class="rule-desc" data-en="All API errors return a JSON object <code>ErrorResponse</code> Structured with the fields <code>status</code>, <code>error</code>, <code>message</code>, <code>timestamp</code> and <code>details[]</code>. No raw Java error message should leak to the client. The 5 <code>ExceptionMapper</code> Ensure full coverage of exceptions. <br/><em>Source:</em> class <code>ErrorResponse</code>, <code>NotFoundExceptionMapper</code>, <code>ConstraintViolationExceptionMapper</code>, <code>GenericExceptionMapper</code>…">
         Toutes les erreurs de l'API retournent un objet JSON <code>ErrorResponse</code> structuré avec les champs <code>status</code>, <code>error</code>, <code>message</code>, <code>timestamp</code> et <code>details[]</code>.
         Aucun message d'erreur Java brut ne doit fuiter vers le client.
         Les 5 <code>ExceptionMapper</code> garantissent la couverture totale des exceptions.
@@ -174,8 +180,8 @@
     <!-- R11 -->
     <div class="rule-card warning">
       <div class="rule-id">🟡 R11</div>
-      <div class="rule-title">Suppression client — cascade sur tous les comptes associés</div>
-      <div class="rule-desc">
+      <div class="rule-title" data-en="Deletion of Client — cascade to all associated accounts">Suppression client — cascade sur tous les comptes associés</div>
+      <div class="rule-desc" data-en="The deletion of a client (<code>DELETE /api/clients/{id}</code>) cascades to all its bank accounts via <code>@OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)</code> on the entity <code>Client</code>. The associated transactions of the deleted accounts are also affected according to the JPA cascade strategy. <br/><em>Source: </em> <code>@OneToMany(orphanRemoval=true)</code> on <code>Client.accounts</code>, EclipseLink.">
         La suppression d'un client (<code>DELETE /api/clients/{id}</code>) entraîne la suppression en cascade de tous ses comptes bancaires
         via <code>@OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)</code> sur l'entité <code>Client</code>.
         Les transactions associées aux comptes supprimés sont également affectées selon la stratégie de cascade JPA.
@@ -186,8 +192,8 @@
     <!-- R12 -->
     <div class="rule-card success">
       <div class="rule-id">🟢 R12</div>
-      <div class="rule-title">Transactions triées par date décroissante</div>
-      <div class="rule-desc">
+      <div class="rule-title" data-en="Sorted Transactions by Date Descending">Transactions triées par date décroissante</div>
+      <div class="rule-desc" data-en="All queries on transactions return results sorted by <code>transactionDate DESC</code> (oldest first). This sort is defined in the <code>NamedQuery</code> JPA of the Entity <code>Transaction</code> and does not depend on the calling code. <br/><em>Source:</em> <code>NamedQuery</code> On <code>Transaction</code> with <code>ORDER BY t.transactionDate DESC</code>.">
         Toutes les requêtes portant sur les transactions retournent les résultats triés par <code>transactionDate DESC</code>
         (les plus récentes en premier). Ce tri est défini dans les <code>NamedQuery</code> JPA de l'entité <code>Transaction</code>
         et ne dépend pas du code appelant.
@@ -198,71 +204,71 @@
     <hr class="cds--divider"/>
 
     <!-- ── Tableau récapitulatif ── -->
-    <h2>Récapitulatif des règles</h2>
+    <h2 data-en="Summary of Rules">Récapitulatif des règles</h2>
     <div class="cds--data-table-container">
       <table class="cds--data-table">
         <thead>
-          <tr><th>ID</th><th>Règle</th><th>Criticité</th><th>Code HTTP si violation</th><th>Source</th></tr>
+          <tr><th>ID</th><th data-en="Rule">Règle</th><th data-en="Criticality">Criticité</th><th data-en="HTTP Code on Violation">Code HTTP si violation</th><th>Source</th></tr>
         </thead>
         <tbody>
           <tr>
-            <td>R1</td><td>Nom client 2-100 chars, obligatoire</td>
-            <td><span class="cds--tag cds--tag--red">Critique</span></td>
+            <td>R1</td><td data-en="Client Name 2-100 chars, required">Nom client 2-100 chars, obligatoire</td>
+            <td data-en="<span class=&quot;cds--tag cds--tag--red&quot;>Review</span>"><span class="cds--tag cds--tag--red">Critique</span></td>
             <td>400</td><td><code>Client @NotNull @Size</code></td>
           </tr>
           <tr>
-            <td>R2</td><td>Email client valide et unique</td>
-            <td><span class="cds--tag cds--tag--red">Critique</span></td>
+            <td>R2</td><td data-en="Valid and unique email client">Email client valide et unique</td>
+            <td data-en="<span class=&quot;cds--tag cds--tag--red&quot;>Review</span>"><span class="cds--tag cds--tag--red">Critique</span></td>
             <td>400</td><td><code>Client @Email</code></td>
           </tr>
           <tr>
-            <td>R3</td><td>Solde compte ≥ 0</td>
-            <td><span class="cds--tag cds--tag--red">Critique</span></td>
+            <td>R3</td><td data-en="Account balance ≥ 0">Solde compte ≥ 0</td>
+            <td data-en="<span class=&quot;cds--tag cds--tag--red&quot;>Review</span>"><span class="cds--tag cds--tag--red">Critique</span></td>
             <td>400</td><td><code>Account @DecimalMin</code></td>
           </tr>
           <tr>
-            <td>R4</td><td>Retrait — fonds suffisants</td>
-            <td><span class="cds--tag cds--tag--red">Critique</span></td>
+            <td>R4</td><td data-en="Withdrawal — sufficient funds">Retrait — fonds suffisants</td>
+            <td data-en="<span class=&quot;cds--tag cds--tag--red&quot;>Review</span>"><span class="cds--tag cds--tag--red">Critique</span></td>
             <td>400</td><td><code>AccountService.withdraw()</code></td>
           </tr>
           <tr>
-            <td>R5</td><td>Virement — comptes existants + fonds suffisants</td>
-            <td><span class="cds--tag cds--tag--red">Critique</span></td>
+            <td>R5</td><td data-en="Transfer — existing accounts + sufficient funds">Virement — comptes existants + fonds suffisants</td>
+            <td data-en="<span class=&quot;cds--tag cds--tag--red&quot;>Review</span>"><span class="cds--tag cds--tag--red">Critique</span></td>
             <td>400 / 404</td><td><code>AccountService.transfer()</code></td>
           </tr>
           <tr>
-            <td>R6</td><td>Numéro de compte 5-34 chars, unique</td>
+            <td>R6</td><td data-en="Account Number 5-34 chars, unique">Numéro de compte 5-34 chars, unique</td>
             <td><span class="cds--tag cds--tag--blue">Standard</span></td>
             <td>400</td><td><code>Account @Size</code></td>
           </tr>
           <tr>
-            <td>R7</td><td>Montant opération &gt; 0</td>
+            <td>R7</td><td data-en="Amount of operation &amp;gt; 0">Montant opération &gt; 0</td>
             <td><span class="cds--tag cds--tag--blue">Standard</span></td>
             <td>400</td><td><code>DTO @DecimalMin("0.01")</code></td>
           </tr>
           <tr>
-            <td>R8</td><td>Audit trail automatique balanceBefore/After</td>
-            <td><span class="cds--tag cds--tag--green">Fonctionnel</span></td>
+            <td>R8</td><td data-en="Automatic audit trail balanceBefore/After">Audit trail automatique balanceBefore/After</td>
+            <td data-en="<span class=&quot;cds--tag cds--tag--green&quot;>Function</span>"><span class="cds--tag cds--tag--green">Fonctionnel</span></td>
             <td>—</td><td><code>AccountService</code> + <code>Transaction</code></td>
           </tr>
           <tr>
-            <td>R9</td><td>Notifications Premium (tous canaux) vs Standard (email &gt;1000€)</td>
+            <td>R9</td><td data-en="Premium Notifications (All Channels) vs Standard (Email &amp;gt;1000€)">Notifications Premium (tous canaux) vs Standard (email &gt;1000€)</td>
             <td><span class="cds--tag cds--tag--blue">Standard</span></td>
             <td>—</td><td><code>@Premium</code>/<code>@Standard</code> CDI</td>
           </tr>
           <tr>
-            <td>R10</td><td>Format ErrorResponse unifié pour toutes les erreurs</td>
+            <td>R10</td><td data-en="Unified ErrorResponse format for all errors">Format ErrorResponse unifié pour toutes les erreurs</td>
             <td><span class="cds--tag cds--tag--blue">Standard</span></td>
             <td>400/404/500</td><td><code>ExceptionMappers ×5</code></td>
           </tr>
           <tr>
-            <td>R11</td><td>DELETE client → cascade delete comptes</td>
-            <td><span class="cds--tag cds--tag--warm">Attention</span></td>
+            <td>R11</td><td data-en="DELETE client → cascade delete accounts">DELETE client → cascade delete comptes</td>
+            <td data-en="<span class=&quot;cds--tag cds--tag--warm&quot;>Caution</span>"><span class="cds--tag cds--tag--warm">Attention</span></td>
             <td>204</td><td><code>@OneToMany orphanRemoval=true</code></td>
           </tr>
           <tr>
-            <td>R12</td><td>Transactions triées DESC par date</td>
-            <td><span class="cds--tag cds--tag--green">Fonctionnel</span></td>
+            <td>R12</td><td data-en="Sorted Transactions DESC by Date">Transactions triées DESC par date</td>
+            <td data-en="<span class=&quot;cds--tag cds--tag--green&quot;>Function</span>"><span class="cds--tag cds--tag--green">Fonctionnel</span></td>
             <td>—</td><td><code>NamedQuery ORDER BY DESC</code></td>
           </tr>
         </tbody>
@@ -270,10 +276,11 @@
     </div>
 
     <hr class="cds--divider"/>
-    <p>Voir aussi <a href="sequences.html">les Diagrammes de Séquences</a> pour visualiser l'application de ces règles dans les flux runtime.</p>
+    <p data-en="See also <a href=&quot;sequences.html&quot;>Sequence Diagrams</a> to visualize these rules in runtime flows.">Voir aussi <a href="sequences.html">les Diagrammes de Séquences</a> pour visualiser l'application de ces règles dans les flux runtime.</p>
   </main>
 </div>
 
-<footer class="cds--footer">Banking REST Application — Lab 05 · Jakarta EE 10 · MicroProfile 6.0 · Open Liberty 23 · © 2025 Olivier Planson</footer>
+<footer class="cds--footer" data-en="Banking REST Application - Lab 05 · Jakarta EE 10 · MicroProfile 6.0 · Open Liberty 23 - © 2025 Olivier Planson">Banking REST Application — Lab 05 · Jakarta EE 10 · MicroProfile 6.0 · Open Liberty 23 · © 2025 Olivier Planson</footer>
+<script src="assets/lang-toggle.js"></script>
 </body>
 </html>

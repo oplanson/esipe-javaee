@@ -4,8 +4,9 @@
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Banking EJB App — Architecture Fonctionnelle</title>
+  <title data-en="Banking EJB App — Functional Architecture">Banking EJB App — Architecture Fonctionnelle</title>
   <link rel="stylesheet" href="assets/carbon.css"/>
+  <link rel="stylesheet" href="assets/lang-toggle.css"/>
 </head>
 <body>
 
@@ -15,43 +16,48 @@
   </a>
   <span class="cds--header__divider">|</span>
   <span style="font-size:.8125rem;color:#c6c6c6;">Jakarta EE 10 · Open Liberty 23 · EJB 4.0</span>
+  <div class="lang-toggle" id="lang-toggle" role="group" aria-label="Language / Langue">
+    <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+    <span class="sep">|</span>
+    <button type="button" data-set-lang="fr" aria-pressed="true" class="active">FR</button>
+  </div>
 </header>
 
 <div class="cds--shell">
   <nav class="cds--side-nav">
     <p class="cds--side-nav__section-title">Documentation</p>
-    <a class="cds--side-nav__link" href="index.html"><i class="icon">⊞</i> Vue d'ensemble</a>
-    <a class="cds--side-nav__link active" href="functional.html"><i class="icon">⬡</i> Architecture Fonctionnelle</a>
-    <a class="cds--side-nav__link" href="technical.html"><i class="icon">⚙</i> Architecture Technique</a>
-    <a class="cds--side-nav__link" href="sequences.html"><i class="icon">⇄</i> Diagrammes de Séquence</a>
-    <a class="cds--side-nav__link" href="rules.html"><i class="icon">§</i> Règles Métier</a>
+    <a class="cds--side-nav__link" href="index.html" data-en="<i class=&quot;icon&quot;>⊞</i> Overview"><i class="icon">⊞</i> Vue d'ensemble</a>
+    <a class="cds--side-nav__link active" href="functional.html" data-en="<i class=&quot;icon&quot;>⬡</i> Functional Architecture"><i class="icon">⬡</i> Architecture Fonctionnelle</a>
+    <a class="cds--side-nav__link" href="technical.html" data-en="<i class=&quot;icon&quot;>⚙</i> Technical Architecture"><i class="icon">⚙</i> Architecture Technique</a>
+    <a class="cds--side-nav__link" href="sequences.html" data-en="<i class=&quot;icon&quot;>⇄</i> Sequence Diagrams"><i class="icon">⇄</i> Diagrammes de Séquence</a>
+    <a class="cds--side-nav__link" href="rules.html" data-en="<i class=&quot;icon&quot;>§</i> Business Rules"><i class="icon">§</i> Règles Métier</a>
   </nav>
 
   <main class="cds--content">
 
     <nav class="cds--breadcrumb">
-      <a href="index.html">Vue d'ensemble</a>
+      <a href="index.html" data-en="Overview">Vue d'ensemble</a>
       <span class="sep">/</span>
-      <span class="current">Architecture Fonctionnelle</span>
+      <span class="current" data-en="Functional Architecture">Architecture Fonctionnelle</span>
     </nav>
 
-    <h1>Architecture Fonctionnelle</h1>
-    <p class="page-lead">
+    <h1 data-en="Functional Architecture">Architecture Fonctionnelle</h1>
+    <p class="page-lead" data-en="Five functional domains organized around Jakarta EE 4.0 EJB types: pooled stateless beans, conversational stateful beans, singletons with startup, asynchronous message listener (MDB), and declarative RBAC security.">
       Cinq domaines fonctionnels organisés autour des types d'EJB Jakarta EE 4.0 :
       beans sans état poolés, bean avec état conversationnel, singletons de démarrage,
       listener de messages asynchrones (MDB) et sécurité déclarative RBAC.
     </p>
 
     <!-- ─── SVG Architecture Diagram ─── -->
-    <h2>Diagramme d'architecture</h2>
+    <h2 data-en="Architecture Diagram">Diagramme d'architecture</h2>
     <div class="arch-box">
       <svg viewBox="0 0 860 420" xmlns="http://www.w3.org/2000/svg"
            style="width:100%;max-width:860px;font-family:'IBM Plex Sans',sans-serif;font-size:11px;">
         <!-- Background zones -->
         <!-- Browser -->
         <rect x="10" y="160" width="110" height="60" rx="3" fill="#d0e2ff" stroke="#0043ce" stroke-width="1.5"/>
-        <text x="65" y="183" text-anchor="middle" font-weight="600" fill="#0043ce">Client HTTP</text>
-        <text x="65" y="198" text-anchor="middle" fill="#0043ce">BASIC Auth</text>
+        <text x="65" y="183" text-anchor="middle" font-weight="600" fill="#0043ce" data-en="HTTP Client">Client HTTP</text>
+        <text x="65" y="198" text-anchor="middle" fill="#0043ce" data-en="Basic Auth">BASIC Auth</text>
         <text x="65" y="212" text-anchor="middle" font-size="9" fill="#0043ce">/banking servlet</text>
 
         <!-- Servlet -->
@@ -71,7 +77,7 @@
         <text x="430" y="90" text-anchor="middle" fill="#0e6027" font-size="9">AccountServiceBean</text>
         <text x="430" y="104" text-anchor="middle" fill="#0e6027" font-size="9">ClientServiceBean</text>
         <text x="430" y="118" text-anchor="middle" fill="#0e6027" font-size="9">CMT · @RolesAllowed</text>
-        <text x="430" y="132" text-anchor="middle" fill="#0e6027" font-size="9">@Version optimiste</text>
+        <text x="430" y="132" text-anchor="middle" fill="#0e6027" font-size="9" data-en="@OptimisticVersion">@Version optimiste</text>
 
         <!-- Stateful -->
         <rect x="530" y="55" width="160" height="90" rx="3" fill="#ffd7d9" stroke="#750e13" stroke-width="1.5"/>
@@ -79,7 +85,7 @@
         <text x="610" y="90" text-anchor="middle" fill="#750e13" font-size="9">TransactionBatchBean</text>
         <text x="610" y="104" text-anchor="middle" fill="#750e13" font-size="9">timeout 30 min</text>
         <text x="610" y="118" text-anchor="middle" fill="#750e13" font-size="9">pendingList</text>
-        <text x="610" y="132" text-anchor="middle" fill="#750e13" font-size="9">@Remove · REQUIRES_NEW</text>
+        <text x="610" y="132" text-anchor="middle" fill="#750e13" font-size="9" data-en="@Remove">@Remove · REQUIRES_NEW</text>
 
         <!-- Singleton -->
         <rect x="350" y="170" width="160" height="100" rx="3" fill="#f5e0c3" stroke="#5d3b1e" stroke-width="1.5"/>
@@ -136,7 +142,7 @@
     </div>
 
     <!-- ─── Domain 1 ─── -->
-    <h2 id="stateless">1 · EJBs Stateless — poolés, sans état</h2>
+    <h2 id="stateless" data-en="1. Stateless EJBs — pooled, stateless">1 · EJBs Stateless — poolés, sans état</h2>
     <div class="tag-stack">
       <span class="cds--tag cds--tag--blue">@Stateless</span>
       <span class="cds--tag cds--tag--green">CMT</span>
@@ -145,38 +151,38 @@
     </div>
 
     <h3>AccountServiceBean</h3>
-    <p>Bean <code>@Stateless</code> géré par CMT. Fournit les opérations financières sur les comptes avec verrouillage optimiste (<code>@Version</code>) pour la gestion de la concurrence.</p>
+    <p data-en="Bean <code>@Stateless</code> managed by CMT. Provides account financial operations with optimistic locking (<code>@Version</code>) for concurrency management.">Bean <code>@Stateless</code> géré par CMT. Fournit les opérations financières sur les comptes avec verrouillage optimiste (<code>@Version</code>) pour la gestion de la concurrence.</p>
     <div class="cds--data-table-container">
       <table class="cds--data-table">
-        <thead><tr><th>Méthode</th><th>Rôles autorisés</th><th>Transaction</th><th>Description</th></tr></thead>
+        <thead><tr><th data-en="Method">Méthode</th><th data-en="Authorized Roles">Rôles autorisés</th><th>Transaction</th><th>Description</th></tr></thead>
         <tbody>
-          <tr><td><code>deposit(accountId, amount)</code></td><td><code>admin, teller</code></td><td>REQUIRED</td><td>Crédit d'un compte, vérifie le statut ACTIVE</td></tr>
-          <tr><td><code>withdraw(accountId, amount)</code></td><td><code>admin, teller</code></td><td>REQUIRED</td><td>Débit avec vérification du solde suffisant</td></tr>
-          <tr><td><code>transfer(from, to, amount)</code></td><td><code>admin, teller</code></td><td>REQUIRED</td><td>Transfert atomique dans la même transaction CMT</td></tr>
-          <tr><td><code>getAccount(id)</code></td><td><code>@PermitAll</code></td><td>SUPPORTS</td><td>Lecture du compte, pas de transaction requise</td></tr>
-          <tr><td><code>closeAccount(id)</code></td><td><code>admin</code></td><td>REQUIRED</td><td>Clôture : solde = 0 et statut ACTIVE obligatoires</td></tr>
-          <tr><td><code>suspendAccount(id)</code></td><td><code>admin</code></td><td>REQUIRED</td><td>Suspension du compte, bloque toute opération</td></tr>
+          <tr><td><code>deposit(accountId, amount)</code></td><td><code>admin, teller</code></td><td>REQUIRED</td><td data-en="Account Credit, Check Status ACTIVE">Crédit d'un compte, vérifie le statut ACTIVE</td></tr>
+          <tr><td><code>withdraw(accountId, amount)</code></td><td><code>admin, teller</code></td><td>REQUIRED</td><td data-en="Debit with sufficient balance check">Débit avec vérification du solde suffisant</td></tr>
+          <tr><td><code>transfer(from, to, amount)</code></td><td><code>admin, teller</code></td><td>REQUIRED</td><td data-en="Atomic Transfer in the Same CMT Transaction">Transfert atomique dans la même transaction CMT</td></tr>
+          <tr><td><code>getAccount(id)</code></td><td><code>@PermitAll</code></td><td>SUPPORTS</td><td data-en="Reading the account, no transaction required">Lecture du compte, pas de transaction requise</td></tr>
+          <tr><td><code>closeAccount(id)</code></td><td><code>admin</code></td><td>REQUIRED</td><td data-en="Closure: balance = 0 and status MUST BE ACTIVE">Clôture : solde = 0 et statut ACTIVE obligatoires</td></tr>
+          <tr><td><code>suspendAccount(id)</code></td><td><code>admin</code></td><td>REQUIRED</td><td data-en="Account Suspension, blocks all operations">Suspension du compte, bloque toute opération</td></tr>
         </tbody>
       </table>
     </div>
 
     <h3>ClientServiceBean</h3>
-    <p>Bean <code>@Stateless</code> CMT dédié à la gestion des clients. CRUD complet avec fonctionnalité de recherche.</p>
+    <p data-en="Bean <code>@Stateless</code> CMT dedicated to managing clients. Full CRUD with search functionality.">Bean <code>@Stateless</code> CMT dédié à la gestion des clients. CRUD complet avec fonctionnalité de recherche.</p>
     <div class="cds--data-table-container">
       <table class="cds--data-table">
-        <thead><tr><th>Méthode</th><th>Rôles autorisés</th><th>Transaction</th><th>Description</th></tr></thead>
+        <thead><tr><th data-en="Method">Méthode</th><th data-en="Authorized Roles">Rôles autorisés</th><th>Transaction</th><th>Description</th></tr></thead>
         <tbody>
-          <tr><td><code>createClient(dto)</code></td><td><code>admin, teller</code></td><td>REQUIRED</td><td>Création d'un nouveau client</td></tr>
-          <tr><td><code>updateClient(id, dto)</code></td><td><code>admin, teller</code></td><td>REQUIRED</td><td>Mise à jour des informations client</td></tr>
-          <tr><td><code>deleteClient(id)</code></td><td><code>admin</code></td><td>REQUIRED</td><td>Suppression (admin uniquement)</td></tr>
-          <tr><td><code>findClientByName(name)</code></td><td><code>@PermitAll</code></td><td>SUPPORTS</td><td>Recherche par nom, lecture seule</td></tr>
-          <tr><td><code>getAllClients()</code></td><td><code>admin, teller</code></td><td>SUPPORTS</td><td>Liste paginée de tous les clients</td></tr>
+          <tr><td><code>createClient(dto)</code></td><td><code>admin, teller</code></td><td>REQUIRED</td><td data-en="Creating a New Client">Création d'un nouveau client</td></tr>
+          <tr><td><code>updateClient(id, dto)</code></td><td><code>admin, teller</code></td><td>REQUIRED</td><td data-en="Update Client Information">Mise à jour des informations client</td></tr>
+          <tr><td><code>deleteClient(id)</code></td><td><code>admin</code></td><td>REQUIRED</td><td data-en="Deletion (admin only)">Suppression (admin uniquement)</td></tr>
+          <tr><td><code>findClientByName(name)</code></td><td><code>@PermitAll</code></td><td>SUPPORTS</td><td data-en="Search by Name, Read-Only">Recherche par nom, lecture seule</td></tr>
+          <tr><td><code>getAllClients()</code></td><td><code>admin, teller</code></td><td>SUPPORTS</td><td data-en="Paginated list of all clients">Liste paginée de tous les clients</td></tr>
         </tbody>
       </table>
     </div>
 
     <!-- ─── Domain 2 ─── -->
-    <h2 id="stateful">2 · EJB Stateful — conversationnel</h2>
+    <h2 id="stateful" data-en="2. EJB Stateful — Conversational">2 · EJB Stateful — conversationnel</h2>
     <div class="tag-stack">
       <span class="cds--tag cds--tag--green">@Stateful</span>
       <span class="cds--tag cds--tag--warm">@TransactionAttribute</span>
@@ -184,26 +190,26 @@
     </div>
 
     <h3>TransactionBatchBean</h3>
-    <p>
+    <p data-en="Bean <code>@Stateful</code> now a list of pending transfers (<code>pendingList</code>) at the client session level. Session timeout: <strong>30 minutes</strong>. Each transfer committed in its own transaction <code>REQUIRES_NEW</code> for independent isolation.">
       Bean <code>@Stateful</code> maintenant une liste de transferts en attente (<code>pendingList</code>) au niveau de la session client.
       Timeout de session : <strong>30 minutes</strong>. Chaque transfert commis dans sa propre transaction
       <code>REQUIRES_NEW</code> pour une isolation indépendante.
     </p>
     <div class="cds--data-table-container">
       <table class="cds--data-table">
-        <thead><tr><th>Méthode</th><th>Annotation</th><th>Description</th></tr></thead>
+        <thead><tr><th data-en="Method">Méthode</th><th>Annotation</th><th>Description</th></tr></thead>
         <tbody>
-          <tr><td><code>addToQueue(transfer)</code></td><td><code>NOT_SUPPORTED</code></td><td>Ajoute un transfert à la liste d'attente sans démarrer de transaction</td></tr>
-          <tr><td><code>commitBatch()</code></td><td><code>REQUIRES_NEW</code></td><td>Exécute chaque transfert dans sa propre transaction indépendante</td></tr>
-          <tr><td><code>rollbackBatch()</code></td><td><code>NOT_SUPPORTED</code></td><td>Vide la liste sans exécution</td></tr>
-          <tr><td><code>getPendingCount()</code></td><td><code>NOT_SUPPORTED</code></td><td>Retourne le nombre de transferts en attente</td></tr>
-          <tr><td><code>destroy()</code></td><td><code>@Remove</code></td><td>Libère l'instance stateful du conteneur EJB</td></tr>
+          <tr><td><code>addToQueue(transfer)</code></td><td><code>NOT_SUPPORTED</code></td><td data-en="Add a transfer to the queue without starting a transaction">Ajoute un transfert à la liste d'attente sans démarrer de transaction</td></tr>
+          <tr><td><code>commitBatch()</code></td><td><code>REQUIRES_NEW</code></td><td data-en="Execute each transfer in its own independent transaction">Exécute chaque transfert dans sa propre transaction indépendante</td></tr>
+          <tr><td><code>rollbackBatch()</code></td><td><code>NOT_SUPPORTED</code></td><td data-en="Clear list without execution">Vide la liste sans exécution</td></tr>
+          <tr><td><code>getPendingCount()</code></td><td><code>NOT_SUPPORTED</code></td><td data-en="Returns the number of pending transfers">Retourne le nombre de transferts en attente</td></tr>
+          <tr><td><code>destroy()</code></td><td><code>@Remove</code></td><td data-en="Release the stateful instance from the EJB container">Libère l'instance stateful du conteneur EJB</td></tr>
         </tbody>
       </table>
     </div>
 
     <!-- ─── Domain 3 ─── -->
-    <h2>3 · EJBs Singleton — démarrage et planification</h2>
+    <h2 data-en="3 · EJBs Singleton — startup and scheduling">3 · EJBs Singleton — démarrage et planification</h2>
     <div class="tag-stack">
       <span class="cds--tag cds--tag--purple">@Singleton</span>
       <span class="cds--tag cds--tag--purple">@Startup</span>
@@ -214,10 +220,10 @@
     </div>
 
     <h3>ConfigServiceBean</h3>
-    <p>Unique instance (<code>@Singleton @Startup</code>) chargée au démarrage de l'application. Maintient les limites transactionnelles et les feature flags en mémoire. Accès concurrent contrôlé par <code>@Lock(READ/WRITE)</code>.</p>
+    <p data-en="Unique instance (<code>@Singleton @Startup</code>) loaded at application startup. Maintains transaction boundaries and feature flags in memory. Concurrent access controlled by <code>@Lock(READ/WRITE)</code>.">Unique instance (<code>@Singleton @Startup</code>) chargée au démarrage de l'application. Maintient les limites transactionnelles et les feature flags en mémoire. Accès concurrent contrôlé par <code>@Lock(READ/WRITE)</code>.</p>
     <div class="cds--data-table-container">
       <table class="cds--data-table">
-        <thead><tr><th>Propriété / Méthode</th><th>Lock</th><th>Valeur par défaut</th></tr></thead>
+        <thead><tr><th data-en="Property/Method">Propriété / Méthode</th><th>Lock</th><th data-en="Default Value">Valeur par défaut</th></tr></thead>
         <tbody>
           <tr><td><code>maxWithdrawalPerDay</code></td><td>READ</td><td>5 000 €</td></tr>
           <tr><td><code>maxTransferAmount</code></td><td>READ</td><td>10 000 €</td></tr>
@@ -225,55 +231,55 @@
           <tr><td><code>transfersEnabled</code></td><td>READ/WRITE</td><td><code>true</code></td></tr>
           <tr><td><code>batchEnabled</code></td><td>READ/WRITE</td><td><code>true</code></td></tr>
           <tr><td><code>notificationsEnabled</code></td><td>READ/WRITE</td><td><code>true</code></td></tr>
-          <tr><td><code>updateLimits(limits)</code></td><td>WRITE</td><td>Mise à jour atomique des plafonds</td></tr>
+          <tr><td><code>updateLimits(limits)</code></td><td>WRITE</td><td data-en="Atomic Update of Caps">Mise à jour atomique des plafonds</td></tr>
         </tbody>
       </table>
     </div>
 
     <h3>DatabaseMigrationStartup</h3>
-    <p>Bean <code>@Singleton @Startup</code> avec gestion <strong>BMT</strong> (Bean-Managed Transactions). Exécute Flyway 10.4.1 au démarrage via <code>UserTransaction</code>, garantissant que le schéma est à jour avant toute opération.</p>
+    <p data-en="Bean <code>@Singleton @Startup</code> with business <strong>BMT</strong> (Bean-Managed Transactions). Runs Flyway 10.4.1 on startup via <code>UserTransaction</code>, ensuring the schema is up-to-date before any operation.">Bean <code>@Singleton @Startup</code> avec gestion <strong>BMT</strong> (Bean-Managed Transactions). Exécute Flyway 10.4.1 au démarrage via <code>UserTransaction</code>, garantissant que le schéma est à jour avant toute opération.</p>
 
     <h3 id="timer">ReportGeneratorBean</h3>
-    <p>Bean <code>@Singleton</code> gérant les rapports planifiés via le <strong>Timer Service</strong>. Utilise des timers non-persistants (ils ne survivent pas à un redémarrage du serveur).</p>
+    <p data-en="Bean <code>@Singleton</code> manages scheduled reports via the <strong>Timer Service</strong>. Uses non-persistent timers (they do not survive a server restart).">Bean <code>@Singleton</code> gérant les rapports planifiés via le <strong>Timer Service</strong>. Utilise des timers non-persistants (ils ne survivent pas à un redémarrage du serveur).</p>
     <div class="cds--data-table-container">
       <table class="cds--data-table">
-        <thead><tr><th>Timer</th><th>Planification</th><th>Description</th></tr></thead>
+        <thead><tr><th>Timer</th><th data-en="Planning">Planification</th><th>Description</th></tr></thead>
         <tbody>
-          <tr><td><code>generateDailyReport()</code></td><td><code>@Schedule(hour="0", minute="0")</code></td><td>Rapport quotidien à minuit</td></tr>
-          <tr><td><code>generateHourlyStats()</code></td><td><code>@Schedule(minute="0")</code></td><td>Statistiques horaires</td></tr>
-          <tr><td><code>generateWeeklyReport()</code></td><td><code>@Schedule(dayOfWeek="1", hour="6")</code></td><td>Rapport hebdomadaire le lundi à 6h</td></tr>
-          <tr><td><code>onTimeout(Timer t)</code></td><td><code>@Timeout</code></td><td>Handler pour les timers programmatiques</td></tr>
+          <tr><td><code>generateDailyReport()</code></td><td><code>@Schedule(hour="0", minute="0")</code></td><td data-en="Daily Report at Midnight">Rapport quotidien à minuit</td></tr>
+          <tr><td><code>generateHourlyStats()</code></td><td><code>@Schedule(minute="0")</code></td><td data-en="Hourly Statistics">Statistiques horaires</td></tr>
+          <tr><td><code>generateWeeklyReport()</code></td><td><code>@Schedule(dayOfWeek="1", hour="6")</code></td><td data-en="Weekly Report on Monday at 6am">Rapport hebdomadaire le lundi à 6h</td></tr>
+          <tr><td><code>onTimeout(Timer t)</code></td><td><code>@Timeout</code></td><td data-en="Handler for Programmatic Timers">Handler pour les timers programmatiques</td></tr>
         </tbody>
       </table>
     </div>
 
     <!-- ─── Domain 4 ─── -->
-    <h2>4 · MDB JMS — traitement asynchrone</h2>
+    <h2 data-en="4 · MDB JMS — asynchronous processing">4 · MDB JMS — traitement asynchrone</h2>
     <div class="tag-stack">
       <span class="cds--tag cds--tag--teal">@MessageDriven</span>
       <span class="cds--tag cds--tag--teal">JMS 3.1</span>
     </div>
 
     <h3>NotificationMDB</h3>
-    <p>
+    <p data-en="Message-Driven Bean listening to queue <code>jms/notificationQueue</code>. Processes banking notifications asynchronously and decoupled from the main transactional flow. Message format pipe-delimited: <code>TYPE|DESTINATAIRE|SUJET|CORPS</code>.">
       Message-Driven Bean écoutant la queue <code>jms/notificationQueue</code>. Traite les notifications
       bancaires de façon asynchrone et découplée du flux transactionnel principal.
       Format de message pipe-delimited : <code>TYPE|DESTINATAIRE|SUJET|CORPS</code>.
     </p>
     <div class="cds--data-table-container">
       <table class="cds--data-table">
-        <thead><tr><th>Type</th><th>Format message</th><th>Description</th></tr></thead>
+        <thead><tr><th>Type</th><th data-en="Message Format">Format message</th><th>Description</th></tr></thead>
         <tbody>
-          <tr><td><span class="cds--tag cds--tag--blue">EMAIL</span></td><td><code>EMAIL|user@example.com|Sujet|Corps</code></td><td>Confirmation de virement, alerte de débit</td></tr>
-          <tr><td><span class="cds--tag cds--tag--green">SMS</span></td><td><code>SMS|+33601020304|Sujet|Corps</code></td><td>OTP, alertes instantanées</td></tr>
-          <tr><td><span class="cds--tag cds--tag--purple">PUSH</span></td><td><code>PUSH|deviceToken|Titre|Corps</code></td><td>Notification push mobile</td></tr>
-          <tr><td><span class="cds--tag cds--tag--red">ALERT</span></td><td><code>ALERT|adminGroup|Titre|Corps</code></td><td>Alerte de sécurité interne</td></tr>
+          <tr><td><span class="cds--tag cds--tag--blue">EMAIL</span></td><td><code>EMAIL|user@example.com|Sujet|Corps</code></td><td data-en="Transfer Confirmation, Debit Alert">Confirmation de virement, alerte de débit</td></tr>
+          <tr><td><span class="cds--tag cds--tag--green">SMS</span></td><td><code>SMS|+33601020304|Sujet|Corps</code></td><td data-en="OTP, Instant Alerts">OTP, alertes instantanées</td></tr>
+          <tr><td><span class="cds--tag cds--tag--purple">PUSH</span></td><td><code>PUSH|deviceToken|Titre|Corps</code></td><td data-en="Mobile Push Notification">Notification push mobile</td></tr>
+          <tr><td><span class="cds--tag cds--tag--red">ALERT</span></td><td><code>ALERT|adminGroup|Titre|Corps</code></td><td data-en="Internal Security Alert">Alerte de sécurité interne</td></tr>
         </tbody>
       </table>
     </div>
 
     <!-- ─── Domain 5 ─── -->
-    <h2 id="security">5 · Sécurité déclarative — RBAC</h2>
+    <h2 id="security" data-en="5. Declarative Security — RBAC">5 · Sécurité déclarative — RBAC</h2>
     <div class="tag-stack">
       <span class="cds--tag cds--tag--red">@DeclareRoles</span>
       <span class="cds--tag cds--tag--red">@RolesAllowed</span>
@@ -282,7 +288,7 @@
 
     <div class="cds--inline-notification">
       <span>🔒</span>
-      <div>
+      <div data-en="<strong>Authentication: </strong> BASIC auth on servlet <code>/banking</code>. Roles declared via <code>@DeclareRoles({&quot;admin&quot;, &quot;teller&quot;, &quot;customer&quot;})</code> on servlet.">
         <strong>Authentification :</strong> BASIC auth sur le servlet <code>/banking</code>.
         Rôles déclarés via <code>@DeclareRoles({"admin", "teller", "customer"})</code> sur le servlet.
       </div>
@@ -290,19 +296,19 @@
 
     <div class="cds--data-table-container">
       <table class="cds--data-table">
-        <thead><tr><th>Rôle</th><th>Opérations autorisées</th></tr></thead>
+        <thead><tr><th data-en="Role">Rôle</th><th data-en="Authorized Operations">Opérations autorisées</th></tr></thead>
         <tbody>
           <tr>
             <td><span class="cds--tag cds--tag--red">admin</span></td>
-            <td>Toutes les opérations : dépôt, retrait, virement, liste clients, suppression client, clôture compte, suspension compte, mise à jour configuration</td>
+            <td data-en="All operations: deposit, withdrawal, transfer, list clients, delete client, close account, suspend account, update configuration">Toutes les opérations : dépôt, retrait, virement, liste clients, suppression client, clôture compte, suspension compte, mise à jour configuration</td>
           </tr>
           <tr>
-            <td><span class="cds--tag cds--tag--warm">teller</span></td>
-            <td>Dépôt, retrait, virement, liste clients, création/modification client. Interdit : suppression client, clôture/suspension compte</td>
+            <td data-en="<span class=&quot;cds--tag cds--tag--warm&quot;>Teller</span>"><span class="cds--tag cds--tag--warm">teller</span></td>
+            <td data-en="Deposit, Withdraw, Transfer, List Clients, Create/Modify Client. Forbidden: Delete Client, Close/Suspend Account">Dépôt, retrait, virement, liste clients, création/modification client. Interdit : suppression client, clôture/suspension compte</td>
           </tr>
           <tr>
             <td><span class="cds--tag cds--tag--blue">customer</span></td>
-            <td>Lecture de son propre compte (<code>@PermitAll</code>). Aucune opération d'écriture</td>
+            <td data-en="Reading own account (<code>@PermitAll</code>). No writing operations">Lecture de son propre compte (<code>@PermitAll</code>). Aucune opération d'écriture</td>
           </tr>
         </tbody>
       </table>
@@ -318,5 +324,6 @@
   Banking EJB Application · Lab 04B · Jakarta EE 10 · Open Liberty 23 · © 2025 ESIPE
 </footer>
 
+<script src="assets/lang-toggle.js"></script>
 </body>
 </html>

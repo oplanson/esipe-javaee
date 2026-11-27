@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Diagrammes de Séquence — Lab 08</title>
+  <title data-en="Sequence Diagrams - Lab 08">Diagrammes de Séquence — Lab 08</title>
   <link rel="stylesheet" href="assets/carbon.css"/>
   <style>
     .seq-box {
@@ -22,51 +22,57 @@
       margin-bottom: var(--cds-spacing-05);
     }
   </style>
+  <link rel="stylesheet" href="assets/lang-toggle.css"/>
 </head>
 <body>
 
 <header class="cds--header">
   <a class="cds--header__name" href="index.html">🏦 Banking Microservices<span>Lab 08</span></a>
   <span class="cds--header__divider">|</span>
-  <span style="font-size:.8125rem;color:#c6c6c6;">Diagrammes de Séquence</span>
+  <span style="font-size:.8125rem;color:#c6c6c6;" data-en="Sequence Diagrams">Diagrammes de Séquence</span>
+  <div class="lang-toggle" id="lang-toggle" role="group" aria-label="Language / Langue">
+    <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+    <span class="sep">|</span>
+    <button type="button" data-set-lang="fr" aria-pressed="true" class="active">FR</button>
+  </div>
 </header>
 
 <div class="cds--shell">
   <nav class="cds--side-nav">
     <p class="cds--side-nav__section-title">Navigation</p>
-    <a class="cds--side-nav__link" href="index.html"><i class="icon">🏠</i>Vue d'ensemble</a>
-    <a class="cds--side-nav__link" href="functional.html"><i class="icon">⚙️</i>Architecture Fonctionnelle</a>
-    <a class="cds--side-nav__link" href="technical.html"><i class="icon">🔧</i>Architecture Technique</a>
-    <a class="cds--side-nav__link active" href="sequences.html"><i class="icon">🔄</i>Diagrammes de séquence</a>
-    <a class="cds--side-nav__link" href="rules.html"><i class="icon">📋</i>Règles métier</a>
-    <p class="cds--side-nav__section-title" style="margin-top:1.5rem;">Scénarios</p>
-    <a class="cds--side-nav__link" href="#sd1"><i class="icon">✅</i>SD1 — Flux nominal</a>
-    <a class="cds--side-nav__link" href="#sd2"><i class="icon">⚡</i>SD2 — Circuit Breaker ouvert</a>
-    <a class="cds--side-nav__link" href="#sd3"><i class="icon">🆕</i>SD3 — Création compte</a>
+    <a class="cds--side-nav__link" href="index.html" data-en="<i class=&quot;icon&quot;>🏠</i>Overview"><i class="icon">🏠</i>Vue d'ensemble</a>
+    <a class="cds--side-nav__link" href="functional.html" data-en="<i class=&quot;icon&quot;>⚙️</i>Functional Architecture"><i class="icon">⚙️</i>Architecture Fonctionnelle</a>
+    <a class="cds--side-nav__link" href="technical.html" data-en="<i class=&quot;icon&quot;>🔧</i>Technical Architecture"><i class="icon">🔧</i>Architecture Technique</a>
+    <a class="cds--side-nav__link active" href="sequences.html" data-en="<i class=&quot;icon&quot;>🔄</i>Sequence Diagrams"><i class="icon">🔄</i>Diagrammes de séquence</a>
+    <a class="cds--side-nav__link" href="rules.html" data-en="<i class=&quot;icon&quot;>📋</i>Business Rules"><i class="icon">📋</i>Règles métier</a>
+    <p class="cds--side-nav__section-title" style="margin-top:1.5rem;" data-en="Scenarios">Scénarios</p>
+    <a class="cds--side-nav__link" href="#sd1" data-en="<i class=&quot;icon&quot;>✅</i>SD1 — Nominal Flow"><i class="icon">✅</i>SD1 — Flux nominal</a>
+    <a class="cds--side-nav__link" href="#sd2" data-en="<i class=&quot;icon&quot;>⚡</i>SD2 — Circuit Breaker Open"><i class="icon">⚡</i>SD2 — Circuit Breaker ouvert</a>
+    <a class="cds--side-nav__link" href="#sd3" data-en="<i class=&quot;icon&quot;>🆕</i>SD3 — Account Creation"><i class="icon">🆕</i>SD3 — Création compte</a>
   </nav>
 
   <main class="cds--content">
     <nav class="cds--breadcrumb">
-      <a href="index.html">Vue d'ensemble</a>
+      <a href="index.html" data-en="Overview">Vue d'ensemble</a>
       <span class="sep">/</span>
-      <span class="current">Diagrammes de Séquence</span>
+      <span class="current" data-en="Sequence Diagrams">Diagrammes de Séquence</span>
     </nav>
 
-    <h1>Diagrammes de Séquence</h1>
-    <p class="page-lead">Trois scénarios couvrant les flux principaux de l'architecture microservices : flux nominal d'agrégation, comportement lors d'une panne du Account Service, et création d'un compte avec validation inter-service.</p>
+    <h1 data-en="Sequence Diagrams">Diagrammes de Séquence</h1>
+    <p class="page-lead" data-en="Three scenarios covering the main flows of the microservices architecture: normal aggregation flow, behavior when the Account Service fails, and account creation with inter-service validation.">Trois scénarios couvrant les flux principaux de l'architecture microservices : flux nominal d'agrégation, comportement lors d'une panne du Account Service, et création d'un compte avec validation inter-service.</p>
 
     <!-- ═══════════════════════════════════════════════
          SD1 — Flux nominal (agrégation client + comptes)
     ═══════════════════════════════════════════════ -->
-    <h2 id="sd1">✅ SD1 — Flux nominal : agrégation client avec comptes</h2>
+    <h2 id="sd1" data-en="✅ SD1 — Nominal Flow: Aggregation with Accounts">✅ SD1 — Flux nominal : agrégation client avec comptes</h2>
 
     <div class="cds--inline-notification success">
       <span>✅</span>
-      <div><strong>Scénario nominal —</strong> Les deux services sont disponibles. L'API Gateway agrège les données client et les comptes depuis les deux microservices et retourne un <code>ClientWithAccountsDTO</code> enrichi.</div>
+      <div data-en="<strong>Normal scenario -</strong> Both services are available. The API Gateway aggregates client and account data from both microservices and returns an <code>ClientWithAccountsDTO</code> enriched."><strong>Scénario nominal —</strong> Les deux services sont disponibles. L'API Gateway agrège les données client et les comptes depuis les deux microservices et retourne un <code>ClientWithAccountsDTO</code> enrichi.</div>
     </div>
 
     <div class="seq-box" id="sd1-svg">
-      <h3>Séquence SD1 — Agrégation normale</h3>
+      <h3 data-en="Sequence SD1 — Normal Aggregation">Séquence SD1 — Agrégation normale</h3>
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 560" font-family="IBM Plex Sans, Arial, sans-serif" font-size="12">
         <defs>
           <marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
@@ -83,10 +89,10 @@
 
         <rect x="200" y="10" width="130" height="34" fill="#e8daff" stroke="#491d8b" rx="3"/>
         <text x="265" y="24" text-anchor="middle" font-weight="600" fill="#491d8b" font-size="11">API Gateway</text>
-        <text x="265" y="38" text-anchor="middle" fill="#491d8b" font-size="10">BFF :9080</text>
+        <text x="265" y="38" text-anchor="middle" fill="#491d8b" font-size="10" data-en="BFF: 9080">BFF :9080</text>
 
         <rect x="400" y="10" width="130" height="34" fill="#defbe6" stroke="#198038" rx="3"/>
-        <text x="465" y="24" text-anchor="middle" font-weight="600" fill="#0e6027" font-size="11">Client Service</text>
+        <text x="465" y="24" text-anchor="middle" font-weight="600" fill="#0e6027" font-size="11" data-en="Customer Service">Client Service</text>
         <text x="465" y="38" text-anchor="middle" fill="#0e6027" font-size="10">:9081</text>
 
         <rect x="610" y="10" width="130" height="34" fill="#ffd7d9" stroke="#da1e28" rx="3"/>
@@ -142,11 +148,11 @@
 
         <!-- Account Service returns 200 -->
         <line x1="665" y1="340" x2="275" y2="340" stroke="#198038" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#a1r)"/>
-        <text x="470" y="334" text-anchor="middle" font-size="11" fill="#198038">200 List&lt;AccountDTO&gt; [3 comptes]</text>
+        <text x="470" y="334" text-anchor="middle" font-size="11" fill="#198038" data-en="200 List&amp;lt;AccountDTO&amp;gt; [3 accounts]">200 List&lt;AccountDTO&gt; [3 comptes]</text>
 
         <!-- Step 5: compute aggregation -->
         <rect x="240" y="355" width="50" height="50" fill="#e8daff" stroke="#491d8b" rx="2"/>
-        <text x="265" y="374" text-anchor="middle" font-size="10" fill="#491d8b">compute</text>
+        <text x="265" y="374" text-anchor="middle" font-size="10" fill="#491d8b" data-en="Compute">compute</text>
         <text x="265" y="386" text-anchor="middle" font-size="10" fill="#491d8b">totalBalance</text>
         <text x="265" y="398" text-anchor="middle" font-size="10" fill="#491d8b">=5000</text>
 
@@ -157,24 +163,24 @@
 
         <!-- Note -->
         <rect x="20" y="465" width="820" height="55" fill="#defbe6" stroke="#198038" rx="3"/>
-        <text x="430" y="483" text-anchor="middle" font-size="11" font-weight="600" fill="#0e6027">✅ Résultat : 200 OK — Données complètes agrégées depuis les 2 services</text>
-        <text x="430" y="500" text-anchor="middle" font-size="10" fill="#0e6027">BankingAggregationService calcule totalBalance=5000 et accountCount=3 à partir des AccountDTOs reçus</text>
-        <text x="430" y="514" text-anchor="middle" font-size="10" fill="#0e6027">Aucune interruption : les deux services ont répondu avant le timeout @Timeout(3000–5000ms)</text>
+        <text x="430" y="483" text-anchor="middle" font-size="11" font-weight="600" fill="#0e6027" data-en="✅ Result: 200 OK — Data fully aggregated from the 2 services">✅ Résultat : 200 OK — Données complètes agrégées depuis les 2 services</text>
+        <text x="430" y="500" text-anchor="middle" font-size="10" fill="#0e6027" data-en="BankingAggregationService calculates totalBalance=5000 and accountCount=3 from the received AccountDTOs">BankingAggregationService calcule totalBalance=5000 et accountCount=3 à partir des AccountDTOs reçus</text>
+        <text x="430" y="514" text-anchor="middle" font-size="10" fill="#0e6027" data-en="No interruption: both services responded before the timeout @Timeout(3000-5000ms)">Aucune interruption : les deux services ont répondu avant le timeout @Timeout(3000–5000ms)</text>
       </svg>
     </div>
 
     <!-- ═══════════════════════════════════════════════
          SD2 — Circuit Breaker ouvert (Account Service down)
     ═══════════════════════════════════════════════ -->
-    <h2 id="sd2">⚡ SD2 — Circuit Breaker ouvert (Account Service indisponible)</h2>
+    <h2 id="sd2" data-en="⚡ SD2 — Circuit Breaker Open (Account Service Unavailable)">⚡ SD2 — Circuit Breaker ouvert (Account Service indisponible)</h2>
 
     <div class="cds--inline-notification warning">
       <span>⚠️</span>
-      <div><strong>Dégradation gracieuse —</strong> L'Account Service est en panne. Après 3 tentatives et un timeout, le Circuit Breaker s'ouvre et le @Fallback retourne une liste vide. La réponse est toujours 200 (données partielles, pas d'erreur 500).</div>
+      <div data-en="<strong>Graceful Degradation —</strong> The Account Service is down. After 3 attempts and a timeout, the Circuit Breaker opens and the @Fallback returns an empty list. The response is still 200 (partial data, no 500 error)."><strong>Dégradation gracieuse —</strong> L'Account Service est en panne. Après 3 tentatives et un timeout, le Circuit Breaker s'ouvre et le @Fallback retourne une liste vide. La réponse est toujours 200 (données partielles, pas d'erreur 500).</div>
     </div>
 
     <div class="seq-box" id="sd2-svg">
-      <h3>Séquence SD2 — Circuit Breaker ouvert</h3>
+      <h3 data-en="Sequence SD2 — Circuit Breaker Open">Séquence SD2 — Circuit Breaker ouvert</h3>
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 600" font-family="IBM Plex Sans, Arial, sans-serif" font-size="12">
         <defs>
           <marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
@@ -200,7 +206,7 @@
         <text x="255" y="38" text-anchor="middle" fill="#491d8b" font-size="10">:9080</text>
 
         <rect x="390" y="10" width="130" height="34" fill="#defbe6" stroke="#198038" rx="3"/>
-        <text x="455" y="24" text-anchor="middle" font-weight="600" fill="#0e6027" font-size="11">Client Service</text>
+        <text x="455" y="24" text-anchor="middle" font-weight="600" fill="#0e6027" font-size="11" data-en="Customer Service">Client Service</text>
         <text x="455" y="38" text-anchor="middle" fill="#0e6027" font-size="10">:9081 ✅</text>
 
         <rect x="600" y="10" width="130" height="34" fill="#fff1f1" stroke="#da1e28" rx="3"/>
@@ -230,28 +236,28 @@
         <!-- Account Service — attempt 1 with timeout -->
         <line x1="265" y1="195" x2="657" y2="195" stroke="#525252" stroke-width="1.5" marker-end="url(#a2)"/>
         <text x="461" y="189" text-anchor="middle" font-size="11" fill="#161616">AccountServiceClient.getAccountsByClient(1)</text>
-        <text x="461" y="204" text-anchor="middle" font-size="10" fill="#da1e28">Tentative 1 — @Timeout(3000ms)</text>
+        <text x="461" y="204" text-anchor="middle" font-size="10" fill="#da1e28" data-en="Attempt 1 — @Timeout(3000ms)">Tentative 1 — @Timeout(3000ms)</text>
         <!-- Timeout zone -->
         <rect x="600" y="210" width="120" height="30" fill="#fff1f1" stroke="#da1e28" stroke-width="0.5" rx="2"/>
-        <text x="660" y="229" text-anchor="middle" font-size="10" fill="#da1e28">⏱ Timeout 3000ms</text>
+        <text x="660" y="229" text-anchor="middle" font-size="10" fill="#da1e28" data-en="Timeout 3000ms">⏱ Timeout 3000ms</text>
         <line x1="600" y1="240" x2="265" y2="240" stroke="#da1e28" stroke-width="1.5" stroke-dasharray="4,2" marker-end="url(#a2e)"/>
-        <text x="432" y="254" text-anchor="middle" font-size="10" fill="#da1e28">TimeoutException — @Retry déclenche tentative 2</text>
+        <text x="432" y="254" text-anchor="middle" font-size="10" fill="#da1e28" data-en="TimeoutException — @Retry triggers attempt 2">TimeoutException — @Retry déclenche tentative 2</text>
 
         <!-- Attempt 2 -->
         <line x1="265" y1="270" x2="657" y2="270" stroke="#f1c21b" stroke-width="1.5" marker-end="url(#a2w)"/>
-        <text x="461" y="264" text-anchor="middle" font-size="10" fill="#8c4f00">Tentative 2 (retry +1s)</text>
+        <text x="461" y="264" text-anchor="middle" font-size="10" fill="#8c4f00" data-en="Retry 2 (retry +1s)">Tentative 2 (retry +1s)</text>
         <rect x="600" y="278" width="120" height="30" fill="#fff1f1" stroke="#da1e28" stroke-width="0.5" rx="2"/>
-        <text x="660" y="297" text-anchor="middle" font-size="10" fill="#da1e28">⏱ Timeout 3000ms</text>
+        <text x="660" y="297" text-anchor="middle" font-size="10" fill="#da1e28" data-en="Timeout 3000ms">⏱ Timeout 3000ms</text>
         <line x1="600" y1="308" x2="265" y2="308" stroke="#da1e28" stroke-width="1.5" stroke-dasharray="4,2" marker-end="url(#a2e)"/>
-        <text x="432" y="320" text-anchor="middle" font-size="10" fill="#da1e28">TimeoutException — @Retry déclenche tentative 3</text>
+        <text x="432" y="320" text-anchor="middle" font-size="10" fill="#da1e28" data-en="TimeoutException — @Retry triggers 3">TimeoutException — @Retry déclenche tentative 3</text>
 
         <!-- Attempt 3 -->
         <line x1="265" y1="338" x2="657" y2="338" stroke="#f1c21b" stroke-width="1.5" marker-end="url(#a2w)"/>
         <text x="461" y="332" text-anchor="middle" font-size="10" fill="#8c4f00">Tentative 3 (retry +1s)</text>
         <rect x="600" y="346" width="120" height="30" fill="#fff1f1" stroke="#da1e28" stroke-width="0.5" rx="2"/>
-        <text x="660" y="365" text-anchor="middle" font-size="10" fill="#da1e28">⏱ Timeout 3000ms</text>
+        <text x="660" y="365" text-anchor="middle" font-size="10" fill="#da1e28" data-en="Timeout 3000ms">⏱ Timeout 3000ms</text>
         <line x1="600" y1="376" x2="265" y2="376" stroke="#da1e28" stroke-width="1.5" stroke-dasharray="4,2" marker-end="url(#a2e)"/>
-        <text x="432" y="390" text-anchor="middle" font-size="10" fill="#da1e28">3 échecs — @CircuitBreaker ouvre le circuit</text>
+        <text x="432" y="390" text-anchor="middle" font-size="10" fill="#da1e28" data-en="3 checkers -- @CircuitBreaker opens the circuit">3 échecs — @CircuitBreaker ouvre le circuit</text>
 
         <!-- CircuitBreaker open marker -->
         <rect x="220" y="395" width="70" height="28" fill="#fdf6dd" stroke="#f1c21b" stroke-width="1.5" rx="4"/>
@@ -270,24 +276,24 @@
 
         <!-- Note -->
         <rect x="20" y="508" width="820" height="56" fill="#fdf6dd" stroke="#f1c21b" rx="3"/>
-        <text x="430" y="525" text-anchor="middle" font-size="11" font-weight="600" fill="#8c4f00">⚡ Dégradation gracieuse — 200 OK avec données partielles (pas de 500)</text>
-        <text x="430" y="540" text-anchor="middle" font-size="10" fill="#8c4f00">Le @Fallback retourne une liste vide plutôt qu'une erreur. L'application reste disponible.</text>
-        <text x="430" y="554" text-anchor="middle" font-size="10" fill="#8c4f00">Circuit Breaker attend 5s avant de laisser passer de nouvelles requêtes (half-open, 2 succès requis pour rouvrir).</text>
+        <text x="430" y="525" text-anchor="middle" font-size="11" font-weight="600" fill="#8c4f00" data-en="Graceful Degradation — 200 OK with partial data (no 500)">⚡ Dégradation gracieuse — 200 OK avec données partielles (pas de 500)</text>
+        <text x="430" y="540" text-anchor="middle" font-size="10" fill="#8c4f00" data-en="The @Fallback returns an empty list instead of an error. The application remains available.">Le @Fallback retourne une liste vide plutôt qu'une erreur. L'application reste disponible.</text>
+        <text x="430" y="554" text-anchor="middle" font-size="10" fill="#8c4f00" data-en="Circuit Breaker waits 5s before allowing new requests (half-open, 2 successes required to reopen).">Circuit Breaker attend 5s avant de laisser passer de nouvelles requêtes (half-open, 2 succès requis pour rouvrir).</text>
       </svg>
     </div>
 
     <!-- ═══════════════════════════════════════════════
          SD3 — Création d'un compte avec validation client
     ═══════════════════════════════════════════════ -->
-    <h2 id="sd3">🆕 SD3 — Création d'un compte avec validation inter-service</h2>
+    <h2 id="sd3" data-en="🆕 SD3 — Creating an Account with Inter-Service Validation">🆕 SD3 — Création d'un compte avec validation inter-service</h2>
 
     <div class="cds--inline-notification">
       <span>ℹ️</span>
-      <div><strong>Validation inter-service —</strong> Lors de la création d'un compte, Account Service appelle Client Service pour vérifier que le client existe. Si Client Service est indisponible, le @Fallback permet la création avec un client "Unknown" (dégradation gracieuse).</div>
+      <div data-en="<strong>Inter-service Validation —</strong> When creating an account, Account Service calls Client Service to verify the client exists. If Client Service is unavailable, the @Fallback allows creation with a client &quot;Unknown&quot; (graceful degradation)."><strong>Validation inter-service —</strong> Lors de la création d'un compte, Account Service appelle Client Service pour vérifier que le client existe. Si Client Service est indisponible, le @Fallback permet la création avec un client "Unknown" (dégradation gracieuse).</div>
     </div>
 
     <div class="seq-box" id="sd3-svg">
-      <h3>Séquence SD3 — Création de compte (avec et sans Client Service)</h3>
+      <h3 data-en="Sequence SD3 — Account Creation (With and Without Client Service)">Séquence SD3 — Création de compte (avec et sans Client Service)</h3>
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 580" font-family="IBM Plex Sans, Arial, sans-serif" font-size="12">
         <defs>
           <marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
@@ -314,7 +320,7 @@
         <text x="445" y="38" text-anchor="middle" fill="#750e13" font-size="10">:9082</text>
 
         <rect x="590" y="10" width="130" height="34" fill="#defbe6" stroke="#198038" rx="3"/>
-        <text x="655" y="24" text-anchor="middle" font-weight="600" fill="#0e6027" font-size="11">Client Service</text>
+        <text x="655" y="24" text-anchor="middle" font-weight="600" fill="#0e6027" font-size="11" data-en="Customer Service">Client Service</text>
         <text x="655" y="38" text-anchor="middle" fill="#0e6027" font-size="10">:9081</text>
 
         <!-- Lifelines -->
@@ -346,7 +352,7 @@
 
         <!-- === BRANCH A: Client Service UP === -->
         <rect x="590" y="185" width="200" height="18" fill="#defbe6" stroke="#198038" rx="2"/>
-        <text x="690" y="198" text-anchor="middle" font-size="10" font-weight="600" fill="#0e6027">BRANCHE A — Client Service disponible</text>
+        <text x="690" y="198" text-anchor="middle" font-size="10" font-weight="600" fill="#0e6027" data-en="BRANCH A — Customer Service Available">BRANCHE A — Client Service disponible</text>
 
         <!-- Client Service responds -->
         <rect x="645" y="206" width="20" height="40" fill="#defbe6" stroke="#198038" stroke-width="0.5" rx="1"/>
@@ -366,17 +372,17 @@
         <!-- Return 201 -->
         <line x1="435" y1="320" x2="245" y2="320" stroke="#198038" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#a3r)"/>
         <line x1="245" y1="330" x2="78" y2="330" stroke="#198038" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#a3r)"/>
-        <text x="240" y="344" text-anchor="middle" font-size="11" fill="#198038">201 Created — AccountDTO {id:10, type:CHECKING, status:ACTIVE}</text>
+        <text x="240" y="344" text-anchor="middle" font-size="11" fill="#198038" data-en="201 Created - AccountDTO {id:10, type:CHECKING, status:ACTIVE}">201 Created — AccountDTO {id:10, type:CHECKING, status:ACTIVE}</text>
 
         <!-- === BRANCH B: Client Service DOWN === -->
         <rect x="20" y="365" width="820" height="18" fill="#fdf6dd" stroke="#f1c21b" rx="2"/>
-        <text x="430" y="378" text-anchor="middle" font-size="10" font-weight="600" fill="#8c4f00">BRANCHE B — Client Service indisponible (@Fallback)</text>
+        <text x="430" y="378" text-anchor="middle" font-size="10" font-weight="600" fill="#8c4f00" data-en="BRANCH B — Client Service Unavailable (@Fallback)">BRANCHE B — Client Service indisponible (@Fallback)</text>
 
         <line x1="455" y1="395" x2="647" y2="395" stroke="#525252" stroke-width="1.5" marker-end="url(#a3)"/>
         <text x="551" y="389" text-anchor="middle" font-size="10" fill="#161616">ClientServiceClient.getClientById(1)</text>
         <!-- Timeout/fail -->
         <rect x="600" y="403" width="120" height="24" fill="#fff1f1" stroke="#da1e28" rx="2"/>
-        <text x="660" y="419" text-anchor="middle" font-size="10" fill="#da1e28">⏱ Timeout / Error</text>
+        <text x="660" y="419" text-anchor="middle" font-size="10" fill="#da1e28" data-en="Timeout/Error">⏱ Timeout / Error</text>
         <line x1="600" y1="427" x2="455" y2="427" stroke="#da1e28" stroke-width="1.5" stroke-dasharray="4,2" marker-end="url(#a3e)"/>
 
         <!-- Fallback fires -->
@@ -385,20 +391,20 @@
         <text x="400" y="458" text-anchor="middle" font-size="10" fill="#491d8b">ClientDTO{name:"Unknown"}</text>
 
         <!-- Still persist -->
-        <text x="458" y="478" font-size="10" fill="#750e13">createAccountEntity() — avec clientId=1 (fallback)</text>
+        <text x="458" y="478" font-size="10" fill="#750e13" data-en="createAccountEntity() — with clientId=1 (fallback)">createAccountEntity() — avec clientId=1 (fallback)</text>
         <line x1="455" y1="488" x2="540" y2="488" stroke="#da1e28" stroke-width="1" stroke-dasharray="3,2"/>
         <text x="500" y="483" text-anchor="middle" font-size="10" fill="#da1e28">INSERT accounts</text>
         <line x1="540" y1="500" x2="455" y2="500" stroke="#da1e28" stroke-width="1" stroke-dasharray="3,2" marker-end="url(#a3e)"/>
 
         <line x1="435" y1="515" x2="245" y2="515" stroke="#198038" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#a3r)"/>
         <line x1="245" y1="525" x2="78" y2="525" stroke="#198038" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#a3r)"/>
-        <text x="240" y="540" text-anchor="middle" font-size="11" fill="#198038">201 Created — compte créé malgré la panne du Client Service</text>
+        <text x="240" y="540" text-anchor="middle" font-size="11" fill="#198038" data-en="201 Created - Account created despite the Client Service outage">201 Created — compte créé malgré la panne du Client Service</text>
       </svg>
     </div>
 
     <div class="cds--inline-notification success">
       <span>✅</span>
-      <div><strong>Résumé des 3 scénarios :</strong><br/>
+      <div data-en="<strong>Summary of the 3 scenarios:</strong><br/> <strong>SD1</strong> — 100% nominal flow: two UP services, full aggregation returned in 200.<br/> <strong>SD2</strong> — Account Service DOWN: 3 attempts, CB opens, fallback returns [], 200 with partial data.<br/> <strong>SD3</strong> — Account Creation: Client Service UP → validation OK → 201. Client Service DOWN → fallback &quot;Unknown&quot; → 201 anyway."><strong>Résumé des 3 scénarios :</strong><br/>
         <strong>SD1</strong> — Flux 100% nominal : deux services UP, agrégation complète retournée en 200.<br/>
         <strong>SD2</strong> — Account Service DOWN : 3 tentatives, CB s'ouvre, fallback retourne [], 200 avec données partielles.<br/>
         <strong>SD3</strong> — Création compte : Client Service UP → validation OK → 201. Client Service DOWN → fallback "Unknown" → 201 quand même.
@@ -412,5 +418,6 @@
 <footer class="cds--footer">
   Banking Microservices Architecture — Lab 08 · Java 17 / Jakarta EE 10 / MicroProfile 6.0 / Open Liberty · © 2025 Olivier Planson
 </footer>
+<script src="assets/lang-toggle.js"></script>
 </body>
 </html>
